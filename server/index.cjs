@@ -48,6 +48,7 @@ const server = http.createServer(async (req, res) => {
             for (let i = lives.length - 1; i >= 0 && list.length < limit; i--) { const r = lives[i]; if (r.t < before && (!game || r.sum.game === game) && (!born || r.sum.born === born)) list.push(pub(r)); }
             return send(res, 200, { tag: TAG, list, next: list.length === limit ? list[list.length - 1].t : null }, origin);
         }
+        if (req.method === 'GET' && p === '/lives/random') { if (u.searchParams.get('tag') && u.searchParams.get('tag') !== TAG) return send(res, 409, { error: 'version', tag: TAG }, origin); if (!lives.length) return send(res, 404, { error: 'empty' }, origin); const r = lives[Math.floor(Math.random() * lives.length)]; return send(res, 200, { ...pub(r), code: r.code }, origin); }
         let m = /^\/lives\/([a-z0-9]{6,20})$/.exec(p);
         if (req.method === 'GET' && m) { const r = byId.get(m[1]); return r ? send(res, 200, { ...pub(r), code: r.code }, origin) : send(res, 404, { error: 'not found' }, origin); }
         m = /^\/lives\/([a-z0-9]{6,20})\/flower$/.exec(p);

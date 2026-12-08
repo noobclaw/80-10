@@ -14,7 +14,7 @@ exports.archiveKey = 'one-life.rebuild.archive.v2';
 exports.liveKey = 'one-life.rebuild.current.v2';
 const VERSION = 2;
 // 规则版本：规则或文字一改就要加一。分享码只在同一规则版本、同一份数据下才能原样重演。
-const RULES = '0.3.0';
+const RULES = '0.3.1';
 exports.RULES = RULES;
 
 // ---------- 随机 ----------
@@ -61,8 +61,8 @@ exports.quintileShare = quintileShare;
 // ---------- 死亡率 ----------
 // 5岁前：按该地区5岁以下死亡率分配到各年（第一年占七成）。
 // 5岁后：意外底数 + 随年龄指数上升的老化项；老化项的水平按该地区、该性别的出生时预期寿命校准。
-const AGING = .088, ACCIDENT = .0004;
-function hazardCurve(u5, level) { const q = clamp(u5, .5, 400) / 1000, h = []; for (let a = 0; a <= 115; a++) h.push(a === 0 ? q * .7 : a < 5 ? q * .3 / 4 : Math.min(.95, ACCIDENT + level * Math.exp(AGING * (a - 30)))); return h; }
+const AGING = .088, ACCIDENT = .0004, LATE = .06;   // LATE：85岁以后风险再加速，不然百岁老人会多得离谱
+function hazardCurve(u5, level) { const q = clamp(u5, .5, 400) / 1000, h = []; for (let a = 0; a <= 115; a++) h.push(a === 0 ? q * .7 : a < 5 ? q * .3 / 4 : Math.min(.95, ACCIDENT + level * Math.exp(AGING * (a - 30) + (a > 85 ? LATE * (a - 85) : 0)))); return h; }
 function lifeFromCurve(h) { let alive = 1, years = 0; for (let a = 0; a < h.length; a++) { years += alive * (1 - h[a] / 2); alive *= 1 - h[a]; } return years; }
 const curveCache = new Map();
 function curveFor(c, sex) {
@@ -160,7 +160,7 @@ function causeOfDeath(s) {
 // conf：该地区的冲突强度（0到1），由近五年的战斗死亡人数相对人口算出；没有数据就不会发生战乱。
 // mig：每千人每年的净迁移（负数为净流出）；没有数据就不会出现出国的机会。
 function war(s) {
-    const c = area(s), a = s.age, conf = clamp(num(c.conf, 0), 0, 1);
+    const c = area(s), a = s.age, conf = s.opt && s.opt.gentle ? 0 : clamp(num(c.conf, 0), 0, 1);   // 「不出现战乱」时当作没有冲突
     if (!s.war) {
         if (conf > 0 && !s.refugee && chance(s, conf * .07)) { s.war = { since: a }; s.happiness = clamp(s.happiness - 10); log(s, `战火烧到了你住的地方。` + fact('该地区近五年有武装冲突的伤亡记录'), true); if (a >= 12) offer(s, 'flee' + a, '走还是留', '很多人开始往外逃。', [option('带上能带的东西离开', { relations: -6, happiness: -4 }, '成为难民', 'family', 'flee'), option('留下来', { happiness: -3 }, '日子会很难', 'work')], true); }
         return;
@@ -195,7 +195,7 @@ function migrate(s) {
 
 // ---------- 出生 ----------
 function newPerson(options = {}) {
-    const opt = { seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
+    const opt = { seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', gentle: !!options.gentle, year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
     const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, trail: { p: [], f: [], a: [] }, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
     s.seed0 = s.seed;
     const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : Data.countries;
@@ -465,7 +465,7 @@ const b64 = { enc: t => (typeof Buffer !== 'undefined' ? Buffer.from(t, 'utf8').
 let TAG = null;
 function dataTag() { if (TAG) return TAG; const t = JSON.stringify([Data.countries, CHINA]); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (TAG = RULES + '.' + (h >>> 0).toString(36)); }
 exports.dataTag = dataTag;
-function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a])); }
+function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a, o.gentle ? 1 : 0])); }
 exports.lifeCode = lifeCode;
 // 重演。成功返回走完（或走到分享时那个年龄）的状态；规则版本不同、数据不同或码被改过时返回 null。
 function replay(code) {
@@ -475,7 +475,7 @@ function replay(code) {
     const keep = storage, noStore = { getItem: () => null, setItem: () => { } };
     storage = noStore;
     try {
-        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined });
+        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined, gentle: v[11] === 1 });
         if (v[5] && s.country !== v[5]) return null;
         s.mode = 'life'; s.auto = false;
         s.replaying = { p: v[8].map(n => [n >> 1, n & 1]), f: v[9].slice(), a: v[10].slice(), bad: false };

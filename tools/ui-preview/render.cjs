@@ -44,7 +44,7 @@ const tap = (app, label) => { const hit = []; const walk = n => { const l = n.ge
 (async () => {
     // 假服务器：让联网画面有内容可看
     const sample = []; for (let i = 0; i < 6; i++) { const s = E.newPerson({ auto: true, seed: 400 + i * 17, mode: i % 2 ? 'china' : 'world' }); s.mode = 'life'; for (let k = 0; k < 400 && s.mode === 'life'; k++) { E.nextDecision(s); if (s.pending) E.choose(s, 0); } const m = E.summary(s); sample.push({ id: 'id' + i, name: m.name, age: m.age, bornName: m.bornName, flowers: i * 3, code: E.lifeCode(s) }); }
-    Net.list = async () => ({ list: sample.map(({ code, ...r }) => r), next: 1 }); Net.get = async id => sample.find(x => x.id === id); Net.submit = async () => ({ id: 'mine' }); Net.flower = async () => ({ flowers: 9 }); Net.stats = async () => ({ lives: 1284, meanAge: 68.4 }); if (Net.default) Object.assign(Net.default, Net);
+    Net.list = async () => ({ list: sample.map(({ code, ...r }) => r), next: 1 }); Net.get = async id => sample.find(x => x.id === id); Net.submit = async () => ({ id: 'mine' }); Net.flower = async () => ({ flowers: 9 }); Net.stats = async () => ({ lives: 1284, meanAge: 68.4 }); Net.random = async () => sample[2]; if (Net.default) Object.assign(Net.default, Net);
     const wait = () => new Promise(r => setTimeout(r, 20));
     for (const [tag, w, h] of [['m', 390, 844], ['d', 1440, 900]]) {
         let app = boot(w, h); shot(app, tag + '-1-home', true); shot(app, tag + '-1-home-fold', false);
