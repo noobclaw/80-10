@@ -4,11 +4,9 @@ import { DEBUG } from 'cc/env';
 import Data from './Data.js';
 const {countries,dataInfo}=Data;
 import Engine from './Engine.js';
-import Scene from './Scene.js';
-const {bindStorage,newPerson,area,phase,focuses,focusLabels,focusHints,birthArea,advance,nextDecision,choose,save,load,loadArchive,log,sceneModel}=Engine;
+const {bindStorage,newPerson,area,phase,focuses,focusLabels,focusHints,birthArea,advance,nextDecision,choose,save,load,loadArchive,log}=Engine;
 const {ccclass}=_decorator;
-// 配色：雾蓝底、白卡片、藏青字、柿子橙。和 Scene.js 里人物与场景的颜色是一套。
-const palette={paper:'#EEF1F6',card:'#FFFFFF',ink:'#27304A',muted:'#66708A',rule:'#D5DBE6',faint:'#E4E8F0',red:'#E0663A',teal:'#2F6F8F',gold:'#B7832A'};
+const palette={paper:'#EBF0ED',card:'#F7FAF8',ink:'#13212A',muted:'#5F6E72',rule:'#C7D2CE',faint:'#DCE4E1',red:'#8C1D3C',teal:'#0F6E68',gold:'#9C7020'};
 const color=(s:string)=>new Color().fromHEX(s);
 @ccclass('OneLifeApp')
 export class OneLifeApp extends Component {
@@ -41,7 +39,7 @@ export class OneLifeApp extends Component {
     private box(x:number,y:number,w:number,h:number,fill=palette.card,parent=this.body,stroke=palette.rule):Node{
         const n=this.makeNode('Panel',parent);n.setPosition(x,-y);const t=n.addComponent(UITransform);t.setAnchorPoint(0,1);t.setContentSize(w,h);
         const g=n.addComponent(Graphics);g.fillColor=color(fill);g.strokeColor=color(stroke);g.lineWidth=1;
-        const rad=Math.min(14,h/2,w/2);if(rad>=3)g.roundRect(0,-h,w,h,rad);else g.rect(0,-h,w,h);g.fill();if(stroke)g.stroke();return n;
+        g.rect(0,-h,w,h);g.fill();if(stroke)g.stroke();return n;
     }
     private text(value:string,x:number,y:number,w:number,h:number,size=24,ink=palette.ink,parent=this.body,serif=false,bold=false):Label{
         const n=this.makeNode('Text',parent);n.setPosition(x,-y);const t=n.addComponent(UITransform);t.setAnchorPoint(0,1);t.setContentSize(w,h);
@@ -50,7 +48,7 @@ export class OneLifeApp extends Component {
         l.overflow=Label.Overflow.SHRINK;l.enableWrapText=true;return l;
     }
     private button(value:string,x:number,y:number,w:number,h:number,action:()=>void,primary=false,parent=this.body):void{
-        const header=value.startsWith('80亿分之10'),pill=header||value.includes('珍藏')||value.includes('简体中文');const n=this.box(x,y,w,h,header?palette.ink:primary?palette.red:palette.card,parent);const graphics=n.getComponent(Graphics)!;graphics.clear();graphics.fillColor=color(header?palette.ink:primary?palette.red:palette.card);graphics.strokeColor=color(palette.rule);graphics.lineWidth=1;graphics.roundRect(0,-h,w,h,pill?h/2:Math.min(12,h/2));graphics.fill();graphics.stroke();const pad=w<100?4:12;const label=this.text(value,pad,0,w-pad*2,h,Math.min(this.mobile?25:14,h*.4),(primary||header)?'#FFFFFF':palette.ink,n,false,primary);
+        const header=value.startsWith('80亿分之10'),pill=header||value.includes('珍藏')||value.includes('简体中文');const n=this.box(x,y,w,h,header?palette.ink:primary?palette.red:palette.card,parent);const graphics=n.getComponent(Graphics)!;graphics.clear();graphics.fillColor=color(header?palette.ink:primary?palette.red:palette.card);graphics.strokeColor=color(palette.rule);graphics.lineWidth=1;graphics.roundRect(0,-h,w,h,pill?h/2:4);graphics.fill();graphics.stroke();const pad=w<100?4:12;const label=this.text(value,pad,0,w-pad*2,h,Math.min(this.mobile?25:14,h*.4),(primary||header)?'#FFFFFF':palette.ink,n,false,primary);
         label.verticalAlign=Label.VerticalAlign.CENTER;label.horizontalAlign=Label.HorizontalAlign.CENTER;
         n.on(Node.EventType.TOUCH_END,()=>{if(this.tapClip)this.effects.playOneShot(this.tapClip,.25);if(this.musicOn&&!this.musicStarted&&this.musicSource.clip){this.musicSource.play();this.musicStarted=true;}action();},this);if(parent===this.body||parent.name==='LifeToolbar')this.tapTargets.push({name:value,x,y,w,h});
     }
@@ -97,7 +95,7 @@ export class OneLifeApp extends Component {
         this.text('177个国家与地区，每个人都有属于自己的故事。',x,countY+202*k,left,55*k,13*k,palette.ink);
         const mapX=m?30:800,mapY=m?1320:76,mapW=m?660:560,mapH=m?320:276;
         this.world(mapX,mapY,mapW,mapH);this.shares(mapX,mapY+mapH+(m?18:3),mapW);
-        const sceneY=m?1160:825;this.pixelScene(x,sceneY,m?660:620,m?130:124,-1,true);
+        const sceneY=m?1160:825;this.pixelScene(x,sceneY,m?660:620,m?130:124,0,true);
         const sy=m?2380:1040;this.text('出生的世界',x,sy,600,55,32,palette.ink,this.body,true);
         ([['world','世界 · 80亿人之一'],['china','中国 · 14亿人之一']] as string[][]).forEach((o,i)=>this.button(o[1],x+i*335,sy+62,320,60,()=>{this.options.mode=o[0];this.home();},this.options.mode===o[0]));
         this.text('一段人生的长度',x,sy+130,600,40,23);
@@ -151,7 +149,7 @@ export class OneLifeApp extends Component {
         this.box(x,244,w,336);this.pixelScene(x,244,w,210,s.age);
         this.text(c.ko+s.city+' · '+(s.age<18?'父母的家':'生活的地方')+' · 与家人一起生活 ⌄',x+28,474,w-56,95,28);
         this.box(x,594,w,95);
-        [['health','健康','#2B7A4E'],['happiness','幸福',palette.gold],['knowledge','知识',palette.teal],['relations','关系',palette.red]].forEach(([key,label,tint],i)=>{const xx=x+18+i*157;this.text(label,xx,603,145,25,20,palette.muted);this.text(String(Math.round(s[key])),xx,631,145,32,26,palette.ink,this.body,false,true);this.box(xx,670,145,5,palette.faint,this.body,palette.faint);this.box(xx,670,145*Math.min(1,s[key]/100),5,tint,this.body,tint);});
+        [['health','健康','#2B7A4E'],['happiness','幸福','#9C7020'],['knowledge','知识','#0F6E68'],['relations','关系','#8C1D3C']].forEach(([key,label,tint],i)=>{const xx=x+18+i*157;this.text(label,xx,603,145,25,20,palette.muted);this.text(String(Math.round(s[key])),xx,631,145,32,26,palette.ink,this.body,false,true);this.box(xx,670,145,5,palette.faint,this.body,palette.faint);this.box(xx,670,145*Math.min(1,s[key]/100),5,tint,this.body,tint);});
         this.box(x,708,w,700);this.text('人生纪录',x+30,734,300,60,32,palette.ink,this.body,false,true);
         this.text('最新的在前 · 点选一行即可加☆',x+280,748,345,35,19,palette.muted);
         this.button('母亲（'+(s.motherGone?'已去世':(s.mother+s.age)+'岁')+'）　还有'+(s.siblings+1)+'人　 ›',x+30,804,w-60,65,()=>this.info('家人与生活','母亲 '+(s.motherGone?'已去世':(s.mother+s.age)+'岁')+'\n父亲 '+(s.father+s.age)+'岁\n兄弟姐妹 '+s.siblings+'人\n伴侣 '+(s.partner||'尚未建立关系')+'\n孩子 '+s.children+'人'));
@@ -183,21 +181,18 @@ export class OneLifeApp extends Component {
         this.button('返回',x+24,1610,160,65,()=>this.show('home'));
         this.button('开始这一生',x+200,1610,w-224,65,()=>{s.mode='life';save(s);this.show('life');},true);
     }
-    // 场景：Scene.paint 给出一串基本图形，这里只负责照着画。age<0 表示首页用的示意画面。
     private pixelScene(x:number,y:number,w:number,h:number,age=0,mini=false):void{
-        const s=this.s,sample=age<0||!s;
-        const model=sample?{stage:'kid',place:'home',home:'cottage',land:'hills',mood:'mid',people:[{role:'me',age:6,sex:'女'},{role:'mother',age:32,sex:'女'},{role:'father',age:34,sex:'男'}]}:sceneModel(s);
-        const frame=this.makeNode('Scene');frame.setPosition(x,-y);const ft=frame.addComponent(UITransform);ft.setAnchorPoint(0,1);ft.setContentSize(w,h);frame.addComponent(Mask).type=Mask.Type.GRAPHICS_RECT;
-        const n=this.makeNode('SceneArt',frame);const g=n.addComponent(Graphics);const k=w/Scene.WIDTH;
-        const picture=Scene.paint(model,h/k,sample?7:(s.seed||7));
-        for(const o of picture.ops as any[]){
-            const c=color(o.fill);if(o.a<1)c.a=Math.round(255*o.a);g.fillColor=c;
-            if(o.t==='r'){if(o.r)g.roundRect(o.x*k,-(o.y+o.h)*k,o.w*k,o.h*k,Math.min(o.r*k,o.w*k/2,o.h*k/2));else g.rect(o.x*k,-(o.y+o.h)*k,o.w*k,o.h*k);}
-            else if(o.t==='c')g.circle(o.x*k,-o.y*k,o.r*k);
-            else if(o.t==='e')g.ellipse(o.x*k,-o.y*k,o.rx*k,o.ry*k);
-            else{g.moveTo(o.pts[0]*k,-o.pts[1]*k);for(let i=2;i<o.pts.length;i+=2)g.lineTo(o.pts[i]*k,-o.pts[i+1]*k);g.close();}
-            g.fill();
-        }
+        const n=this.makeNode('PixelScene');n.setPosition(x,-y);const g=n.addComponent(Graphics);const sx=w/288,sy=h/90;
+        const r=(hex:string,a:number,b:number,c:number,d:number)=>{g.fillColor=color(hex);g.rect(a*sx,-(b+d)*sy,c*sx,d*sy);g.fill();};
+        r('#B1DCE6',0,0,288,90);
+        for(let i=0;i<4;i++){const a=45+i*67;r('#F7FCF4',a,12+(i%2)*6,30,10);r('#F7FCF4',a+8,8+(i%2)*6,16,8);}
+        r('#ABC9CC',0,48,288,22);
+        for(let i=0;i<9;i++){const a=i*34-10,b=24+i*17%35;r(i%2?'#A0BEC3':'#C2CECA',a,65-b,29,b);for(let j=0;j<b/9-1;j++)for(let k=0;k<3;k++)r('#8AADB5',a+4+k*8,69-b+j*9,4,5);}
+        r('#D4D9CB',0,70,288,7);r('#757C7E',0,78,288,12);for(let i=0;i<288;i+=24)r('#E6E5CC',i+3,84,12,1);
+        for(let i=0;i<288;i+=16){r('#7F9893',i,68,2,8);r('#7F9893',i,69,17,1);}
+        for(const a of [87,249]){r('#667D51',a,57,3,15);r('#739B62',a-4,50,12,13);r('#87AF73',a-2,47,8,7);}
+        const p=(a:number,b:number,k:number,shirt:string)=>{r('#49555B',a+k,b+7*k,2*k,5*k);r('#49555B',a+4*k,b+7*k,2*k,5*k);r(shirt,a,b+4*k,7*k,5*k);r('#E2B394',a+k,b,5*k,5*k);r(age>65?'#B8B7AC':'#49403A',a+k,b,5*k,k);r('#343D3D',a+4*k,b+2*k,k,k);};
+        p(142,49,1.8,'#6E9598');if(age<6||age>26)p(164,53,1.5,'#A47D7E');if(age<6||age>32)p(186,61,1,'#B8A45D');
     }
     private life():void{
         if(this.mobile){this.mobileLife();return;}
@@ -222,7 +217,7 @@ export class OneLifeApp extends Component {
         this.text('性别        '+s.sex+'性\n出生        '+birthArea(s).ko+' · '+s.year+'年\n居住地    '+s.city+'\n出身        '+'●'.repeat(s.quintile)+'○'.repeat(5-s.quintile)+'\n职业        '+s.job,x+20,y+125,w-40,180,21,palette.ink);
     }
     private stats(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,380);this.text('状态',x+20,y+18,w-40,40,26,palette.ink,this.body,false,true);
-        const fields=[['health','健康','#2B7A4E'],['happiness','幸福',palette.gold],['knowledge','知识',palette.teal],['relations','人际关系',palette.red]];
+        const fields=[['health','健康','#2B7A4E'],['happiness','幸福','#9C7020'],['knowledge','知识','#0F6E68'],['relations','人际关系','#8C1D3C']];
         fields.forEach(([key,label,tint],i)=>{const yy=y+82+i*46;this.text(label,x+20,yy,100,36,20);this.box(x+110,yy+10,w-180,12,palette.faint,this.body,palette.faint);this.box(x+110,yy+10,(w-180)*Math.min(1,s[key]/100),12,tint,this.body,tint);this.text(String(Math.round(s[key])),x+w-56,yy,45,36,20);});
         this.text('净资产　'+this.money(s.assets)+'\n年收入　'+this.money(s.income),x+20,y+280,w-40,90,21,palette.muted);
     }
