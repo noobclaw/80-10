@@ -424,10 +424,35 @@ function summary(s) {
         partnered: !!s.flags.hadPartner, remarried: !!s.flags.remarried, kids: s.kids.length, kidsLost: s.kids.filter(k => !k.alive).length, grandchildren: s.grandchildren,
         moved: s.abroad != null ? here.ko : null, citizen: !!s.flags.citizen, refugee: s.history.some(h => h.text.includes('难民营')), war: s.history.some(h => h.text.startsWith('战火')), served: !!s.flags.served,
         leftBehind: s.flags.cnKid === 'left', followed: s.flags.cnKid === 'follow', migrant: !!s.flags.migrant, house: !!s.flags.house, ills: s.ills.map(i => i.name),
-        lostMother: s.motherGone || null, lostFather: s.fatherGone || null
+        lostMother: s.motherGone || null, lostFather: s.fatherGone || null,
+        headline: headline(s, jobs, edu), card: cardScene(s, jobs)
     };
 }
 exports.summary = summary;
+// 一句话人生：追思馆卡片上的那一行。
+function headline(s, jobs, edu) {
+    const last = jobs[jobs.length - 1], kids = s.kids.length;
+    if (s.age < 6) return '还没来得及长大的人生';
+    if (s.age < 18) return '停在少年时的人生';
+    if (s.age >= 100) return '走过了整整一个世纪的人生';
+    if (s.abroad != null) return `离开故乡，在${area(s).ko}度过后半生的人生`;
+    if (s.history.some(h => h.text.includes('难民营'))) return '在战火里逃过难的人生';
+    if (jobs.length >= 3) return `做过${jobs.length}种工作，最后是${last}的人生`;
+    if (last && kids >= 3) return `一边当${last}，一边养大${kids}个孩子的人生`;
+    if (last) return `做了大半辈子${last}的人生`;
+    if (kids) return `养育了${kids}个孩子的人生`;
+    return s.age >= 60 ? '平平常常走到老的人生' : '走得有些早的人生';
+}
+// 卡片上的小景：不用人生终点的画面，用这个人壮年时的样子。
+function cardScene(s, jobs) {
+    const sm = sceneModel(s), a = s.age, j = jobs.join('、');
+    const place = a < 6 ? 'home' : a < 18 ? (sm.urban ? 'classroom' : 'field') : /务农/.test(j) ? 'field' : /工厂/.test(j) ? 'factory' : /建筑|搬运|司机/.test(j) ? 'site' : /手艺|工匠/.test(j) ? 'workshop' : /店|服务|生意|摊/.test(j) ? 'shop' : /办公|专业|技术|教师|医|公务/.test(j) ? 'office' : a >= 62 ? (sm.urban ? 'park' : 'yard') : 'home';
+    const people = [{ role: 'me', age: a, sex: s.sex }];
+    if (a < 12) people.push({ role: 'mother', age: a + 27, sex: '女' });
+    if (s.flags.hadPartner && a >= 20) people.push({ role: 'partner', age: a, sex: s.sex === '女' ? '男' : '女' });
+    if (a >= 26 && a < 62) for (let i = 0; i < Math.min(2, s.kids.length); i++) people.push({ role: 'child', age: 9 - i * 4, sex: i ? '女' : '男' });
+    return { stage: a >= 62 ? 'elder' : a < 2 ? 'baby' : a < 13 ? 'kid' : 'adult', place, home: sm.home, land: sm.land, urban: sm.urban, abroad: sm.abroad, people, grandchildren: a >= 62 ? Math.min(2, s.grandchildren) : 0 };
+}
 // 人生馆：这段人生留下的东西、重要的时刻、最后的时刻、每一年的幸福。全部由规则从这一生的经历里挑出来。
 function memorial(s) {
     const m = summary(s), jobs = m.jobs.join('、'), things = [], add = (name, note) => { if (things.length < 8) things.push({ name, note }); };
@@ -451,6 +476,8 @@ function memorial(s) {
     return { things, moments, last: s.history.slice(0, 3).reverse().map(h => ({ age: h.age, text: h.text })), years: (s.years || []).slice(0, 120) };
 }
 exports.memorial = memorial;
+// 所有出生地的名字（服务器用来核对客户端报上来的地名，只收名单里有的）。
+exports.places = () => Data.countries.map(c => c.ko).concat(CHINA.map(c => c.ko));
 const WEALTH_SHORT = ['最穷的那五分之一', '偏穷的', '中等的', '偏宽裕的', '最宽裕的那五分之一'];
 // 生平：lines 是给结局卡用的三到五句；paragraphs 是结局页的完整版；compare 是与出生地预期寿命的对照。
 function biography(s) {

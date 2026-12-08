@@ -17,13 +17,17 @@ const out = fs.createWriteStream(FILE, { flags: 'a' });
 const pub = r => ({ id: r.id, t: r.t, flowers: flowers.get(r.id) || 0, ...r.sum });
 function summarize(s) {
     const m = E.summary(s), b = E.biography(s);
-    return { game: m.game, name: m.name, sex: m.sex, born: m.born, bornName: m.bornName, year: m.year, age: m.age, cause: m.cause, quintile: m.quintile, edu: m.edu, job: m.lastJob, kids: m.kids, moved: m.moved, line: b.compare };
+    return { game: m.game, name: m.name, sex: m.sex, born: m.born, bornName: m.bornName, year: m.year, age: m.age, cause: m.cause, quintile: m.quintile, edu: m.edu, job: m.lastJob, kids: m.kids, moved: m.moved, line: b.compare, headline: m.headline, card: m.card };
 }
 // 限流：每个地址每小时提交 40 次、献花 120 次，每分钟读取 240 次。
 const hits = new Map();
 function limited(ip, kind, max, windowMs) { const k = kind + ip, now = Date.now(), h = hits.get(k); if (!h || now - h.t > windowMs) { hits.set(k, { t: now, n: 1 }); return false; } return ++h.n > max; }
 setInterval(() => { const now = Date.now(); for (const [k, h] of hits) if (now - h.t > 3600e3) hits.delete(k); }, 600e3).unref();
 const flowered = new Set();
+// 在线：五分钟内报过到的会话数。动态：最近的出生和走完，只留地名，不留任何标识。
+const seen = new Map(), recent = [], PLACES = new Set(E.places ? E.places() : []);
+function online() { const cut = Date.now() - 300e3; for (const [k, t] of seen) if (t < cut) seen.delete(k); return seen.size; }
+function note(kind, place) { recent.unshift({ t: Date.now(), kind, place }); if (recent.length > 20) recent.length = 20; }
 function send(res, code, body, origin) {
     const o = ORIGINS.includes('*') ? '*' : ORIGINS.includes(origin) ? origin : ORIGINS[0];
     res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': o, 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type', 'cache-control': 'no-store', vary: 'origin' });
@@ -33,7 +37,7 @@ function readBody(req, max = 6000) { return new Promise((ok, no) => { let n = 0;
 const server = http.createServer(async (req, res) => {
     const origin = req.headers.origin || '', ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');
     try {
-        const u = new URL(req.url, 'http://x'), p = u.pathname.replace(/\/+$/, '').replace(/^.*\/(?=lives|stats|health)/, '/');
+        const u = new URL(req.url, 'http://x'), p = u.pathname.replace(/\/+$/, '').replace(/^.*\/(?=lives|stats|health|now)/, '/');
         if (req.method === 'OPTIONS') return send(res, 204, null, origin);
         if (req.method === 'GET' && p === '/health') return send(res, 200, { ok: true, tag: TAG, lives: lives.length }, origin);
         if (req.method === 'GET' && limited(ip, 'r', 240, 60e3)) return send(res, 429, { error: 'slow down' }, origin);
@@ -58,6 +62,13 @@ const server = http.createServer(async (req, res) => {
             const key = ip + '|' + r.id; if (!flowered.has(key)) { flowered.add(key); if (flowered.size > 200000) flowered.clear(); flowers.set(r.id, (flowers.get(r.id) || 0) + 1); out.write(JSON.stringify({ f: r.id }) + '\n'); }
             return send(res, 200, { flowers: flowers.get(r.id) || 0 }, origin);
         }
+        if (req.method === 'POST' && p === '/now') {
+            if (limited(ip, 'n', 120, 60e3)) return send(res, 429, { error: 'slow down' }, origin);
+            const body = await readBody(req, 300), id = String(body.id || '').slice(0, 16);
+            if (/^[a-z0-9]{6,16}$/.test(id)) { if (seen.size < 200000) seen.set(id + '|' + ip, Date.now()); }
+            if (body.born && PLACES.has(String(body.born)) && !limited(ip, 'b', 30, 3600e3)) note('born', String(body.born));
+            return send(res, 200, { online: Math.max(1, online()), recent: recent.slice(0, 5) }, origin);
+        }
         if (req.method === 'POST' && p === '/lives') {
             if (limited(ip, 'w', 40, 3600e3)) return send(res, 429, { error: 'slow down' }, origin);
             const body = await readBody(req), code = String(body.code || '');
@@ -68,7 +79,7 @@ const server = http.createServer(async (req, res) => {
             if (!s) return send(res, 422, { error: 'cannot replay', tag: TAG }, origin);
             if (s.mode !== 'result') return send(res, 422, { error: 'life not finished' }, origin);
             const r = { id, t: Date.now(), code, sum: summarize(s) };
-            lives.push(r); byId.set(id, r); out.write(JSON.stringify(r) + '\n');
+            lives.push(r); byId.set(id, r); out.write(JSON.stringify(r) + '\n'); note('ended', r.sum.bornName);
             return send(res, 201, { id }, origin);
         }
         send(res, 404, { error: 'not found' }, origin);

@@ -28,5 +28,7 @@ const get = id => request('GET', '/lives/' + id);
 const flower = id => request('POST', '/lives/' + id + '/flower');
 const random = tag => request('GET', '/lives/random' + (tag ? '?tag=' + encodeURIComponent(tag) : ''));
 const stats = () => request('GET', '/stats');
-exports.setBase = setBase; exports.submit = submit; exports.list = list; exports.get = get; exports.flower = flower; exports.stats = stats; exports.random = random;
-exports.default = { setBase, submit, list, get, flower, stats, random };
+// 报个到（顺便说一声刚在哪里出生），拿回此刻在线人数和最近的动态。
+const now = (id, born) => request('POST', '/now', { id, born: born || undefined });
+exports.setBase = setBase; exports.submit = submit; exports.list = list; exports.get = get; exports.flower = flower; exports.stats = stats; exports.random = random; exports.now = now;
+exports.default = { setBase, submit, list, get, flower, stats, random, now };

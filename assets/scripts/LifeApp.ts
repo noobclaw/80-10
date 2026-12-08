@@ -7,7 +7,8 @@ import Engine from './Engine.js';
 import Net from './Net.js';
 import Platform from './Platform.js';
 import Ads from './Ads.js';
-const {bindStorage,newPerson,area,phase,focuses,focusLabels,focusHints,birthArea,advance,nextDecision,choose,save,load,loadArchive,log,expectedLife,biography,lifeCode,replay,dataTag,memorial}=Engine;
+import Scene from './Scene.js';
+const {bindStorage,newPerson,area,phase,focuses,focusLabels,focusHints,birthArea,advance,nextDecision,choose,save,load,loadArchive,log,expectedLife,biography,lifeCode,replay,dataTag,memorial,sceneModel}=Engine;
 const {ccclass}=_decorator;
 // 配色：灰白纸、墨黑字、朱砂红、石青蓝。
 const palette={paper:'#F3F3F1',card:'#FFFFFF',ink:'#17191E',muted:'#6A6D75',rule:'#D9D9D4',faint:'#E7E7E3',red:'#D2432A',teal:'#35608C',gold:'#A9772A'};
@@ -81,7 +82,7 @@ export class OneLifeApp extends Component {
     private home():void{
         if(this.mobile){this.mobileHome();return;}
         const m=this.mobile,k=m?1.55:1,x=m?30:80,left=m?660:672;
-        this.page(m?2980:2400);
+        this.page(m?2980:2520);
         this.button('80亿分之一  重看 ›',x,18,150*k,38*k,()=>this.info('同一秒里的十段人生','不同的出生地，生活从同一刻开始。这十段是本机随机生成的人生。'));
         this.button('珍藏 ›',x+165*k,18,98*k,38*k,()=>this.archive());
         this.button('众生 ›',x+278*k,18,98*k,38*k,()=>this.others());
@@ -98,12 +99,13 @@ export class OneLifeApp extends Component {
         this.text('打开这个页面后出生的婴儿',x,countY+43*k,185*k,35*k,12*k,palette.muted);
         this.text('同一段时间里离世的人',x+184*k,countY+43*k,200*k,35*k,12*k,palette.muted);
         this.button('看看别人走完的一生 ›',x,countY+90*k,305*k,42*k,()=>this.others());
-        const kept=this.text('每一段走完的人生，都会留在这里。',x,countY+149*k,left,45*k,13*k,palette.teal);Net.stats().then((r:any)=>{if(r&&r.lives&&isValid(kept.node))kept.string='已经有 '+r.lives+' 段人生留在这里，平均走了 '+r.meanAge+' 年。';});
+        const kept=this.text('每一段走完的人生，都会留在这里。',x,countY+149*k,left,45*k,13*k,palette.teal);Net.now(this.session()).then((r:any)=>{if(!r||!isValid(kept.node))return;const e=r.recent&&r.recent[0],ago=e?Math.max(1,Math.round((Date.now()-e.t)/60000)):0;kept.string='● 此刻有 '+r.online+' 人在这里过着各自的人生。'+(e?'\n'+(ago<60?ago+'分钟前':Math.round(ago/60)+'小时前')+' · 有人在'+e.place+(e.kind==='born'?'出生了':'走完了一生'):'');});
         this.text('177个国家与地区，每个人都有属于自己的故事。',x,countY+202*k,left,55*k,13*k,palette.ink);
         const mapX=m?30:800,mapY=m?1320:76,mapW=m?660:560,mapH=m?320:276;
         this.world(mapX,mapY,mapW,mapH);this.shares(mapX,mapY+mapH+(m?18:3),mapW);
         
-        const sy=m?2380:1040;this.text('出生的世界',x,sy,600,55,32,palette.ink,this.body,true);
+        this.text('安放在这里的人生',x,830,400,40,22,palette.ink,this.body,true);this.button('查看全部 ›',x+470,826,150,40,()=>this.others());this.lifeCards(x,880,620,2);
+        const sy=m?2380:1150;this.text('出生的世界',x,sy,600,55,32,palette.ink,this.body,true);
         ([['world','世界 · 80亿人之一'],['china','中国 · 14亿人之一']] as string[][]).forEach((o,i)=>this.button(o[1],x+i*335,sy+62,320,60,()=>{this.options.mode=o[0];this.home();},this.options.mode===o[0]));
         this.text('一段人生的长度',x,sy+130,600,40,23);
         [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*210,sy+180,196,64,()=>{this.options.duration=d;this.home();},this.options.duration===d));
@@ -116,7 +118,7 @@ export class OneLifeApp extends Component {
         this.button(living?'继续':'出生',this.width/2-100,by,200,85,()=>this.beginBirth(),true,dock);this.tapTargets.push({name:'固定出生按钮',x:this.width/2-100,y:by,w:200,h:85});
     }
     private mobileHome():void{
-        this.page(4020);const x=30,w=660;
+        this.page(4400);const x=30,w=660;
         this.world(0,110,720,440);
         this.button('◐  简体中文',400,15,290,86,()=>this.info('画面与语言','目前只有简体中文。'));
         this.button('80亿分之一  重看 ›',x,455,280,70,()=>this.info('同一秒里的十段人生','这十段是本机随机生成的人生。'));
@@ -130,15 +132,17 @@ export class OneLifeApp extends Component {
         this.text('打开这个页面后出生的婴儿',x,1120,325,40,22,palette.muted);
         this.text('同一段时间里离世的人',370,1120,320,40,22,palette.muted);
         this.button('看看别人走完的一生 ›',x,1185,420,74,()=>this.others());
-        const kept=this.text('每一段走完的人生，都会留在这里。',x,1280,w,100,24,palette.teal);Net.stats().then((r:any)=>{if(r&&r.lives&&isValid(kept.node))kept.string='已经有 '+r.lives+' 段人生留在这里，平均走了 '+r.meanAge+' 年。';});
+        const kept=this.text('每一段走完的人生，都会留在这里。',x,1280,w,100,24,palette.teal);Net.now(this.session()).then((r:any)=>{if(!r||!isValid(kept.node))return;const e=r.recent&&r.recent[0],ago=e?Math.max(1,Math.round((Date.now()-e.t)/60000)):0;kept.string='● 此刻有 '+r.online+' 人在这里过着各自的人生。'+(e?'\n'+(ago<60?ago+'分钟前':Math.round(ago/60)+'小时前')+' · 有人在'+e.place+(e.kind==='born'?'出生了':'走完了一生'):'');});
         this.text('177个国家与地区，每个人都有属于自己的故事。',x,1410,w,80,24);
-        this.shares(x,1520,w);
-        this.text('出生的世界',x,2260,w,60,40,palette.ink,this.body,true);
-        ([['world','世界 · 80亿人之一'],['china','中国 · 14亿人之一']] as string[][]).forEach((o,i)=>this.button(o[1],x+i*335,2360,320,80,()=>{this.options.mode=o[0];this.mobileHome();},this.options.mode===o[0]));
-        this.text('一段人生的长度',x,2510,w,50,28);
-        [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*220,2580,200,70,()=>{this.options.duration=d;this.mobileHome();},this.options.duration===d));
-        this.button('♪ 轻柔的音乐',x,2710,w,75,()=>{this.musicOn=!this.musicOn;sys.localStorage.setItem('one-life.music',this.musicOn?'on':'off');if(!this.musicOn){this.musicSource.stop();this.musicStarted=false;}this.info('音乐',this.musicOn?'背景音乐已开启。':'背景音乐已关闭。');});
-        this.about(x,2840,w,()=>this.mobileHome());
+        this.text('安放在这里的人生',x,1500,w,50,30,palette.ink,this.body,true);this.button('查看全部 ›',x+w-200,1496,200,56,()=>this.others());
+        this.lifeCards(x,1580,w,2);
+        this.shares(x,1900,w);
+        this.text('出生的世界',x,2640,w,60,40,palette.ink,this.body,true);
+        ([['world','世界 · 80亿人之一'],['china','中国 · 14亿人之一']] as string[][]).forEach((o,i)=>this.button(o[1],x+i*335,2740,320,80,()=>{this.options.mode=o[0];this.mobileHome();},this.options.mode===o[0]));
+        this.text('一段人生的长度',x,2890,w,50,28);
+        [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*220,2960,200,70,()=>{this.options.duration=d;this.mobileHome();},this.options.duration===d));
+        this.button('♪ 轻柔的音乐',x,3090,w,75,()=>{this.musicOn=!this.musicOn;sys.localStorage.setItem('one-life.music',this.musicOn?'on':'off');if(!this.musicOn){this.musicSource.stop();this.musicStarted=false;}this.info('音乐',this.musicOn?'背景音乐已开启。':'背景音乐已关闭。');});
+        this.about(x,3220,w,()=>this.mobileHome());
         const dock=this.makeNode('HomeDock',this.root);dock.setPosition(-this.width/2,this.height/2);const living=this.s?.mode==='life';
         // 世界 / 中国 就放在出生按钮上面，不用翻到页面底下找。
         this.box(0,this.height-160,this.width,160,palette.card,dock);
@@ -161,7 +165,7 @@ export class OneLifeApp extends Component {
         this.button('下一个 »',440,112,130,73,()=>{nextDecision(s);this.show(s.mode==='result'?'result':'life');},false,toolbar);
         this.tapTargets.push({name:'下一个抉择 »',x:440,y:112,w:130,h:73});
         this.button('⋯',580,112,60,73,()=>this.lifeMenu(),false,toolbar);
-        this.box(x,244,w,336);this.lifeline(x,244,w,210);
+        this.box(x,244,w,336);this.drawScene(x+1,245,w-2,208,sceneModel(s),s.seed0||s.seed);
         this.text(c.ko+s.city+' · '+(s.age<18?'父母的家':'生活的地方')+' · 与家人一起生活 ⌄',x+28,474,w-56,95,28);
         this.box(x,594,w,95);
         [['health','健康','#3E8A5C'],['happiness','幸福',palette.gold],['knowledge','知识',palette.teal],['relations','关系',palette.red]].forEach(([key,label,tint],i)=>{const xx=x+18+i*157;this.text(label,xx,603,145,25,20,palette.muted);this.text(String(Math.round(s[key])),xx,631,145,32,26,palette.ink,this.body,false,true);this.box(xx,670,145,5,palette.faint,this.body,palette.faint);this.box(xx,670,145*Math.min(1,s[key]/100),5,tint,this.body,tint);});
@@ -181,10 +185,11 @@ export class OneLifeApp extends Component {
         this.button('保存并离开',25,315,610,80,()=>{this.s.paused=true;save(this.s);this.show('home');},false,n);
         this.button('返回这一生',25,525,610,85,()=>{this.overlay?.destroy();this.overlay=null;},true,n);
     }
+    private session():string{let id=sys.localStorage.getItem('one-life.session');if(!id){id=Math.random().toString(36).slice(2,12);sys.localStorage.setItem('one-life.session',id);}return id;}
     private beginBirth():void{
         if(this.s?.mode==='life'){this.show('life');return;}
         // 按下「出生」先问一句：生在世界的某处，还是生在中国。
-        const n=this.modal('这一次，出生在哪里？',600),go=(mode:string)=>{this.options.mode=mode;this.overlay?.destroy();this.overlay=null;this.s=newPerson(this.options);save(this.s);this.show('birth');};
+        const n=this.modal('这一次，出生在哪里？',600),go=(mode:string)=>{this.options.mode=mode;this.overlay?.destroy();this.overlay=null;this.s=newPerson(this.options);save(this.s);Net.now(this.session(),birthArea(this.s).ko);this.show('birth');};
         this.button('世界 · 80亿人之一',25,110,610,90,()=>go('world'),this.options.mode!=='china',n);
         this.text('按各国的出生人数，随机降生在地球上的某个地方。',25,208,610,60,21,palette.muted,n);
         this.button('中国 · 14亿人之一',25,290,610,90,()=>go('china'),this.options.mode==='china',n);
@@ -207,6 +212,35 @@ export class OneLifeApp extends Component {
         if(Ads.ready())this.button('▶ 看一段视频，换一次出生',x,1712,w,75,()=>{Ads.show().then((ok:boolean)=>{if(ok&&isValid(this.node)){this.s=newPerson(this.options);save(this.s);this.show('birth');}});});
     }
     // 人生线：0 到 100 岁的一条线。走过的部分是实线，红点是现在（或终点），小点是每年留下的纪录，竖线是当地的预期寿命。
+    // 线描小景：Scene.paint 给出图形，这里照着画，外面套一层遮罩不让线画出框。
+    private drawScene(x:number,y:number,w:number,h:number,model:any,seed:number,parent:Node=this.body):void{
+        const frame=this.makeNode('Scene',parent);frame.setPosition(x,-y);const ft=frame.addComponent(UITransform);ft.setAnchorPoint(0,1);ft.setContentSize(w,h);frame.addComponent(Mask).type=Mask.Type.GRAPHICS_RECT;
+        const n=this.makeNode('SceneArt',frame);const g=n.addComponent(Graphics),k=w/Scene.WIDTH,pic=Scene.paint(model,h/k,seed||7);
+        for(const o of pic.ops as any[]){
+            if(o.t==='r')g.rect(o.x*k,-(o.y+o.h)*k,o.w*k,o.h*k);else if(o.t==='c')g.circle(o.x*k,-o.y*k,o.r*k);
+            else{g.moveTo(o.pts[0]*k,-o.pts[1]*k);for(let i=2;i<o.pts.length;i+=2)g.lineTo(o.pts[i]*k,-o.pts[i+1]*k);if(o.close)g.close();}
+            if(o.fill){g.fillColor=color(o.fill);if(o.stroke){g.lineWidth=Math.max(1,o.lw*k);g.strokeColor=color(o.stroke);g.fill();g.stroke();}else g.fill();}
+            else if(o.stroke){g.lineWidth=Math.max(1,o.lw*k);g.strokeColor=color(o.stroke);g.stroke();}
+        }
+    }
+    // 追思馆的卡片：小景、名字、年份和一句话人生。点开就在本机重演这段人生。
+    private lifeCards(x:number,y:number,w:number,count:number):void{
+        const gap=20,cw=(w-gap*(count-1))/count,ch=cw*.42,note=this.text('正在取回最近走完的人生……',x,y+60,w,60,this.mobile?22:15,palette.muted);
+        Net.list({tag:dataTag(),limit:count}).then((r:any)=>{
+            if(!isValid(note.node))return;
+            if(!r||!r.list||!r.list.length){note.string=r&&r.list?'还没有人留下走完的一生。你可以是第一个。':'现在连不上。不联网也可以照常开始自己的一生。';return;}
+            note.node.destroy();
+            r.list.slice(0,count).forEach((e:any,i:number)=>{
+                const cx=x+i*(cw+gap),f=this.mobile?1:.72;const card=this.box(cx,y,cw,ch+150*f);
+                if(e.card)this.drawScene(cx+1,y+1,cw-2,ch,e.card,(e.t||7)%100000);
+                this.text(e.name,cx+16,y+ch+10*f,cw-32,44*f,28*f,palette.ink,this.body,true,true);
+                this.text(e.year+' — '+(e.year+e.age)+' · '+e.bornName,cx+16,y+ch+54*f,cw-32,32*f,19*f,palette.muted);
+                this.text(e.headline||'',cx+16,y+ch+88*f,cw-32,56*f,20*f,palette.ink);
+                if(e.flowers)this.text('✿ '+e.flowers,cx+cw-110,y+ch+14*f,94,30*f,18*f,palette.red).horizontalAlign=Label.HorizontalAlign.RIGHT;
+                card.on(Node.EventType.TOUCH_END,()=>this.viewPass(()=>Net.get(e.id).then((d:any)=>{if(!d||!d.code||!isValid(this.node))return;const g=replay(d.code);if(!g)return;g.sharedId=d.id;g.flowers=d.flowers||0;this.guest=g;this.show('result');})));
+            });
+        });
+    }
     private lifeline(x:number,y:number,w:number,h:number,who:any=null):void{
         const s=who||this.s,n=this.makeNode('Lifeline');n.setPosition(x,-y);const g=n.addComponent(Graphics);
         const pad=this.mobile?36:24,x0=pad,x1=w-pad,span=x1-x0,by=h*.64,at=(age:number)=>x0+span*Math.min(100,Math.max(0,age))/100,done=s.mode==='result';
@@ -248,7 +282,7 @@ export class OneLifeApp extends Component {
         fields.forEach(([key,label,tint],i)=>{const yy=y+82+i*46;this.text(label,x+20,yy,100,36,20);this.box(x+110,yy+10,w-180,12,palette.faint,this.body,palette.faint);this.box(x+110,yy+10,(w-180)*Math.min(1,s[key]/100),12,tint,this.body,tint);this.text(String(Math.round(s[key])),x+w-56,yy,45,36,20);});
         this.text('净资产　'+this.money(s.assets)+'\n年收入　'+this.money(s.income),x+20,y+280,w-40,90,21,palette.muted);
     }
-    private scene(x:number,y:number,w:number):void{this.box(x,y,w,220);this.lifeline(x,y,w,170);this.text(area(this.s).ko+this.s.city+' · 与家人一起生活',x+16,y+180,w-32,35,18);}
+    private scene(x:number,y:number,w:number):void{this.box(x,y,w,220);this.drawScene(x+1,y+1,w-2,168,sceneModel(this.s),this.s.seed0||this.s.seed);this.text(area(this.s).ko+this.s.city+' · 与家人一起生活',x+16,y+180,w-32,35,18);}
     private focus(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,this.mobile?360:240);this.text('今年的重心',x+20,y+16,w-40,45,26,palette.ink,this.body,false,true);this.text(phase(s)+' · '+s.city+' · '+area(s).ko+(focuses(s).length&&focusHints[s.focus]?' · '+focusHints[s.focus]:''),x+20,y+70,w-40,40,18,palette.muted);
         const fs=focuses(s);if(!fs.length)this.text('还是个婴儿，正由父母抚养。童年的点滴会慢慢累积；从六岁起，可以选择每一年的重心。此时可以用8×速度快转。',x+20,y+120,w-40,200,this.mobile?24:20,palette.muted);
         else fs.forEach((f,i)=>{const col=i%3,row=Math.floor(i/3),bw=(w-56)/3;this.button(focusLabels[f],x+16+col*(bw+10),y+125+row*72,bw,60,()=>{s.focus=f;save(s);this.life();},f===s.focus);});

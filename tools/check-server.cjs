@@ -18,6 +18,8 @@ const live=o=>{const s=E.newPerson({auto:true,...o});s.mode='life';for(let i=0;i
  [st,b]=await j('GET','/lives/'+ids[3]);ok(st===200&&b.code,'get one');const r=E.replay(b.code);ok(r&&r.age===b.age&&r.name===b.name,'served code does not replay to the same life');
  [st,b]=await j('POST','/lives/'+ids[3]+'/flower');ok(st===200&&b.flowers===1,'flower');[st,b]=await j('POST','/lives/'+ids[3]+'/flower');ok(b.flowers===1,'same visitor counted twice');
  [st,b]=await j('GET','/lives/random');ok(st===200&&b.code&&ids.includes(b.id),'random life');[st]=await j('GET','/lives/random?tag=old');ok(st===409,'random with a stale tag');
+ [st,b]=await j('POST','/now',{id:'abc123xyz'});ok(st===200&&b.online===1&&b.recent.length&&b.recent[0].kind==='ended','now');[st,b]=await j('POST','/now',{id:'abc123xyz',born:'<b>x</b>'});ok(!b.recent.some(e=>/</.test(e.place)),'made-up place accepted');const place=E.places()[3];[st,b]=await j('POST','/now',{id:'def456uvw',born:place});ok(b.online===2&&b.recent[0].kind==='born'&&b.recent[0].place===place,'birth event');
+ [,b]=await j('GET','/lives?limit=1');ok(b.list[0].headline&&b.list[0].card&&b.list[0].card.people.length,'list entries carry headline and card scene');
  [st,b]=await j('GET','/stats');ok(st===200&&b.lives===8&&b.today===8,'stats');[st]=await j('GET','/lives/zzzzzzzz');ok(st===404,'missing id');
  p.kill();await new Promise(r=>setTimeout(r,300));p=await start();[st,b]=await j('GET','/lives/'+ids[3]);ok(st===200&&b.flowers===1,'data lost after restart');[st,b]=await j('GET','/health');ok(b.lives===8,'count after restart');
  let limitedAt=0;for(let i=0;i<60&&!limitedAt;i++){const [c]=await j('POST','/lives',{code:'x'.repeat(30)});if(c===429)limitedAt=i;}ok(limitedAt>0,'submit rate limit never triggered');

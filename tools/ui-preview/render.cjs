@@ -43,11 +43,11 @@ function boot(w, h) { cc.__frame.width = w; cc.__frame.height = h; cc.__store.cl
 const tap = (app, label) => { const hit = []; const walk = n => { const l = n.getComponent(cc.Label); if (l && String(l.string).includes(label) && n.parent && n.parent.handlers['touch-end']) hit.push(n.parent); n.children.forEach(walk); }; walk(app.root); if (!hit.length) throw new Error('没有这个按钮：' + label); hit[hit.length - 1].handlers['touch-end'].forEach(f => f()); };
 (async () => {
     // 假服务器：让联网画面有内容可看
-    const sample = []; for (let i = 0; i < 6; i++) { const s = E.newPerson({ auto: true, seed: 400 + i * 17, mode: i % 2 ? 'china' : 'world' }); s.mode = 'life'; for (let k = 0; k < 400 && s.mode === 'life'; k++) { E.nextDecision(s); if (s.pending) E.choose(s, 0); } const m = E.summary(s); sample.push({ id: 'id' + i, name: m.name, age: m.age, bornName: m.bornName, flowers: i * 3, code: E.lifeCode(s) }); }
-    Net.list = async () => ({ list: sample.map(({ code, ...r }) => r), next: 1 }); Net.get = async id => sample.find(x => x.id === id); Net.submit = async () => ({ id: 'mine' }); Net.flower = async () => ({ flowers: 9 }); Net.stats = async () => ({ lives: 1284, meanAge: 68.4 }); Net.random = async () => sample[2]; if (Net.default) Object.assign(Net.default, Net);
+    const sample = []; for (let i = 0; i < 6; i++) { const s = E.newPerson({ auto: true, seed: 400 + i * 17, mode: i % 2 ? 'china' : 'world' }); s.mode = 'life'; for (let k = 0; k < 400 && s.mode === 'life'; k++) { E.nextDecision(s); if (s.pending) E.choose(s, 0); } const m = E.summary(s); sample.push({ id: 'id' + i, t: 1000 + i * 37, name: m.name, age: m.age, year: m.year, bornName: m.bornName, headline: m.headline, card: m.card, flowers: i * 3, code: E.lifeCode(s) }); }
+    Net.list = async () => ({ list: sample.map(({ code, ...r }) => r), next: 1 }); Net.get = async id => sample.find(x => x.id === id); Net.submit = async () => ({ id: 'mine' }); Net.flower = async () => ({ flowers: 9 }); Net.stats = async () => ({ lives: 1284, meanAge: 68.4 }); Net.random = async () => sample[2]; Net.now = async () => ({ online: 37, recent: [{ t: Date.now() - 120000, kind: 'born', place: '河南' }] }); if (Net.default) Object.assign(Net.default, Net);
     const wait = () => new Promise(r => setTimeout(r, 20));
     for (const [tag, w, h] of [['m', 390, 844], ['d', 1440, 900]]) {
-        let app = boot(w, h); shot(app, tag + '-1-home', true); shot(app, tag + '-1-home-fold', false);
+        let app = boot(w, h); await wait(); await wait(); shot(app, tag + '-1-home', true); shot(app, tag + '-1-home-fold', false);
         tap(app, '众生'); await wait(); shot(app, tag + '-6-others', false);
         tap(app, sample[1].name); await wait(); await wait(); shot(app, tag + '-7-guest', true);
         app = boot(w, h); app.beginBirth(); shot(app, tag + '-2-where', false); tap(app, '中国 · 14亿人之一'); shot(app, tag + '-2-birth', true);
