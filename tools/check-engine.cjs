@@ -1,5 +1,10 @@
-// Rule-layer check, no Cocos needed: `python3 tools/generate_data.py --demo && node tools/check-engine.cjs`
-const path=require('path');const E=require(path.join(__dirname,'../assets/scripts/Engine.js'));const D=require(path.join(__dirname,'../assets/scripts/Data.js'));
+// Rule-layer check, no Cocos or generated data needed: `node tools/check-engine.cjs`
+// It runs on its own three made-up areas (low / middle / high), not on Data.js.
+const path=require('path');
+const tiers=[{le:58,gap:3,u5:95,ppp:2500,gi:.42,urb:30,agr:60,eys:7,ter:6,tfr:5.2,uem:7,imm:62,clab:30,srb:1.03},{le:71,gap:5,u5:28,ppp:11000,gi:.40,urb:55,agr:25,eys:12,ter:32,tfr:2.4,uem:8,imm:88,clab:6,srb:1.05},{le:83,gap:5,u5:4,ppp:52000,gi:.31,urb:82,agr:3,eys:17,ter:78,tfr:1.5,uem:5,imm:96,clab:0,srb:1.05}];
+const D={countries:tiers.map((t,i)=>({id:'TEST'+i,ko:'测试地区'+(i+1),b:1000000,pop:10000,wh:6,...t})),cities:{},dataInfo:{kind:'test'}};
+const Module=require('module'),realLoad=Module._load;Module._load=function(request,...rest){return request==='./Data.js'?D:realLoad.call(this,request,...rest);};
+const E=require(path.join(__dirname,'../assets/scripts/Engine.js'));
 const mem={};E.bindStorage({getItem:k=>(k in mem?mem[k]:null),setItem:(k,v)=>{mem[k]=String(v);}});
 const fails=[];const ok=(cond,msg)=>{if(!cond)fails.push(msg);};
 function live(opts){const s=E.newPerson({auto:true,...opts});s.mode='life';for(let i=0;i<400&&s.mode==='life';i++){E.nextDecision(s);if(s.pending)E.choose(s,0);}return s;}
