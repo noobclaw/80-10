@@ -41,6 +41,20 @@ ok(cn.war===0,'china: war happened');ok(cn.vocThenGaokao===0,'china: vocational 
 ok(Object.keys(cn.flavorSeen).length===3,'china: some province never showed its own lines');ok(cn.noHukouEvents===0,'china: hukou-system events fired where there is no hukou');
 ok(!cn.wrongSide,'china: a town-only line reached a village child');ok(!cn.rawTag,'china: a U:/R: tag leaked into the text');ok(cn.hkExam>50,'china: the regional exam text never appeared');
 ok(cn.left>0&&cn.follow>0&&cn.zk>500&&cn.gaokao>300&&cn.wedding>500,'china: an event family never fired');}
+// biography, share code and replay
+{let made=0,same=0,bad=0,manual=0;const hist=s=>JSON.stringify(s.history.map(h=>h.age+h.text));
+for(let i=0;i<300;i++){const cn=i%3===0;let s;
+ if(i%2){s=live({seed:9000+i*7919,mode:cn?'china':'world'});}
+ else{s=E.newPerson({seed:9000+i*7919,mode:cn?'china':'world'});s.mode='life';s.speed=16;let k=i;for(let j=0;j<300000&&s.mode==='life';j++){E.advance(s,1000);if(s.pending){k=(k*31+7)%97;E.choose(s,k%s.pending.choices.length);}}manual++;}
+ ok(s.mode==='result','share: life '+i+' did not end');
+ const b=E.biography(s),code=E.lifeCode(s);made++;
+ ok(b.lines.length>=3&&b.lines.length<=6,'biography: '+b.lines.length+' lines');ok(!/undefined|NaN|null/.test(JSON.stringify([b.title,b.lines,b.compare,b.paragraphs])),'biography: broken text in life '+i);
+ ok(/^[A-Za-z0-9_-]+$/.test(code)&&code.length<1500,'share code: bad shape or too long ('+code.length+')');
+ const r=E.replay(code);if(r&&r.age===s.age&&r.cause===s.cause&&hist(r)===hist(s))same++;
+ const cut=code.slice(0,-6)+'AAAAAA',r2=E.replay(cut);if(r2&&hist(r2)!==hist(s)&&r2.age!==s.age)bad++;}
+ok(same===made,'replay: only '+same+' of '+made+' lives came back identical');ok(manual>100,'replay: manual lives not covered');
+ok(E.replay('')===null&&E.replay('abc')===null&&E.replay(E.lifeCode(live({seed:1})).replace(/^.{8}/,'W251bGwsMQ'))===null,'replay: accepted a broken code');
+report.share={lives:made,identical:same,manual};}
 // same seed, same life
 const one=live({seed:42,country:ids[1]}),two=live({seed:42,country:ids[1]});
 ok(one.age===two.age&&JSON.stringify(one.history.map(h=>h.text))===JSON.stringify(two.history.map(h=>h.text)),'same seed gave a different life');

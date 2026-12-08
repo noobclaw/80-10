@@ -3,7 +3,7 @@
 // 所有随机都来自存档里的种子，读档重来得到同一结果。
 // 模型说明见 README「规则模型」；这里的公式是游戏规则，不是现实预测。
 
-exports.sceneModel = exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
+exports.replay = exports.lifeCode = exports.biography = exports.summary = exports.RULES = exports.sceneModel = exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
 let storage;
 function bindStorage(adapter) { storage = adapter; }
 exports.bindStorage = bindStorage;
@@ -13,6 +13,9 @@ exports.clamp = clamp;
 exports.archiveKey = 'one-life.rebuild.archive.v2';
 exports.liveKey = 'one-life.rebuild.current.v2';
 const VERSION = 2;
+// 规则版本：规则或文字一改就要加一。分享码只在同一规则版本、同一份数据下才能原样重演。
+const RULES = '0.3.0';
+exports.RULES = RULES;
 
 // ---------- 随机 ----------
 function random(s) { let x = s.seed | 0; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; s.seed = x >>> 0; return s.seed / 4294967296; }
@@ -192,11 +195,14 @@ function migrate(s) {
 
 // ---------- 出生 ----------
 function newPerson(options = {}) {
-    const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
+    const opt = { seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
+    const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, trail: { p: [], f: [], a: [] }, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
+    s.seed0 = s.seed;
     const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : Data.countries;
     let roll = random(s) * list.reduce((n, c) => n + c[field], 0), c = list[list.length - 1];
     for (const entry of list) { roll -= entry[field]; if (roll <= 0) { c = entry; break; } }
     if (options.country) c = byId(options.country);
+    opt.seed = s.seed0; s.opt = opt;
     s.country = c.id;
     s.cn = !!c.cn; s.game = s.cn ? 'china' : 'world';
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
@@ -250,9 +256,24 @@ function offer(s, id, title, body, choices, repeat = false) {
     s.queue.push({ id, title, body, choices });
     pump(s);
 }
-function pump(s) { while (!s.pending && s.queue.length) { s.pending = s.queue.shift(); if (s.auto) choose(s, autoPick(s, s.pending.choices)); } }
+function pump(s) {
+    while (!s.pending && s.queue.length) {
+        s.pending = s.queue.shift();
+        if (s.replaying) {
+            // 自动选的当场选掉；玩家自己选的留到这一年走完再选，和当时的先后一致。
+            const step = s.replaying.p[0];
+            if (!step || step[1] !== 1) return;
+            s.replaying.p.shift();
+            const pickIndex = autoPick(s, s.pending.choices);
+            if (pickIndex !== step[0]) s.replaying.bad = true;
+            chooseNow(s, pickIndex, true);
+        }
+        else if (s.auto) chooseNow(s, autoPick(s, s.pending.choices), true);
+    }
+}
 function autoPick(s, choices) { const likes = TEMPER_LIKES[s.temper] || {}; return weighted(s, choices.map(o => (o.w || 1) * (likes[o.kind] || 1))); }
-function choose(s, index) {
+function choose(s, index) { chooseNow(s, index, false); }
+function chooseNow(s, index, auto) {
     if (!s.pending) return;
     FACT_CN = !!area(s).cn;
     const d = s.pending, o = d.choices[index];
@@ -260,6 +281,7 @@ function choose(s, index) {
     for (const [key, value] of Object.entries(o.effect || {})) s[key] = typeof value === 'number' ? (s[key] || 0) + value : value;
     tidy(s);
     s.decisions.push(d.id);
+    s.trail.p.push([index, auto ? 1 : 0]);
     s.pending = null;
     log(s, `${d.title}：${o.label}。`);
     if (o.act && ACTS[o.act]) ACTS[o.act](s);
@@ -390,6 +412,85 @@ const REGION_TEXT = {
 };
 const regionOf = s => (s.cn && !s.abroad ? birthArea(s).region : null);
 
+// ---------- 一生的摘要、生平与分享码 ----------
+// 全部由规则和固定句式生成，没有玩家输入的文字。
+function summary(s) {
+    const b = birthArea(s), here = area(s), gone = s.mode === 'result';
+    const edu = s.flags.master ? '研究生' : s.education >= 3 ? '大学' : s.flags.vocational ? '职业学校' : s.schoolYears >= 12 ? '高中' : s.schoolYears >= 9 ? '初中' : s.schoolYears >= 6 ? '小学' : s.schoolYears > 0 ? `${s.schoolYears}年学` : '没上过学';
+    const jobs = [...new Set(s.history.slice().reverse().map(h => (/成为([^，。（]+?)[。，（]/.exec(h.text) || [])[1] || (/开始务农|回到地里/.test(h.text) ? '务农' : /进了外省的一家工厂/.test(h.text) ? '工厂工人' : null)).filter(Boolean))];
+    return {
+        id: s.id, rules: RULES, game: s.game || 'world', name: s.name, sex: s.sex, born: b.id, bornName: b.ko, bornCity: s.flags.homeCity || null, urbanBirth: s.hukou ? s.hukou === '城镇' : null, hukou: s.hukou || null,
+        year: s.year, age: s.age, alive: !gone, cause: s.cause || null, quintile: s.quintile, le: num(b.le, null), edu, schoolYears: s.schoolYears, jobs, lastJob: jobs[jobs.length - 1] || null,
+        partnered: !!s.flags.hadPartner, remarried: !!s.flags.remarried, kids: s.kids.length, kidsLost: s.kids.filter(k => !k.alive).length, grandchildren: s.grandchildren,
+        moved: s.abroad != null ? here.ko : null, citizen: !!s.flags.citizen, refugee: s.history.some(h => h.text.includes('难民营')), war: s.history.some(h => h.text.startsWith('战火')), served: !!s.flags.served,
+        leftBehind: s.flags.cnKid === 'left', followed: s.flags.cnKid === 'follow', migrant: !!s.flags.migrant, house: !!s.flags.house, ills: s.ills.map(i => i.name),
+        lostMother: s.motherGone || null, lostFather: s.fatherGone || null
+    };
+}
+exports.summary = summary;
+const WEALTH_SHORT = ['最穷的那五分之一', '偏穷的', '中等的', '偏宽裕的', '最宽裕的那五分之一'];
+// 生平：lines 是给结局卡用的三到五句；paragraphs 是结局页的完整版；compare 是与出生地预期寿命的对照。
+function biography(s) {
+    const m = summary(s), you = '你', lines = [], P = [];
+    const where = m.bornName + (m.urbanBirth === false ? '乡下' : m.urbanBirth === true ? '城里' : '');
+    lines.push(`${m.year}年生在${where}一个${WEALTH_SHORT[m.quintile - 1]}人家，是个${m.sex === '女' ? '女孩' : '男孩'}。`);
+    const kid = [];
+    if (m.leftBehind) kid.push('父母外出打工，跟着祖辈长大');
+    if (m.followed) kid.push('跟着父母进城上学');
+    if (m.lostMother && m.lostMother < 18 || m.lostFather && m.lostFather < 18) kid.push('没成年就失去了' + (m.lostMother && m.lostMother < 18 && m.lostFather && m.lostFather < 18 ? '父母' : m.lostMother && m.lostMother < 18 ? '母亲' : '父亲'));
+    const school = m.schoolYears ? (m.edu.endsWith('年学') ? `只上了${m.edu}` : `读到${m.edu}`) : '没有上过学';
+    lines.push((kid.length ? kid.join('，') + '；' : '') + school + (m.jobs.length ? `，后来${m.jobs.length > 2 ? '做过' + m.jobs.slice(0, 3).join('、') : m.jobs.map(j => (j === '务农' ? '务农' : '当' + j)).join('，又')}` : '') + '。');
+    const fam = [];
+    if (m.partnered) fam.push(m.remarried ? '结过两次伴' : '有过一位伴侣'); else if (m.age >= 30) fam.push('一直一个人');
+    if (m.kids) fam.push(`养育了${m.kids}个孩子` + (m.kidsLost ? `，其中${m.kidsLost}个没能长大` : '') + (m.grandchildren ? `，见到了${m.grandchildren}个孙辈` : ''));
+    if (fam.length) lines.push(fam.join('，') + '。');
+    const road = [];
+    if (m.war) road.push('经历过战乱'); if (m.refugee) road.push('当过难民'); if (m.served) road.push('被征去当过兵');
+    if (m.migrant) road.push('在外省的工厂做过工'); if (m.moved) road.push(`后来去了${m.moved}` + (m.citizen ? '并入了籍' : ''));
+    if (m.house) road.push('还了很多年房贷');
+    if (road.length) lines.push(road.join('，') + '。');
+    if (!m.alive) lines.push(`${m.age}岁时因${m.cause}去世。`); else lines.push(`现在${m.age}岁。`);
+    let compare = '';
+    if (!m.alive && m.le) { const d = Math.round(m.age - m.le); compare = d >= 3 ? `比${m.bornName}的预期寿命（${m.le}岁）多活了${d}年。` : d <= -3 ? `比${m.bornName}的预期寿命（${m.le}岁）少活了${-d}年。` : `和${m.bornName}的预期寿命（${m.le}岁）差不多。`; }
+    // 完整版：按人生阶段把记录里的大事串起来
+    const big = s.history.slice().reverse().filter(h => h.big || /^(你被录取了|你考上了|你从|你找到了工作|你的第|你当上了|你入了|你失业了|最后一笔房贷|中考成绩|查出了)/.test(h.text));
+    const stages = [['童年', 0, 12], ['少年', 13, 19], ['青年', 20, 39], ['中年', 40, 64], ['晚年', 65, 200]];
+    for (const [title, from, to] of stages) { const part = big.filter(h => h.age >= from && h.age <= to).map(h => `${h.age}岁，${h.text.replace(/（[^）]*）$/, '').replace(/^(查出了[^：。]+)：[^。]*。/, '$1。')}`); if (part.length) P.push({ title, text: part.join('') }); }
+    return { name: m.name, title: `${m.name}（${m.year}—${m.alive ? '' : m.year + m.age}）`, lines, compare, paragraphs: P, summary: m };
+}
+exports.biography = biography;
+// 分享码：种子、开局选项和一路上的选择。拿到它就能在同一规则、同一份数据下把这一生原样重演出来，不需要服务器保存任何内容。
+const b64 = { enc: t => (typeof Buffer !== 'undefined' ? Buffer.from(t, 'utf8').toString('base64') : btoa(unescape(encodeURIComponent(t)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), dec: t => { const x = t.replace(/-/g, '+').replace(/_/g, '/'); return typeof Buffer !== 'undefined' ? Buffer.from(x, 'base64').toString('utf8') : decodeURIComponent(escape(atob(x))); } };
+function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([RULES, o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a])); }
+exports.lifeCode = lifeCode;
+// 重演。成功返回走完（或走到分享时那个年龄）的状态；规则版本不同、数据不同或码被改过时返回 null。
+function replay(code) {
+    let v;
+    try { v = JSON.parse(b64.dec(String(code))); } catch { return null; }
+    if (!Array.isArray(v) || v[0] !== RULES || !Array.isArray(v[8]) || v[8].length > 400 || !Array.isArray(v[9]) || !Array.isArray(v[10]) || !(v[7] >= 0 && v[7] <= 116)) return null;
+    const keep = storage, noStore = { getItem: () => null, setItem: () => { } };
+    storage = noStore;
+    try {
+        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined });
+        if (v[5] && s.country !== v[5]) return null;
+        s.mode = 'life'; s.auto = false;
+        s.replaying = { p: v[8].map(n => [n >> 1, n & 1]), f: v[9].slice(), a: v[10].slice(), bad: false };
+        for (let i = 0; i < 130 && s.mode === 'life' && s.age < v[7] && !s.replaying.bad; i++) {
+            completeYear(s);
+            while (s.pending && !s.replaying.bad) {
+                const step = s.replaying.p.shift(), d = s.pending;
+                if (!step) { if (s.age !== v[7]) s.replaying.bad = true; break; }
+                if (step[1] === 1 || !d.choices[step[0]]) { s.replaying.bad = true; break; }
+                chooseNow(s, step[0], false);
+            }
+        }
+        const ok = !s.replaying.bad && s.age === v[7] && !s.replaying.p.length;
+        delete s.replaying;
+        return ok ? s : null;
+    } catch { return null; } finally { storage = keep; }
+}
+exports.replay = replay;
+
 // ---------- 画面要画什么 ----------
 // 只描述「这一年该画什么」，不管怎么画。美术和界面按这份数据出图，规则层不依赖任何引擎。
 function sceneModel(s) {
@@ -502,6 +603,9 @@ function daily(s) {
 }
 function completeYear(s) {
     FACT_CN = !!area(s).cn;
+    // 记下这一年结束时的重心和是否自动：重演一生时照着走。
+    if (s.replaying) { const f = s.replaying.f, a = s.replaying.a; if (f.length && f[0][0] === s.age) s.focus = f.shift()[1]; if (a.length && a[0][0] === s.age) s.auto = !!a.shift()[1]; }
+    else { const t = s.trail; if (!t.f.length || t.f[t.f.length - 1][1] !== s.focus) t.f.push([s.age, s.focus]); if (!t.a.length || !!t.a[t.a.length - 1][1] !== !!s.auto) t.a.push([s.age, s.auto ? 1 : 0]); }
     s.age++; s.part = 0;
     const fx = FOCUS_FX[s.focus] || FOCUS_FX.balance;
     ['health', 'happiness', 'knowledge', 'relations'].forEach((k, i) => s[k] = clamp(s[k] + fx[i] + (random(s) - .5) * 2 - (k === 'health' && s.age > 50 ? .7 : 0)));
