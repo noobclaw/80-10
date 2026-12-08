@@ -75,8 +75,15 @@ function yearlyRisk(s) { const h = curveFor(area(s), s.sex)[clamp(s.age - 1, 0, 
 function drawDeathAge(s, c, sex, from = 0) { const h = curveFor(c, sex); for (let a = from; a < h.length; a++) if (chance(s, h[a])) return a; return 115; }
 
 // ---------- 文案 ----------
-const fullNames = { CHN: ['陈沐言', '林知远', '许安宁', '周予安', '沈星禾', '陆景行'], IND: ['Aarav Sharma', 'Anaya Patel', 'Ishaan Kumar', 'Diya Singh'], FRA: ['Léna Mercier', 'Louis Martin', 'Camille Bernard', 'Gabriel Laurent'], USA: ['Emma Williams', 'Noah Miller', 'Olivia Bennett', 'Ethan Wilson'], JPN: ['佐藤陽葵', '鈴木悠真', '高橋結衣', '田中陽翔'], NGA: ['Ada Okafor', 'Chidi Eze', 'Amara Bello'], KOR: ['김서연', '이민준', '박지우'], BRA: ['Lucas Silva', 'Ana Costa', 'Gabriel Santos'] };
-const anyNames = ['Alex Morgan', 'Mira Santos', 'Samir Ali', 'Lina Martin', 'Daniel Silva', 'Amara Diallo', 'Noor Rahman', 'Tomas Novak'];
+// 名字按性别分开；没有名单的地区用通用名单。
+const fullNames = {
+    CHN: { 男: ['林知远', '陆景行', '周予安', '陈沐言'], 女: ['许安宁', '沈星禾', '周予安', '陈沐言'] }, IND: { 男: ['Aarav Sharma', 'Ishaan Kumar'], 女: ['Anaya Patel', 'Diya Singh'] },
+    FRA: { 男: ['Louis Martin', 'Gabriel Laurent'], 女: ['Léna Mercier', 'Camille Bernard'] }, USA: { 男: ['Noah Miller', 'Ethan Wilson'], 女: ['Emma Williams', 'Olivia Bennett'] },
+    JPN: { 男: ['鈴木悠真', '田中陽翔'], 女: ['佐藤陽葵', '高橋結衣'] }, NGA: { 男: ['Chidi Eze'], 女: ['Ada Okafor', 'Amara Bello'] },
+    KOR: { 男: ['이민준'], 女: ['김서연', '박지우'] }, BRA: { 男: ['Lucas Silva', 'Gabriel Santos'], 女: ['Ana Costa'] }
+};
+const anyNames = { 男: ['Alex Morgan', 'Samir Ali', 'Daniel Silva', 'Tomas Novak'], 女: ['Mira Santos', 'Lina Martin', 'Amara Diallo', 'Noor Rahman'] };
+const nameFor = (s, id, sex) => pick(s, (fullNames[id] || anyNames)[sex]);
 const wealthWords = ['最贫困的五分之一', '偏低收入', '中等收入', '偏高收入', '最富裕的五分之一'];
 const TEMPERS = { warm: '重感情', driven: '有冲劲', curious: '爱琢磨', lively: '坐不住' };
 const TEMPER_LIKES = { warm: { family: 2.2, rest: 1.2 }, driven: { work: 2.2, learn: 1.3 }, curious: { learn: 2.2, hobby: 1.4 }, lively: { health: 1.8, hobby: 1.6 } };
@@ -139,12 +146,12 @@ function causeOfDeath(s) {
 }
 
 // ---------- 战乱与迁移 ----------
-// conf：该地区的冲突强度（0到1），由战斗死亡人数和难民人数相对人口算出；没有数据就不会发生战乱。
+// conf：该地区的冲突强度（0到1），由近五年的战斗死亡人数相对人口算出；没有数据就不会发生战乱。
 // mig：每千人每年的净迁移（负数为净流出）；没有数据就不会出现出国的机会。
 function war(s) {
     const c = area(s), a = s.age, conf = clamp(num(c.conf, 0), 0, 1);
     if (!s.war) {
-        if (conf > 0 && !s.refugee && chance(s, conf * .07)) { s.war = { since: a }; s.happiness = clamp(s.happiness - 10); log(s, `战火烧到了你住的地方。` + fact('该地区近年有武装冲突的伤亡或难民记录'), true); if (a >= 12) offer(s, 'flee' + a, '走还是留', '很多人开始往外逃。', [option('带上能带的东西离开', { relations: -6, happiness: -4 }, '成为难民', 'family', 'flee'), option('留下来', { happiness: -3 }, '日子会很难', 'work')], true); }
+        if (conf > 0 && !s.refugee && chance(s, conf * .07)) { s.war = { since: a }; s.happiness = clamp(s.happiness - 10); log(s, `战火烧到了你住的地方。` + fact('该地区近五年有武装冲突的伤亡记录'), true); if (a >= 12) offer(s, 'flee' + a, '走还是留', '很多人开始往外逃。', [option('带上能带的东西离开', { relations: -6, happiness: -4 }, '成为难民', 'family', 'flee'), option('留下来', { happiness: -3 }, '日子会很难', 'work')], true); }
         return;
     }
     s.health = clamp(s.health - 2); s.happiness = clamp(s.happiness - 3);
@@ -187,7 +194,7 @@ function newPerson(options = {}) {
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
     s.urban = random(s) * 100 < num(c.urb, 50);
     s.city = s.urban ? cityOf(s, c) : '乡村';
-    s.name = pick(s, fullNames[c.id] || anyNames);
+    s.name = nameFor(s, c.id, s.sex);
     s.temper = pick(s, Object.keys(TEMPERS));
     s.wealth = quintileShare(c.gi)[s.quintile - 1];
     // 家人：父母各自按同一地区的死亡率走完一生；兄弟姐妹人数围绕总和生育率。
@@ -201,7 +208,7 @@ function newPerson(options = {}) {
     s.schoolPlan = Math.round(clamp(num(c.eys, 12) + (s.quintile - 3) * 1.1 * clamp(num(c.gi, .35) / .35, .6, 1.7) + (s.urban ? .6 : -.9) + gauss(s) * 1.6, 0, 17));
     s.health = 74 + Math.round(random(s) * 18);
     s.happiness = 45 + Math.round(random(s) * 20);
-    s.peers = Array.from({ length: 4 }, () => { const p = pick(s, Data.countries), sex = chance(s, .51) ? '男' : '女'; return { name: pick(s, fullNames[p.id] || anyNames), country: p.ko, cid: p.id, sex, quintile: 1 + Math.floor(random(s) * 5), longevity: drawDeathAge(s, p, sex), note: '刚出生' }; });
+    s.peers = Array.from({ length: 4 }, () => { const p = pick(s, Data.countries), sex = chance(s, .51) ? '男' : '女'; return { name: nameFor(s, p.id, sex), country: p.ko, cid: p.id, sex, quintile: 1 + Math.floor(random(s) * 5), longevity: drawDeathAge(s, p, sex), note: '刚出生' }; });
     s.yearSec = s.duration * 60 / expectedLife(c, s.sex);
     log(s, `${s.year}年，你出生在${c.ko}${s.city === '乡村' ? '的乡村' : s.city}，家里属于当地${wealthWords[s.quintile - 1]}，是个${s.sex === '女' ? '女孩' : '男孩'}。${s.siblings ? `上面有${s.siblings}个兄弟姐妹。` : '你是家里第一个孩子。'}`);
     return s;
