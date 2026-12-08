@@ -5,7 +5,7 @@ const fs = require('fs'), os = require('os'), path = require('path'), cp = requi
 const root = path.resolve(__dirname, '..', '..'), work = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-')), outDir = path.resolve(process.argv[2] || path.join(root, 'qa', 'evidence', 'ui'));
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'assets/scripts'))) if (f.endsWith('.js')) fs.copyFileSync(path.join(root, 'assets/scripts', f), path.join(work, f));
-fs.writeFileSync(path.join(work, 'shim.d.ts'), "declare module 'cc';declare module 'cc/env';declare module '*.js';declare const wx:any;");
+fs.writeFileSync(path.join(work, 'shim.d.ts'), "declare module 'cc';declare module 'cc/env';declare module '*.js';declare const wx:any;declare const tap:any;");
 try { cp.execFileSync('tsc', ['--ignoreConfig', '--target', 'es2020', '--module', 'commonjs', '--experimentalDecorators', '--skipLibCheck', '--noCheck', '--esModuleInterop', '--outDir', work, path.join(work, 'shim.d.ts'), path.join(root, 'assets/scripts/LifeApp.ts')], { stdio: 'pipe' }); } catch (e) { if (!fs.existsSync(path.join(work, 'LifeApp.js'))) { console.error(String(e.stdout)); process.exit(1); } }
 const cc = require('./cc-stub.cjs'); cc.__assets = path.join(root, 'assets/resources');
 const load = Module._load; Module._load = function (req, ...r) { if (req === 'cc') return cc; if (req === 'cc/env') return { DEBUG: false }; return load.call(this, req, ...r); };

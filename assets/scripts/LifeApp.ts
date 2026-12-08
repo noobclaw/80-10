@@ -5,6 +5,7 @@ import Data from './Data.js';
 const {countries,dataInfo}=Data;
 import Engine from './Engine.js';
 import Net from './Net.js';
+import Platform from './Platform.js';
 const {bindStorage,newPerson,area,phase,focuses,focusLabels,focusHints,birthArea,advance,nextDecision,choose,save,load,loadArchive,log,expectedLife,biography,lifeCode,replay,dataTag}=Engine;
 const {ccclass}=_decorator;
 // 配色：灰白纸、墨黑字、朱砂红、石青蓝。
@@ -32,6 +33,8 @@ export class OneLifeApp extends Component {
         resources.load('audio/tap',AudioClip,(e,a)=>{if(!e&&isValid(this.node))this.tapClip=a;});
         resources.load('audio/station',AudioClip,(e,a)=>{if(!e&&isValid(this.node))this.musicSource.clip=a;});
         this.show('home');
+        // 从别人的分享点进来：直接看那段人生。
+        const invited=Platform.launchLife();if(invited)Net.get(invited).then((d:any)=>{if(!d||!d.code||!isValid(this.node))return;const g=replay(d.code);if(!g)return;g.sharedId=d.id;g.flowers=d.flowers||0;this.guest=g;this.show('result');});
         resources.load('world-points',JsonAsset,(err,asset)=>{if(!err&&isValid(this.node)){this.worldPoints=asset.json as number[][];if(this.screen==='home')this.show('home');}});
         game.on(Game.EVENT_HIDE,this.hide,this);
         if(DEBUG)(globalThis as any).__oneLife=()=>({screen:this.screen,state:this.s,targets:this.tapTargets,offset:this.scroll?.getScrollOffset().y||0,width:this.width,height:this.height});
@@ -262,23 +265,33 @@ export class OneLifeApp extends Component {
         });
     }
     private result():void{
-        const s=this.guest||this.s,guest=!!this.guest,bio=biography(s);this.page(guest?1950:2060);const x=this.mobile?30:360,w=this.mobile?660:720;
-        this.text(guest?'另一个人的一生':'一段人生，走到了最后',x,50,w,45,24,palette.teal);this.text(s.name,x,125,w,100,55,palette.ink,this.body,true,true);
-        this.text(s.year+' — '+(s.year+s.age)+' · '+birthArea(s).ko+(s.abroad!=null?' → '+area(s).ko:'')+(s.cause?' · '+s.cause:''),x,245,w,65,30,palette.muted);this.box(x,350,w,220);this.lifeline(x,350,w,220,s);
-        this.text(guest?'在同一个世界上，\n有人这样过完了一生。':'在80亿人之中，\n你曾经成为过这个人。\n谢谢你，陪伴这一生。',x,640,w,220,40,palette.ink,this.body,true);
-        this.text('走过 '+s.age+' 年　·　留下 '+s.history.length+' 个片段',x,930,w,65,28);
-        this.box(x,1010,w,400);this.text(bio.lines.join('\n')+(bio.compare?'\n'+bio.compare:''),x+24,1030,w-48,360,24,palette.ink);
-        let y=1450;
+        const s=this.guest||this.s,guest=!!this.guest,bio=biography(s);this.page(guest?1620:1750);const x=this.mobile?30:360,w=this.mobile?660:720;
+        // 上半页是一张可以直接截图的结局卡。
+        this.box(x,30,w,890);
+        this.text(guest?'另一个人的一生':'一段人生，走到了最后',x+28,56,w-56,40,22,palette.teal);
+        this.text(s.name,x+28,104,w-56,90,54,palette.ink,this.body,true,true);
+        this.text(s.year+' — '+(s.year+s.age)+' · '+birthArea(s).ko+(s.abroad!=null?' → '+area(s).ko:'')+(s.cause?' · '+s.cause:''),x+28,206,w-56,50,26,palette.muted);
+        this.lifeline(x,270,w,200,s);
+        this.box(x+28,488,w-56,2,palette.faint,this.body,palette.faint);
+        this.text(bio.lines.join('\n')+(bio.compare?'\n'+bio.compare:''),x+28,510,w-56,300,24,palette.ink);
+        this.box(x+28,828,w-56,2,palette.ink,this.body,palette.ink);
+        this.text('80亿分之一',x+28,846,220,44,26,palette.ink,this.body,true);
+        this.text('走过 '+s.age+' 年 · 留下 '+s.history.length+' 个片段',x+w-360,852,332,36,20,palette.muted).horizontalAlign=Label.HorizontalAlign.RIGHT;
+        this.text(guest?'在同一个世界上，\n有人这样过完了一生。':'在80亿人之中，你曾经成为过这个人。\n谢谢你，陪伴这一生。',x,960,w,100,30,palette.ink,this.body,true);
+        let y=1100;
+        const share=()=>{if(s.sharedId&&Platform.canShare()){this.button('发给好友',x,y,w,85,()=>{Platform.shareLife(s.sharedId,s.name+'的一生');});y+=110;}};
         if(guest){
             const count=this.text('已有 '+(s.flowers||0)+' 人献花',x,y,w,40,22,palette.muted);y+=55;
             this.button('献一朵花',x,y,w,85,()=>{Net.flower(s.sharedId).then((r:any)=>{if(r&&isValid(count.node))count.string='已有 '+r.flowers+' 人献花';});},true);y+=110;
+            share();
             this.button('再看一段',x,y,w,85,()=>this.others());y+=110;
         }else{
             // 走完的一生自动留一份人生码在服务器上：没有名字以外的文字，也没有账号。
-            if(!s.sharedId&&s.mode==='result')Net.submit(lifeCode(s)).then((r:any)=>{if(r&&r.id){s.sharedId=r.id;const live=load();if(live&&live.id===s.id)save(s);}});
-            this.button('追思馆',x,y,w,85,()=>this.archive());y+=110;
-            this.button('看看别人的人生',x,y,w,85,()=>this.others());y+=110;
+            if(!s.sharedId&&s.mode==='result')Net.submit(lifeCode(s)).then((r:any)=>{if(r&&r.id){s.sharedId=r.id;const live=load();if(live&&live.id===s.id)save(s);if(this.screen==='result'&&!this.guest&&this.s===s&&Platform.canShare())this.result();}});
             this.button('再出生一次',x,y,w,85,()=>{this.s=null;this.beginBirth();},true);y+=110;
+            share();
+            this.button('看看别人的人生',x,y,w,85,()=>this.others());y+=110;
+            this.button('追思馆',x,y,w,85,()=>this.archive());y+=110;
         }
         this.button('回到首页',x,y,w,75,()=>this.show('home'));
     }
