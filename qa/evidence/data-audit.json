@@ -1,0 +1,533 @@
+{
+  "responses": {
+    "SE.SCH.LIFE": {
+      "field": "eys",
+      "metadata": {
+        "message": [
+          {
+            "id": "120",
+            "key": "Invalid value",
+            "value": "The provided parameter value is not valid"
+          }
+        ]
+      },
+      "records": 0,
+      "returnedValues": 0,
+      "includedAreasWithIndicatorYear": 0
+    },
+    "SL.UEM.TOTL.ZS": {
+      "field": "uem",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 235,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 235,
+      "returnedValues": 235,
+      "includedAreasWithIndicatorYear": 174
+    },
+    "SH.IMM.IDPT": {
+      "field": "imm",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 241,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 241,
+      "returnedValues": 241,
+      "includedAreasWithIndicatorYear": 176
+    },
+    "SL.TLF.0714.ZS": {
+      "field": "clab",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 100,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 100,
+      "returnedValues": 100,
+      "includedAreasWithIndicatorYear": 100
+    },
+    "SP.POP.BRTH.MF": {
+      "field": "srb",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 265,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 265,
+      "returnedValues": 265,
+      "includedAreasWithIndicatorYear": 177
+    },
+    "SH.DTH.COMM.ZS": {
+      "field": "dcom",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 233,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 233,
+      "returnedValues": 233,
+      "includedAreasWithIndicatorYear": 176
+    },
+    "SH.DTH.NCOM.ZS": {
+      "field": "dncd",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 233,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 233,
+      "returnedValues": 233,
+      "includedAreasWithIndicatorYear": 176
+    },
+    "SH.DTH.INJR.ZS": {
+      "field": "dinj",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 233,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 233,
+      "returnedValues": 233,
+      "includedAreasWithIndicatorYear": 176
+    },
+    "VC.BTL.DETH": {
+      "field": "btl",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 140,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 140,
+      "returnedValues": 140,
+      "includedAreasWithIndicatorYear": 108
+    },
+    "SM.POP.REFG.OR": {
+      "field": "refo",
+      "metadata": {
+        "message": [
+          {
+            "id": "120",
+            "key": "Invalid value",
+            "value": "The provided parameter value is not valid"
+          }
+        ]
+      },
+      "records": 0,
+      "returnedValues": 0,
+      "includedAreasWithIndicatorYear": 0
+    },
+    "SM.POP.NETM": {
+      "field": "netm",
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 20000,
+        "total": 265,
+        "sourceid": null,
+        "lastupdated": "2026-11-11"
+      },
+      "records": 265,
+      "returnedValues": 265,
+      "includedAreasWithIndicatorYear": 177
+    }
+  },
+  "samples": [
+    {
+      "id": "CHN",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2022",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2024",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2023",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "IND",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2023",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2025",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2012",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2024",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "NGA",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2022",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2011",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2011",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2024",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "JPN",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2020",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2023",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "USA",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2024",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2022",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2001",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "SYR",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2022",
+        "gi": "2022",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2016",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2006",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2024",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "AFG",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2024",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2020",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2011",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2024",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "BRA",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2024",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2024",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2015",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "PAK",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2024",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2024",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2011",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2024",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    },
+    {
+      "id": "ETH",
+      "years": {
+        "b_rate": "2024",
+        "population": "2025",
+        "le": "2024",
+        "female": "2024",
+        "male": "2024",
+        "u5": "2024",
+        "ppp": "2025",
+        "gi": "2021",
+        "urb": "2025",
+        "agr": "2025",
+        "ter": "2014",
+        "tfr": "2024",
+        "uem": "2025",
+        "imm": "2024",
+        "clab": "2011",
+        "srb": "2024",
+        "dcom": "2021",
+        "dncd": "2021",
+        "dinj": "2021",
+        "btl": "2024",
+        "netm": "2025"
+      },
+      "eysIsFallback": true
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "LKA",
+      "name": "斯里兰卡",
+      "conf": 1,
+      "battleYear": "2009",
+      "refugeeYear": null
+    },
+    {
+      "id": "UKR",
+      "name": "乌克兰",
+      "conf": 1,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "ISR",
+      "name": "以色列",
+      "conf": 1,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "LBN",
+      "name": "黎巴嫩",
+      "conf": 1,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "BIH",
+      "name": "波黑",
+      "conf": 1,
+      "battleYear": "1995",
+      "refugeeYear": null
+    },
+    {
+      "id": "LBR",
+      "name": "利比里亚",
+      "conf": 0.78,
+      "battleYear": "2003",
+      "refugeeYear": null
+    },
+    {
+      "id": "MDA",
+      "name": "摩尔多瓦",
+      "conf": 0.62,
+      "battleYear": "1992",
+      "refugeeYear": null
+    },
+    {
+      "id": "HRV",
+      "name": "克罗地亚",
+      "conf": 0.533,
+      "battleYear": "1995",
+      "refugeeYear": null
+    },
+    {
+      "id": "PAN",
+      "name": "巴拿马",
+      "conf": 0.503,
+      "battleYear": "1989",
+      "refugeeYear": null
+    },
+    {
+      "id": "GEO",
+      "name": "格鲁吉亚",
+      "conf": 0.394,
+      "battleYear": "2008",
+      "refugeeYear": null
+    },
+    {
+      "id": "SOM",
+      "name": "索马里",
+      "conf": 0.291,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "SYR",
+      "name": "叙利亚",
+      "conf": 0.267,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "BFA",
+      "name": "布基纳法索",
+      "conf": 0.228,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "SDN",
+      "name": "苏丹",
+      "conf": 0.226,
+      "battleYear": "2024",
+      "refugeeYear": null
+    },
+    {
+      "id": "COM",
+      "name": "科摩罗",
+      "conf": 0.159,
+      "battleYear": "1997",
+      "refugeeYear": null
+    }
+  ]
+}

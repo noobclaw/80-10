@@ -1,0 +1,453 @@
+{
+  "id": "CHN",
+  "seed": 3450571044,
+  "country": "CHN",
+  "name": "周予安",
+  "birthOpened": true,
+  "decisionTitles": [
+    "5岁，停一停",
+    "第一天上学",
+    "15岁，停一停",
+    "中学读完了",
+    "有机会去国外",
+    "30岁，停一停",
+    "遇见一个人",
+    "另一份工作找上门",
+    "要不要孩子",
+    "查出了抑郁症",
+    "50岁，停一停",
+    "该不该停下来",
+    "70岁，停一停",
+    "摔伤",
+    "查出了心脏病"
+  ],
+  "screenshots": [],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "sourceRecords": [
+    {
+      "age": 17,
+      "text": "你被录取了。（该地区高等教育毛入学率约77%；世界银行 WDI）",
+      "star": false,
+      "big": false
+    }
+  ],
+  "peerNotes": [
+    "18岁 · 在工作",
+    "18岁 · 在工作",
+    "18岁 · 在工作",
+    "18岁 · 在上学"
+  ],
+  "ended": true,
+  "age": 96,
+  "cause": "心脏病",
+  "birthCountry": "CHN",
+  "finalCountry": "QAT",
+  "abroad": 18,
+  "checkpoints": {
+    "recorded": true,
+    "focus": true,
+    "peers": true,
+    "decision": true
+  },
+  "brokenHistory": [],
+  "history": [
+    {
+      "age": 96,
+      "text": "你在96岁时因心脏病离开了这个世界。（该地区出生时预期寿命约82.52岁；世界银行 WDI）",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 93,
+      "text": "老朋友又少了一位，你去送了他。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 92,
+      "text": "你学着用一样新东西，学得很慢，但学会了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 91,
+      "text": "你把一些东西分给了家里人。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 90,
+      "text": "查出了心脏病：花钱好好治。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 88,
+      "text": "晚饭后，你给很久没联系的人打了个电话。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 86,
+      "text": "有个年轻人来请教你，你讲得很高兴。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 85,
+      "text": "你的记性不如从前，开始把事情写在纸上。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 80,
+      "text": "摔伤：花钱好好治。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 79,
+      "text": "天气转凉，旧伤又开始疼。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 77,
+      "text": "你在窗台上种的东西开花了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 72,
+      "text": "你翻出一张旧照片，看了很久。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 71,
+      "text": "你坐在门口，看了一下午来来往往的人。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 70,
+      "text": "70岁，停一停：够了，我很知足。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 68,
+      "text": "你当上了祖辈。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 67,
+      "text": "早晨的散步成了你一天里最喜欢的时间。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 67,
+      "text": "父母留下的东西分到了你手里。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 67,
+      "text": "你的母亲去世了。",
+      "star": false,
+      "big": true
+    },
+    {
+      "age": 65,
+      "text": "你把年轻时的事讲给孩子们听，他们半信半疑。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 64,
+      "text": "有些计划没有如期发生，日子照样往前走。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 62,
+      "text": "该不该停下来：退休，多陪家人。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 61,
+      "text": "一场大雨把出门的计划全打乱了，你在家待了一天。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 59,
+      "text": "你的父亲去世了。",
+      "star": false,
+      "big": true
+    },
+    {
+      "age": 54,
+      "text": "你把旧衣服整理出来，送给了用得上的人。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 52,
+      "text": "你入了卡塔尔的国籍。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 51,
+      "text": "有些计划没有如期发生，日子照样往前走。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 50,
+      "text": "50岁，停一停：身边的人。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 50,
+      "text": "你把一个拖了很久的决定做了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 45,
+      "text": "你生了一场小病，才想起很久没好好休息。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 43,
+      "text": "你攒钱买了一件想了很久的东西。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 42,
+      "text": "你的第2个孩子出生了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 41,
+      "text": "查出了抑郁症：花钱好好治。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 41,
+      "text": "你开始记账，发现钱都花在了哪里。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 40,
+      "text": "你换了一条回家的路，发现一家没去过的小店。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 37,
+      "text": "你的第一个孩子出生了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 37,
+      "text": "要不要孩子：要一个孩子。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 37,
+      "text": "有人向你借钱，你想了一夜。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 36,
+      "text": "一位旧友突然来信，你们约好再见面。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 35,
+      "text": "新工作不如预想，收入反而少了一些。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 35,
+      "text": "另一份工作找上门：去试试。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 35,
+      "text": "你和朋友分享了一顿简单的饭，聊到很晚。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 34,
+      "text": "你搬了一次家，扔掉很多东西，也留下一些。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 33,
+      "text": "遇见一个人：走近一些。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 30,
+      "text": "30岁，停一停：一直没放下的人。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 29,
+      "text": "邻居家办喜事，你去帮了一整天的忙。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 27,
+      "text": "你学会了做一道家乡的菜。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 21,
+      "text": "你在路上被人认错，对方道歉时你们都笑了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 21,
+      "text": "毕业后你开始找工作，成为专业人士。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 21,
+      "text": "你从大学毕业了。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 20,
+      "text": "工作上的一件小事，让你觉得自己还是有用的。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 19,
+      "text": "你熬夜做完了一件自己真正想做的事。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 18,
+      "text": "你搬到了卡塔尔城里。",
+      "star": false,
+      "big": true
+    },
+    {
+      "age": 18,
+      "text": "有机会去国外：出国。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 18,
+      "text": "你帮家里办成了一件事，大人第一次认真谢了你。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 17,
+      "text": "你被录取了。（该地区高等教育毛入学率约77%；世界银行 WDI）",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 17,
+      "text": "中学读完了：申请大学。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 17,
+      "text": "你在很多人面前出了丑，后来发现没人记得。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 15,
+      "text": "15岁，停一停：我能靠自己。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 12,
+      "text": "夜里停电，一家人挤在一起说话。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 11,
+      "text": "你第一次自己去买东西，把找回的零钱攥得很紧。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 11,
+      "text": "你升入了中学。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 9,
+      "text": "一场腹泻让你瘦了一圈。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 6,
+      "text": "第一天上学：坐到前排去。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 6,
+      "text": "你把一件旧玩具修好了，高兴了很久。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 5,
+      "text": "5岁，停一停：家里人的怀抱。",
+      "star": false,
+      "big": false
+    },
+    {
+      "age": 0,
+      "text": "2026年，你出生在中国郑州，家里属于当地偏低收入，是个女孩。你是家里第一个孩子。",
+      "star": false,
+      "big": false
+    }
+  ]
+}

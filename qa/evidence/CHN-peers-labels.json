@@ -1,0 +1,290 @@
+[
+  {
+    "text": "今年的重心",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 50,
+    "y": 13.987099999999828,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "大学生活 · 城里 · 卡塔尔 · 知识↑ 健康略↓",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 50,
+    "y": 67.98709999999983,
+    "width": 620,
+    "height": 40
+  },
+  {
+    "text": "专心学习",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 58,
+    "y": 122.98709999999983,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "玩耍交友",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 269.33333333333337,
+    "y": 122.98709999999983,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "打零工",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 480.6666666666667,
+    "y": 122.98709999999983,
+    "width": 177.33333333333331,
+    "height": 60
+  },
+  {
+    "text": "准备找工作",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 58,
+    "y": 194.98709999999983,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "运动",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 269.33333333333337,
+    "y": 194.98709999999983,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "兴趣爱好",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 480.6666666666667,
+    "y": 194.98709999999983,
+    "width": 177.33333333333331,
+    "height": 60
+  },
+  {
+    "text": "家人与生活",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 50,
+    "y": 417.9870999999998,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "母亲       48岁\n父亲       48岁\n兄弟姐妹       0人\n伴侣       尚未建立关系\n孩子       0人",
+    "fontSize": 20,
+    "actualFontSize": 20,
+    "x": 50,
+    "y": 482.9870999999998,
+    "width": 620,
+    "height": 160
+  },
+  {
+    "text": "在同一秒出生的人们",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 50,
+    "y": 717.9870999999998,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "Daniel Silva",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 782.9870999999998,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "南非 · 男 · 18岁 · 在工作",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 811.9870999999998,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "Lina Martin",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 843.9870999999998,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "乌兹别克斯坦 · 男 · 18岁 · 在工作",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 872.9870999999998,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "Amara Diallo",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 904.9870999999998,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "莫桑比克 · 男 · 18岁 · 在工作",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 933.9870999999998,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "Lina Martin",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 965.9870999999998,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "科摩罗 · 男 · 18岁 · 在上学",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 994.9870999999998,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "人生地图",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 50,
+    "y": 1107.9870999999998,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "18",
+    "fontSize": 60,
+    "actualFontSize": 61,
+    "x": 30,
+    "y": 10,
+    "width": 65,
+    "height": 80
+  },
+  {
+    "text": "岁",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 103,
+    "y": 31,
+    "width": 30,
+    "height": 44
+  },
+  {
+    "text": "2044年 · 周予安 · 1年≈45秒",
+    "fontSize": 22,
+    "actualFontSize": 23,
+    "x": 140,
+    "y": 42,
+    "width": 550,
+    "height": 40
+  },
+  {
+    "text": "❚❚",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 34,
+    "y": 112,
+    "width": 58,
+    "height": 73
+  },
+  {
+    "text": "1×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 106,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "2×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 162,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "4×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 218,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "8×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 274,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "12×",
+    "fontSize": 25,
+    "actualFontSize": 24,
+    "x": 330,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "16×",
+    "fontSize": 25,
+    "actualFontSize": 24,
+    "x": 386,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "下一个 »",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 452,
+    "y": 112,
+    "width": 106,
+    "height": 73
+  },
+  {
+    "text": "⋯",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 584,
+    "y": 112,
+    "width": 52,
+    "height": 73
+  }
+]

@@ -1,0 +1,335 @@
+[
+  {
+    "text": "6岁",
+    "fontSize": 21,
+    "actualFontSize": 22,
+    "x": 60,
+    "y": -11.3596,
+    "width": 70,
+    "height": 40
+  },
+  {
+    "text": "第一天上学：坐到前排去。",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 140,
+    "y": -11.3596,
+    "width": 515,
+    "height": 115
+  },
+  {
+    "text": "6岁",
+    "fontSize": 21,
+    "actualFontSize": 22,
+    "x": 60,
+    "y": 118.6404,
+    "width": 70,
+    "height": 40
+  },
+  {
+    "text": "你和别的孩子比谁跑得快，输了也不服气。",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 140,
+    "y": 118.6404,
+    "width": 515,
+    "height": 115
+  },
+  {
+    "text": "6岁",
+    "fontSize": 21,
+    "actualFontSize": 22,
+    "x": 60,
+    "y": 248.6404,
+    "width": 70,
+    "height": 40
+  },
+  {
+    "text": "你咳了一整个雨季才好。",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 140,
+    "y": 248.6404,
+    "width": 515,
+    "height": 115
+  },
+  {
+    "text": "今年的重心",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 50,
+    "y": 454.6404,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "求学 · 乡村 · 尼日利亚 · 知识↑ 健康略↓",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 50,
+    "y": 508.6404,
+    "width": 620,
+    "height": 40
+  },
+  {
+    "text": "专心学习",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 58,
+    "y": 563.6404,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "玩耍交友",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 269.33333333333337,
+    "y": 563.6404,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "帮助家人",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 480.6666666666667,
+    "y": 563.6404,
+    "width": 177.33333333333331,
+    "height": 60
+  },
+  {
+    "text": "运动",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 58,
+    "y": 635.6404,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "兴趣爱好",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 269.33333333333337,
+    "y": 635.6404,
+    "width": 177.33333333333334,
+    "height": 60
+  },
+  {
+    "text": "家人与生活",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 50,
+    "y": 858.6404,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "母亲       37岁\n父亲       41岁\n兄弟姐妹       2人\n伴侣       尚未建立关系\n孩子       0人",
+    "fontSize": 20,
+    "actualFontSize": 20,
+    "x": 50,
+    "y": 923.6404,
+    "width": 620,
+    "height": 160
+  },
+  {
+    "text": "在同一秒出生的人们",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 50,
+    "y": 1158.6404,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "Amara Diallo",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 1223.6404,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "斐济 · 女 · 6岁 · 在上学",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 1252.6404,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "Noor Rahman",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 1284.6404,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "布隆迪 · 男 · 6岁 · 在上学",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 1313.6404,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "Lina Martin",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 1345.6404,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "智利 · 男 · 6岁 · 在上学",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 1374.6404,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "Daniel Silva",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 50,
+    "y": 1406.6404,
+    "width": 620,
+    "height": 35
+  },
+  {
+    "text": "南苏丹 · 女 · 6岁 · 在上学",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 50,
+    "y": 1435.6404,
+    "width": 620,
+    "height": 28
+  },
+  {
+    "text": "人生地图",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 50,
+    "y": 1548.6404,
+    "width": 620,
+    "height": 45
+  },
+  {
+    "text": "6",
+    "fontSize": 60,
+    "actualFontSize": 61,
+    "x": 30,
+    "y": 10,
+    "width": 35,
+    "height": 80
+  },
+  {
+    "text": "岁",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 73,
+    "y": 31,
+    "width": 30,
+    "height": 44
+  },
+  {
+    "text": "2032年 · Chidi Eze · 1年≈66秒",
+    "fontSize": 22,
+    "actualFontSize": 23,
+    "x": 110,
+    "y": 42,
+    "width": 580,
+    "height": 40
+  },
+  {
+    "text": "❚❚",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 34,
+    "y": 112,
+    "width": 58,
+    "height": 73
+  },
+  {
+    "text": "1×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 106,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "2×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 162,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "4×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 218,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "8×",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 274,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "12×",
+    "fontSize": 25,
+    "actualFontSize": 24,
+    "x": 330,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "16×",
+    "fontSize": 25,
+    "actualFontSize": 24,
+    "x": 386,
+    "y": 112,
+    "width": 42,
+    "height": 73
+  },
+  {
+    "text": "下一个 »",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 452,
+    "y": 112,
+    "width": 106,
+    "height": 73
+  },
+  {
+    "text": "⋯",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 584,
+    "y": 112,
+    "width": 52,
+    "height": 73
+  }
+]

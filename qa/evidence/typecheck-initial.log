@@ -1,0 +1,12 @@
+error TS5083: Cannot read file '<user>/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/temp/tsconfig.cocos.json'.
+assets/scripts/LifeApp.ts(2,141): error TS2307: Cannot find module 'cc' or its corresponding type declarations.
+assets/scripts/LifeApp.ts(3,23): error TS2307: Cannot find module 'cc/env' or its corresponding type declarations.
+assets/scripts/LifeApp.ts(4,18): error TS2307: Cannot find module './Data.js' or its corresponding type declarations.
+assets/scripts/LifeApp.ts(12,14): error TS1219: Experimental support for decorators is a feature that is subject to change in a future release. Set the 'experimentalDecorators' option in your 'tsconfig' or 'jsconfig' to remove this warning.
+assets/scripts/LifeApp.ts(24,81): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.
+assets/scripts/LifeApp.ts(26,56): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.
+assets/scripts/LifeApp.ts(29,27): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.
+assets/scripts/LifeApp.ts(29,80): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.
+assets/scripts/LifeApp.ts(30,74): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.
+assets/scripts/LifeApp.ts(31,78): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.
+assets/scripts/LifeApp.ts(33,85): error TS2339: Property 'node' does not exist on type 'OneLifeApp'.

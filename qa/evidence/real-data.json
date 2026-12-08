@@ -1,0 +1,1066 @@
+{
+  "date": "2026-12-08",
+  "dataSHA256": "839896bb43c647e032f4c8115ddb246a298cb6fb142c2392ad844d3f9106e6c0",
+  "retrieved": "2026-12-08T02:59:08.161518+00:00",
+  "countryCount": 177,
+  "optionalSeries": {
+    "eys": "SE.SCH.LIFE",
+    "uem": "SL.UEM.TOTL.ZS",
+    "imm": "SH.IMM.IDPT",
+    "clab": "SL.TLF.0714.ZS",
+    "srb": "SP.POP.BRTH.MF",
+    "dcom": "SH.DTH.COMM.ZS",
+    "dncd": "SH.DTH.NCOM.ZS",
+    "dinj": "SH.DTH.INJR.ZS",
+    "btl": "VC.BTL.DETH",
+    "refo": "SM.POP.REFG.OR",
+    "netm": "SM.POP.NETM"
+  },
+  "optionalFailed": [],
+  "optionalCoverage": {
+    "eys": {
+      "areasWithValue": 177,
+      "areasWithRawIndicatorYear": 0
+    },
+    "uem": {
+      "areasWithValue": 174,
+      "areasWithRawIndicatorYear": 174
+    },
+    "imm": {
+      "areasWithValue": 176,
+      "areasWithRawIndicatorYear": 176
+    },
+    "clab": {
+      "areasWithValue": 100,
+      "areasWithRawIndicatorYear": 100
+    },
+    "srb": {
+      "areasWithValue": 177,
+      "areasWithRawIndicatorYear": 177
+    },
+    "dcom": {
+      "areasWithValue": 176,
+      "areasWithRawIndicatorYear": 176
+    },
+    "dncd": {
+      "areasWithValue": 176,
+      "areasWithRawIndicatorYear": 176
+    },
+    "dinj": {
+      "areasWithValue": 176,
+      "areasWithRawIndicatorYear": 176
+    },
+    "btl": {
+      "areasWithValue": 0,
+      "areasWithRawIndicatorYear": 108
+    },
+    "refo": {
+      "areasWithValue": 0,
+      "areasWithRawIndicatorYear": 0
+    },
+    "netm": {
+      "areasWithValue": 0,
+      "areasWithRawIndicatorYear": 177
+    }
+  },
+  "untranslatedNames": [],
+  "samples": [
+    {
+      "id": "CHN",
+      "ko": "中国",
+      "le": 78.02,
+      "u5": 5.7,
+      "eys": 12,
+      "conf": 0,
+      "mig": -0.19
+    },
+    {
+      "id": "IND",
+      "ko": "印度",
+      "le": 72.23,
+      "u5": 26.6,
+      "eys": 12,
+      "conf": 0.001,
+      "mig": -0.34
+    },
+    {
+      "id": "NGA",
+      "ko": "尼日利亚",
+      "le": 54.63,
+      "u5": 115.6,
+      "eys": 12,
+      "conf": 0.016,
+      "mig": -0.06
+    },
+    {
+      "id": "JPN",
+      "ko": "日本",
+      "le": 84.04,
+      "u5": 2.4,
+      "eys": 12,
+      "conf": null,
+      "mig": 1.14
+    },
+    {
+      "id": "USA",
+      "ko": "美国",
+      "le": 78.89,
+      "u5": 6.5,
+      "eys": 12,
+      "conf": 0.002,
+      "mig": 3.6
+    },
+    {
+      "id": "SYR",
+      "ko": "叙利亚",
+      "le": 72.56,
+      "u5": 18.4,
+      "eys": 12,
+      "conf": 0.267,
+      "mig": 16.46
+    },
+    {
+      "id": "AFG",
+      "ko": "阿富汗",
+      "le": 66.29,
+      "u5": 53,
+      "eys": 12,
+      "conf": 0.015,
+      "mig": -1.7
+    },
+    {
+      "id": "BRA",
+      "ko": "巴西",
+      "le": 76.02,
+      "u5": 14.2,
+      "eys": 12,
+      "conf": null,
+      "mig": -1.02
+    },
+    {
+      "id": "PAK",
+      "ko": "巴基斯坦",
+      "le": 67.8,
+      "u5": 56,
+      "eys": 12,
+      "conf": 0.015,
+      "mig": -4.84
+    },
+    {
+      "id": "ETH",
+      "ko": "埃塞俄比亚",
+      "le": 67.6,
+      "u5": 44.5,
+      "eys": 12,
+      "conf": 0.052,
+      "mig": 0.18
+    }
+  ],
+  "conflictTop15": [
+    {
+      "id": "LKA",
+      "name": "斯里兰卡",
+      "conf": 1
+    },
+    {
+      "id": "UKR",
+      "name": "乌克兰",
+      "conf": 1
+    },
+    {
+      "id": "ISR",
+      "name": "以色列",
+      "conf": 1
+    },
+    {
+      "id": "LBN",
+      "name": "黎巴嫩",
+      "conf": 1
+    },
+    {
+      "id": "BIH",
+      "name": "波黑",
+      "conf": 1
+    },
+    {
+      "id": "LBR",
+      "name": "利比里亚",
+      "conf": 0.78
+    },
+    {
+      "id": "MDA",
+      "name": "摩尔多瓦",
+      "conf": 0.62
+    },
+    {
+      "id": "HRV",
+      "name": "克罗地亚",
+      "conf": 0.533
+    },
+    {
+      "id": "PAN",
+      "name": "巴拿马",
+      "conf": 0.503
+    },
+    {
+      "id": "GEO",
+      "name": "格鲁吉亚",
+      "conf": 0.394
+    },
+    {
+      "id": "SOM",
+      "name": "索马里",
+      "conf": 0.291
+    },
+    {
+      "id": "SYR",
+      "name": "叙利亚",
+      "conf": 0.267
+    },
+    {
+      "id": "BFA",
+      "name": "布基纳法索",
+      "conf": 0.228
+    },
+    {
+      "id": "SDN",
+      "name": "苏丹",
+      "conf": 0.226
+    },
+    {
+      "id": "COM",
+      "name": "科摩罗",
+      "conf": 0.159
+    }
+  ],
+  "method": {
+    "livesPerArea": 2000,
+    "seed": "1000 + i * 7919, i=0..1999",
+    "choice": "auto=true; same live() loop as check-engine.cjs",
+    "under5": "age < 5; through5 uses age <= 5 to match existing check and hazard indexing",
+    "storage": "discard writes; no accumulated archives",
+    "aggregation": "group by birth country; migrants remain in birth cohort; latest indicator years are mixed"
+  },
+  "rows": [
+    {
+      "id": "IND",
+      "name": "印度",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 72.623,
+      "le": 72.23,
+      "ageDelta": 0.393,
+      "flagOver4": false,
+      "under5PerThousand": 26,
+      "through5PerThousand": 28,
+      "u5": 26.6,
+      "meanSchoolYears": 11.614,
+      "eys": 12,
+      "warPercent": 0.75,
+      "refugeePercent": 0.4,
+      "abroadPercent": 2.05,
+      "remarriedPercent": 14.35,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          321
+        ],
+        [
+          "急性感染",
+          249
+        ],
+        [
+          "严重的肠道感染",
+          144
+        ],
+        [
+          "疟疾",
+          143
+        ],
+        [
+          "肺炎",
+          129
+        ]
+      ]
+    },
+    {
+      "id": "CHN",
+      "name": "中国",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 77.177,
+      "le": 78.02,
+      "ageDelta": -0.843,
+      "flagOver4": false,
+      "under5PerThousand": 9,
+      "through5PerThousand": 9.5,
+      "u5": 5.7,
+      "meanSchoolYears": 12.502,
+      "eys": 12,
+      "warPercent": 0.05,
+      "refugeePercent": 0,
+      "abroadPercent": 1.25,
+      "remarriedPercent": 10.8,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          564
+        ],
+        [
+          "心脏病",
+          140
+        ],
+        [
+          "年老体衰",
+          136
+        ],
+        [
+          "糖尿病",
+          120
+        ],
+        [
+          "胃癌",
+          118
+        ]
+      ]
+    },
+    {
+      "id": "NGA",
+      "name": "尼日利亚",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 53.005,
+      "le": 54.63,
+      "ageDelta": -1.625,
+      "flagOver4": false,
+      "under5PerThousand": 106.5,
+      "through5PerThousand": 117.5,
+      "u5": 115.6,
+      "meanSchoolYears": 9.354,
+      "eys": 12,
+      "warPercent": 5.35,
+      "refugeePercent": 2.3,
+      "abroadPercent": 0.9,
+      "remarriedPercent": 17.9,
+      "topCauses": [
+        [
+          "急性感染",
+          515
+        ],
+        [
+          "幼年疾病",
+          235
+        ],
+        [
+          "突发的心脏病",
+          204
+        ],
+        [
+          "肺炎",
+          177
+        ],
+        [
+          "严重的肠道感染",
+          175
+        ]
+      ]
+    },
+    {
+      "id": "PAK",
+      "name": "巴基斯坦",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 68.372,
+      "le": 67.8,
+      "ageDelta": 0.572,
+      "flagOver4": false,
+      "under5PerThousand": 51,
+      "through5PerThousand": 56.5,
+      "u5": 56,
+      "meanSchoolYears": 10.518,
+      "eys": 12,
+      "warPercent": 6.2,
+      "refugeePercent": 2.5,
+      "abroadPercent": 19.05,
+      "remarriedPercent": 15.35,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          382
+        ],
+        [
+          "急性感染",
+          257
+        ],
+        [
+          "严重的肠道感染",
+          131
+        ],
+        [
+          "疟疾",
+          130
+        ],
+        [
+          "肺炎",
+          128
+        ]
+      ]
+    },
+    {
+      "id": "COD",
+      "name": "刚果（金）",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 60.71,
+      "le": 62.07,
+      "ageDelta": -1.36,
+      "flagOver4": false,
+      "under5PerThousand": 88.5,
+      "through5PerThousand": 94,
+      "u5": 89.7,
+      "meanSchoolYears": 9.742,
+      "eys": 12,
+      "warPercent": 9.8,
+      "refugeePercent": 4.1,
+      "abroadPercent": 2.5,
+      "remarriedPercent": 17.7,
+      "topCauses": [
+        [
+          "急性感染",
+          376
+        ],
+        [
+          "突发的心脏病",
+          228
+        ],
+        [
+          "幼年疾病",
+          188
+        ],
+        [
+          "严重的肠道感染",
+          184
+        ],
+        [
+          "肺炎",
+          183
+        ]
+      ]
+    },
+    {
+      "id": "IDN",
+      "name": "印度尼西亚",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 70.885,
+      "le": 71.29,
+      "ageDelta": -0.406,
+      "flagOver4": false,
+      "under5PerThousand": 21,
+      "through5PerThousand": 22,
+      "u5": 17.7,
+      "meanSchoolYears": 11.899,
+      "eys": 12,
+      "warPercent": 0,
+      "refugeePercent": 0,
+      "abroadPercent": 0.6,
+      "remarriedPercent": 15.6,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          396
+        ],
+        [
+          "急性感染",
+          239
+        ],
+        [
+          "严重的肠道感染",
+          145
+        ],
+        [
+          "疟疾",
+          143
+        ],
+        [
+          "肝炎",
+          130
+        ]
+      ]
+    },
+    {
+      "id": "ETH",
+      "name": "埃塞俄比亚",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 67.18,
+      "le": 67.6,
+      "ageDelta": -0.42,
+      "flagOver4": false,
+      "under5PerThousand": 46,
+      "through5PerThousand": 51,
+      "u5": 44.5,
+      "meanSchoolYears": 10.246,
+      "eys": 12,
+      "warPercent": 21.1,
+      "refugeePercent": 8.3,
+      "abroadPercent": 3,
+      "remarriedPercent": 16.15,
+      "topCauses": [
+        [
+          "急性感染",
+          340
+        ],
+        [
+          "突发的心脏病",
+          254
+        ],
+        [
+          "疟疾",
+          175
+        ],
+        [
+          "严重的肠道感染",
+          163
+        ],
+        [
+          "肺炎",
+          155
+        ]
+      ]
+    },
+    {
+      "id": "USA",
+      "name": "美国",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 78.63,
+      "le": 78.89,
+      "ageDelta": -0.26,
+      "flagOver4": false,
+      "under5PerThousand": 6.5,
+      "through5PerThousand": 6.5,
+      "u5": 6.5,
+      "meanSchoolYears": 12.68,
+      "eys": 12,
+      "warPercent": 1.1,
+      "refugeePercent": 0.6,
+      "abroadPercent": 0.35,
+      "remarriedPercent": 10.8,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          400
+        ],
+        [
+          "年老体衰",
+          145
+        ],
+        [
+          "慢性肺病",
+          114
+        ],
+        [
+          "肾病",
+          108
+        ],
+        [
+          "心脏病",
+          105
+        ]
+      ]
+    },
+    {
+      "id": "BGD",
+      "name": "孟加拉国",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 74.451,
+      "le": 74.93,
+      "ageDelta": -0.479,
+      "flagOver4": false,
+      "under5PerThousand": 32.5,
+      "through5PerThousand": 34,
+      "u5": 30.5,
+      "meanSchoolYears": 11.236,
+      "eys": 12,
+      "warPercent": 0.65,
+      "refugeePercent": 0.3,
+      "abroadPercent": 11.25,
+      "remarriedPercent": 10.6,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          375
+        ],
+        [
+          "急性感染",
+          148
+        ],
+        [
+          "年老体衰",
+          117
+        ],
+        [
+          "严重的肠道感染",
+          110
+        ],
+        [
+          "肺炎",
+          110
+        ]
+      ]
+    },
+    {
+      "id": "BRA",
+      "name": "巴西",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 76.439,
+      "le": 76.02,
+      "ageDelta": 0.419,
+      "flagOver4": false,
+      "under5PerThousand": 16.5,
+      "through5PerThousand": 17,
+      "u5": 14.2,
+      "meanSchoolYears": 12.328,
+      "eys": 12,
+      "warPercent": 0.2,
+      "refugeePercent": 0.05,
+      "abroadPercent": 5.8,
+      "remarriedPercent": 10.95,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          325
+        ],
+        [
+          "急性感染",
+          210
+        ],
+        [
+          "肺炎",
+          134
+        ],
+        [
+          "疟疾",
+          133
+        ],
+        [
+          "年老体衰",
+          119
+        ]
+      ]
+    },
+    {
+      "id": "EGY",
+      "name": "埃及",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 72.916,
+      "le": 71.81,
+      "ageDelta": 1.106,
+      "flagOver4": false,
+      "under5PerThousand": 18.5,
+      "through5PerThousand": 20,
+      "u5": 22.4,
+      "meanSchoolYears": 11.764,
+      "eys": 12,
+      "warPercent": 2.45,
+      "refugeePercent": 0.85,
+      "abroadPercent": 3.35,
+      "remarriedPercent": 15.05,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          468
+        ],
+        [
+          "急性感染",
+          161
+        ],
+        [
+          "肺炎",
+          114
+        ],
+        [
+          "疟疾",
+          113
+        ],
+        [
+          "严重的肠道感染",
+          109
+        ]
+      ]
+    },
+    {
+      "id": "TZA",
+      "name": "坦桑尼亚",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 67.098,
+      "le": 67.21,
+      "ageDelta": -0.112,
+      "flagOver4": false,
+      "under5PerThousand": 39,
+      "through5PerThousand": 42.5,
+      "u5": 37,
+      "meanSchoolYears": 10.332,
+      "eys": 12,
+      "warPercent": 0.8,
+      "refugeePercent": 0.5,
+      "abroadPercent": 1,
+      "remarriedPercent": 17.3,
+      "topCauses": [
+        [
+          "急性感染",
+          398
+        ],
+        [
+          "突发的心脏病",
+          304
+        ],
+        [
+          "严重的肠道感染",
+          172
+        ],
+        [
+          "疟疾",
+          160
+        ],
+        [
+          "肺炎",
+          147
+        ]
+      ]
+    },
+    {
+      "id": "MEX",
+      "name": "墨西哥",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 75.748,
+      "le": 75.26,
+      "ageDelta": 0.487,
+      "flagOver4": false,
+      "under5PerThousand": 13.5,
+      "through5PerThousand": 14,
+      "u5": 13.1,
+      "meanSchoolYears": 12.138,
+      "eys": 12,
+      "warPercent": 0.75,
+      "refugeePercent": 0.5,
+      "abroadPercent": 5,
+      "remarriedPercent": 11.2,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          290
+        ],
+        [
+          "急性感染",
+          228
+        ],
+        [
+          "肺炎",
+          148
+        ],
+        [
+          "疟疾",
+          141
+        ],
+        [
+          "严重的肠道感染",
+          123
+        ]
+      ]
+    },
+    {
+      "id": "PHL",
+      "name": "菲律宾",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 70.721,
+      "le": 69.95,
+      "ageDelta": 0.77,
+      "flagOver4": false,
+      "under5PerThousand": 26.5,
+      "through5PerThousand": 29,
+      "u5": 26.5,
+      "meanSchoolYears": 11.628,
+      "eys": 12,
+      "warPercent": 2.6,
+      "refugeePercent": 1.05,
+      "abroadPercent": 5.35,
+      "remarriedPercent": 15.25,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          487
+        ],
+        [
+          "急性感染",
+          178
+        ],
+        [
+          "疟疾",
+          102
+        ],
+        [
+          "严重的肠道感染",
+          96
+        ],
+        [
+          "肾病",
+          95
+        ]
+      ]
+    },
+    {
+      "id": "UGA",
+      "name": "乌干达",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 69.077,
+      "le": 68.49,
+      "ageDelta": 0.587,
+      "flagOver4": false,
+      "under5PerThousand": 42.5,
+      "through5PerThousand": 48,
+      "u5": 48.7,
+      "meanSchoolYears": 10.405,
+      "eys": 12,
+      "warPercent": 1.1,
+      "refugeePercent": 0.75,
+      "abroadPercent": 10.35,
+      "remarriedPercent": 15.15,
+      "topCauses": [
+        [
+          "急性感染",
+          358
+        ],
+        [
+          "突发的心脏病",
+          274
+        ],
+        [
+          "严重的肠道感染",
+          159
+        ],
+        [
+          "肺炎",
+          148
+        ],
+        [
+          "疟疾",
+          139
+        ]
+      ]
+    },
+    {
+      "id": "SDN",
+      "name": "苏丹",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 64.7,
+      "le": 66.52,
+      "ageDelta": -1.82,
+      "flagOver4": false,
+      "under5PerThousand": 61.5,
+      "through5PerThousand": 67,
+      "u5": 61.6,
+      "meanSchoolYears": 9.633,
+      "eys": 12,
+      "warPercent": 60.1,
+      "refugeePercent": 30.6,
+      "abroadPercent": 10,
+      "remarriedPercent": 16,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          292
+        ],
+        [
+          "急性感染",
+          275
+        ],
+        [
+          "严重的肠道感染",
+          156
+        ],
+        [
+          "肺炎",
+          155
+        ],
+        [
+          "疟疾",
+          151
+        ]
+      ]
+    },
+    {
+      "id": "KEN",
+      "name": "肯尼亚",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 64.605,
+      "le": 63.83,
+      "ageDelta": 0.775,
+      "flagOver4": false,
+      "under5PerThousand": 37,
+      "through5PerThousand": 40,
+      "u5": 38.8,
+      "meanSchoolYears": 10.394,
+      "eys": 12,
+      "warPercent": 1.95,
+      "refugeePercent": 0.7,
+      "abroadPercent": 2.35,
+      "remarriedPercent": 21.1,
+      "topCauses": [
+        [
+          "急性感染",
+          416
+        ],
+        [
+          "突发的心脏病",
+          311
+        ],
+        [
+          "疟疾",
+          163
+        ],
+        [
+          "肺炎",
+          153
+        ],
+        [
+          "严重的肠道感染",
+          149
+        ]
+      ]
+    },
+    {
+      "id": "AFG",
+      "name": "阿富汗",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 66.382,
+      "le": 66.29,
+      "ageDelta": 0.092,
+      "flagOver4": false,
+      "under5PerThousand": 51,
+      "through5PerThousand": 55.5,
+      "u5": 53,
+      "meanSchoolYears": 10.351,
+      "eys": 12,
+      "warPercent": 6.2,
+      "refugeePercent": 2.5,
+      "abroadPercent": 8.7,
+      "remarriedPercent": 16.8,
+      "topCauses": [
+        [
+          "急性感染",
+          275
+        ],
+        [
+          "突发的心脏病",
+          234
+        ],
+        [
+          "一场意外",
+          181
+        ],
+        [
+          "旧伤的并发症",
+          161
+        ],
+        [
+          "肺炎",
+          149
+        ]
+      ]
+    },
+    {
+      "id": "AGO",
+      "name": "安哥拉",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 65.213,
+      "le": 64.81,
+      "ageDelta": 0.403,
+      "flagOver4": false,
+      "under5PerThousand": 44,
+      "through5PerThousand": 50,
+      "u5": 49,
+      "meanSchoolYears": 10.438,
+      "eys": 12,
+      "warPercent": 0.75,
+      "refugeePercent": 0.45,
+      "abroadPercent": 0.35,
+      "remarriedPercent": 18.2,
+      "topCauses": [
+        [
+          "急性感染",
+          423
+        ],
+        [
+          "突发的心脏病",
+          250
+        ],
+        [
+          "肺炎",
+          178
+        ],
+        [
+          "疟疾",
+          176
+        ],
+        [
+          "严重的肠道感染",
+          171
+        ]
+      ]
+    },
+    {
+      "id": "YEM",
+      "name": "也门",
+      "lives": 2000,
+      "finished": 2000,
+      "meanAge": 69.122,
+      "le": 69.44,
+      "ageDelta": -0.318,
+      "flagOver4": false,
+      "under5PerThousand": 33.5,
+      "through5PerThousand": 38,
+      "u5": 38.1,
+      "meanSchoolYears": 10.514,
+      "eys": 12,
+      "warPercent": 22,
+      "refugeePercent": 9.45,
+      "abroadPercent": 4.45,
+      "remarriedPercent": 15.35,
+      "topCauses": [
+        [
+          "突发的心脏病",
+          262
+        ],
+        [
+          "急性感染",
+          239
+        ],
+        [
+          "一场意外",
+          159
+        ],
+        [
+          "肺炎",
+          158
+        ],
+        [
+          "旧伤的并发症",
+          144
+        ]
+      ]
+    }
+  ]
+}

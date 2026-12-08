@@ -1,0 +1,74 @@
+[
+  {
+    "text": "一段人生，走到了最后",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 30,
+    "y": 50,
+    "width": 660,
+    "height": 45
+  },
+  {
+    "text": "Chidi Eze",
+    "fontSize": 55,
+    "actualFontSize": 56,
+    "x": 30,
+    "y": 125,
+    "width": 660,
+    "height": 100
+  },
+  {
+    "text": "2026 — 2069 · 尼日利亚 · 肝炎",
+    "fontSize": 30,
+    "actualFontSize": 31,
+    "x": 30,
+    "y": 245,
+    "width": 660,
+    "height": 65
+  },
+  {
+    "text": "在80亿人之中，\n你曾经成为过这个人。\n谢谢你，陪伴这一生。",
+    "fontSize": 40,
+    "actualFontSize": 41,
+    "x": 30,
+    "y": 640,
+    "width": 660,
+    "height": 220
+  },
+  {
+    "text": "走过 43 年　·　留下 43 个片段",
+    "fontSize": 28,
+    "actualFontSize": 29,
+    "x": 30,
+    "y": 930,
+    "width": 660,
+    "height": 65
+  },
+  {
+    "text": "追思馆",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 42,
+    "y": 1080,
+    "width": 636,
+    "height": 85
+  },
+  {
+    "text": "再出生一次",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 42,
+    "y": 1190,
+    "width": 636,
+    "height": 85
+  },
+  {
+    "text": "回到首页",
+    "fontSize": 25,
+    "actualFontSize": 26,
+    "x": 42,
+    "y": 1300,
+    "width": 636,
+    "height": 75
+  }
+]

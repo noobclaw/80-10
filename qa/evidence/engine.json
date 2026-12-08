@@ -1,0 +1,108 @@
+{
+ "lives": 3000,
+ "areas": {
+  "TEST0": {
+   "warsPerThousand": 671,
+   "refugeesPerThousand": 363,
+   "movedAbroadPerThousand": 242,
+   "remarriedPerThousand": 179,
+   "illsPerLife": 1.94,
+   "causeKinds": 23,
+   "topCauses": [
+    "急性感染 511",
+    "突发的心脏病 407",
+    "幼年疾病 284",
+    "肺炎 243",
+    "疟疾 212",
+    "严重的肠道感染 209"
+   ],
+   "targetLife": 58,
+   "meanAge": 57.8,
+   "u5Target": 95,
+   "u5PerThousand": 94.7,
+   "meanSchoolYears": 6.5,
+   "eys": 7,
+   "neverSchooled": 15,
+   "kidsPerLife": 3.44,
+   "tfr": 5.2,
+   "decisionKinds": 32,
+   "bigEventsPerLife": 5.1,
+   "assetsByQuintile": [
+    14409,
+    12321,
+    21823,
+    24492,
+    35180
+   ]
+  },
+  "TEST1": {
+   "warsPerThousand": 141,
+   "refugeesPerThousand": 63,
+   "movedAbroadPerThousand": 93,
+   "remarriedPerThousand": 142,
+   "illsPerLife": 2.2,
+   "causeKinds": 23,
+   "topCauses": [
+    "突发的心脏病 732",
+    "糖尿病 151",
+    "旧伤的并发症 150",
+    "肾病 147",
+    "心脏病 146",
+    "一场意外 145"
+   ],
+   "targetLife": 71,
+   "meanAge": 71.6,
+   "u5Target": 28,
+   "u5PerThousand": 27,
+   "meanSchoolYears": 11.2,
+   "eys": 12,
+   "neverSchooled": 0,
+   "kidsPerLife": 1.99,
+   "tfr": 2.4,
+   "decisionKinds": 32,
+   "bigEventsPerLife": 2.86,
+   "assetsByQuintile": [
+    48230,
+    61987,
+    78254,
+    90941,
+    135042
+   ]
+  },
+  "TEST2": {
+   "warsPerThousand": 0,
+   "refugeesPerThousand": 0,
+   "movedAbroadPerThousand": 0,
+   "remarriedPerThousand": 72,
+   "illsPerLife": 3.02,
+   "causeKinds": 22,
+   "topCauses": [
+    "突发的心脏病 549",
+    "年老体衰 278",
+    "心脏病 219",
+    "糖尿病 214",
+    "肺癌 204",
+    "肝癌 195"
+   ],
+   "targetLife": 83,
+   "meanAge": 82.8,
+   "u5Target": 4,
+   "u5PerThousand": 3,
+   "meanSchoolYears": 14.4,
+   "eys": 17,
+   "neverSchooled": 0,
+   "kidsPerLife": 1.36,
+   "tfr": 1.5,
+   "decisionKinds": 29,
+   "bigEventsPerLife": 2.37,
+   "assetsByQuintile": [
+    466472,
+    517513,
+    584020,
+    642671,
+    765486
+   ]
+  }
+ },
+ "fails": []
+}

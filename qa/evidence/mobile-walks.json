@@ -1,0 +1,162 @@
+[
+  {
+    "id": "NGA",
+    "seed": 131676,
+    "country": "NGA",
+    "name": "Chidi Eze",
+    "birthOpened": true,
+    "decisionTitles": [
+      "5岁，停一停",
+      "第一天上学",
+      "家里希望你回来帮忙",
+      "15岁，停一停",
+      "中学读完了",
+      "没有被录取",
+      "遇见一个人",
+      "有人叫你一起进城",
+      "要不要孩子",
+      "30岁，停一停",
+      "查出了肝炎"
+    ],
+    "screenshots": [],
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "sourceRecords": [
+      {
+        "age": 18,
+        "text": "你决定开始工作，但一时没找到工作。（该地区失业率约3.1%；世界银行 WDI）",
+        "star": false,
+        "big": false
+      }
+    ],
+    "peerNotes": [
+      "18岁 · 在工作",
+      "18岁 · 在工作",
+      "18岁 · 在上学",
+      "18岁 · 在上学"
+    ],
+    "ended": true,
+    "age": 43,
+    "cause": "肝炎",
+    "birthCountry": "NGA",
+    "finalCountry": "NGA",
+    "abroad": null,
+    "checkpoints": {
+      "recorded": true,
+      "focus": true,
+      "peers": true,
+      "decision": true
+    },
+    "brokenHistory": []
+  },
+  {
+    "id": "CHN",
+    "seed": 3450571044,
+    "country": "CHN",
+    "name": "周予安",
+    "birthOpened": true,
+    "decisionTitles": [
+      "5岁，停一停",
+      "第一天上学",
+      "15岁，停一停",
+      "中学读完了",
+      "有机会去国外",
+      "30岁，停一停",
+      "遇见一个人",
+      "另一份工作找上门",
+      "要不要孩子",
+      "查出了抑郁症",
+      "50岁，停一停",
+      "该不该停下来",
+      "70岁，停一停",
+      "摔伤",
+      "查出了心脏病"
+    ],
+    "screenshots": [],
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "sourceRecords": [
+      {
+        "age": 17,
+        "text": "你被录取了。（该地区高等教育毛入学率约77%；世界银行 WDI）",
+        "star": false,
+        "big": false
+      }
+    ],
+    "peerNotes": [
+      "18岁 · 在工作",
+      "18岁 · 在工作",
+      "18岁 · 在工作",
+      "18岁 · 在上学"
+    ],
+    "ended": true,
+    "age": 96,
+    "cause": "心脏病",
+    "birthCountry": "CHN",
+    "finalCountry": "QAT",
+    "abroad": 18,
+    "checkpoints": {
+      "recorded": true,
+      "focus": true,
+      "peers": true,
+      "decision": true
+    },
+    "brokenHistory": []
+  },
+  {
+    "id": "USA",
+    "seed": 2858864944,
+    "country": "USA",
+    "name": "Ethan Wilson",
+    "birthOpened": true,
+    "decisionTitles": [
+      "5岁，停一停",
+      "第一天上学",
+      "15岁，停一停",
+      "遇见一个人",
+      "另一份工作找上门",
+      "30岁，停一停",
+      "另一份工作找上门",
+      "50岁，停一停",
+      "摔伤",
+      "该不该停下来",
+      "70岁，停一停",
+      "查出了糖尿病",
+      "查出了关节炎"
+    ],
+    "screenshots": [],
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "sourceRecords": [
+      {
+        "age": 18,
+        "text": "你失业了。（该地区失业率约4.2%；世界银行 WDI）",
+        "star": false,
+        "big": false
+      }
+    ],
+    "peerNotes": [
+      "20岁 · 在工作",
+      "20岁 · 在工作",
+      "20岁 · 在工作",
+      "20岁 · 在工作"
+    ],
+    "ended": true,
+    "age": 89,
+    "cause": "糖尿病",
+    "birthCountry": "USA",
+    "finalCountry": "USA",
+    "abroad": null,
+    "checkpoints": {
+      "recorded": true,
+      "focus": true,
+      "peers": true,
+      "decision": true
+    },
+    "brokenHistory": []
+  }
+]

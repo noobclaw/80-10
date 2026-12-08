@@ -1,0 +1,147 @@
+{
+  "SE.SCH.LIFE": {
+    "field": "eys",
+    "metadata": {
+      "message": [
+        {
+          "id": "120",
+          "key": "Invalid value",
+          "value": "The provided parameter value is not valid"
+        }
+      ]
+    },
+    "records": 0,
+    "returnedValues": 0
+  },
+  "SL.UEM.TOTL.ZS": {
+    "field": "uem",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 235,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 235,
+    "returnedValues": 235
+  },
+  "SH.IMM.IDPT": {
+    "field": "imm",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 241,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 241,
+    "returnedValues": 241
+  },
+  "SL.TLF.0714.ZS": {
+    "field": "clab",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 100,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 100,
+    "returnedValues": 100
+  },
+  "SP.POP.BRTH.MF": {
+    "field": "srb",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 265,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 265,
+    "returnedValues": 265
+  },
+  "SH.DTH.COMM.ZS": {
+    "field": "dcom",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 233,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 233,
+    "returnedValues": 233
+  },
+  "SH.DTH.NCOM.ZS": {
+    "field": "dncd",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 233,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 233,
+    "returnedValues": 233
+  },
+  "SH.DTH.INJR.ZS": {
+    "field": "dinj",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 233,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 233,
+    "returnedValues": 233
+  },
+  "VC.BTL.DETH": {
+    "field": "btl",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 140,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 140,
+    "returnedValues": 140
+  },
+  "SM.POP.REFG.OR": {
+    "field": "refo",
+    "metadata": {
+      "message": [
+        {
+          "id": "120",
+          "key": "Invalid value",
+          "value": "The provided parameter value is not valid"
+        }
+      ]
+    },
+    "records": 0,
+    "returnedValues": 0
+  },
+  "SM.POP.NETM": {
+    "field": "netm",
+    "metadata": {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20000,
+      "total": 265,
+      "sourceid": null,
+      "lastupdated": "2026-11-11"
+    },
+    "records": 265,
+    "returnedValues": 265
+  }
+}

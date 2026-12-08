@@ -1,0 +1,218 @@
+[
+  {
+    "text": "出生登记",
+    "fontSize": 26,
+    "actualFontSize": 27,
+    "x": 54,
+    "y": 49,
+    "width": 612,
+    "height": 48
+  },
+  {
+    "text": "No. CHN-2026-9tl6rd9",
+    "fontSize": 16,
+    "actualFontSize": 17,
+    "x": 54,
+    "y": 116,
+    "width": 612,
+    "height": 40
+  },
+  {
+    "text": "名字",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 54,
+    "y": 170,
+    "width": 612,
+    "height": 35
+  },
+  {
+    "text": "周予安",
+    "fontSize": 44,
+    "actualFontSize": 45,
+    "x": 54,
+    "y": 215,
+    "width": 612,
+    "height": 75
+  },
+  {
+    "text": "2026年，你出生在中国郑州，家里属于当地偏低收入，是个女孩。你是家里第一个孩子。",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 54,
+    "y": 310,
+    "width": 612,
+    "height": 150
+  },
+  {
+    "text": "中途关闭也会保存在这个浏览器里。回来后，可以继续这一生。",
+    "fontSize": 19,
+    "actualFontSize": 20,
+    "x": 54,
+    "y": 465,
+    "width": 612,
+    "height": 75
+  },
+  {
+    "text": "性别",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 54,
+    "y": 560,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "女性",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 54,
+    "y": 598,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "出生国家／地区",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 360,
+    "y": 560,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "中国",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 360,
+    "y": 598,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "出生地",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 54,
+    "y": 670,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "郑州",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 54,
+    "y": 708,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "家境",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 360,
+    "y": 670,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "●●○○○",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 360,
+    "y": 708,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "父母年龄",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 54,
+    "y": 780,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "母亲30岁",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 54,
+    "y": 818,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "平均寿命",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 360,
+    "y": 780,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "78.02岁",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 360,
+    "y": 818,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "5岁前死亡机率",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 54,
+    "y": 890,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "0.6%",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 54,
+    "y": 928,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "人均GDP（PPP）",
+    "fontSize": 18,
+    "actualFontSize": 19,
+    "x": 360,
+    "y": 890,
+    "width": 300,
+    "height": 35
+  },
+  {
+    "text": "US$29,333",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 360,
+    "y": 928,
+    "width": 300,
+    "height": 52
+  },
+  {
+    "text": "同一秒在地球某处出生的人",
+    "fontSize": 24,
+    "actualFontSize": 25,
+    "x": 54,
+    "y": 1370,
+    "width": 612,
+    "height": 45
+  },
+  {
+    "text": "Daniel Silva · 南非\nLina Martin · 乌兹别克斯坦\nAmara Diallo · 莫桑比克\nLina Martin · 科摩罗",
+    "fontSize": 20,
+    "actualFontSize": 21,
+    "x": 54,
+    "y": 1430,
+    "width": 612,
+    "height": 160
+  }
+]
