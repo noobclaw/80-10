@@ -3,7 +3,7 @@ const path=require('path');const root=path.resolve(__dirname,'..');
 const E=require(root+'/assets/scripts/Engine.js');const D=require(root+'/assets/scripts/Data.js');
 let mem={};E.bindStorage({getItem:k=>(k in mem?mem[k]:null),setItem:(k,v)=>{mem[k]=String(v);}});
 let seed=12345;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
-const bad={};const note=(k,s)=>{bad[k]=bad[k]||[];if(bad[k].length<3)bad[k].push(s);};
+const bad={},scenes={};const note=(k,s)=>{bad[k]=bad[k]||[];if(bad[k].length<3)bad[k].push(s);};
 let maxState=0,maxArchive=0,lives=0,decisions=0;
 for(const mode of ['world','china'])for(let i=0;i<2500;i++){
   const s0=E.newPerson({seed:900000+i*31+(mode==='china'?7:0),mode});let s=s0;s.mode='life';s.auto=rnd()<.2;lives++;
@@ -21,6 +21,7 @@ for(const mode of ['world','china'])for(let i=0;i<2500;i++){
     if(s.retired&&s.jobKind)note('retiredWithJob',s.jobKind);if(s.inSchool&&s.jobKind)note('schoolWithJob',s.jobKind+' '+s.job);
     if(s.age<15&&s.jobKind)note('childJob',s.age+' '+s.jobKind);if(s.partner&&s.age<18)note('childPartner',s.age);
     if(!E.area(s)||!E.area(s).id)note('noArea',s.country);
+    {const m=E.sceneModel(s);scenes[m.place+'/'+m.home]=(scenes[m.place+'/'+m.home]||0)+1;if(!m.place||!m.home||!m.people.length||m.people.some(p=>!(p.age>=0)))note('sceneModel',JSON.stringify(m).slice(0,160));}
     if(s.cn&&!s.abroad&&!String(s.country).startsWith('CN-'))note('cnCountry',s.country);
   }
   if(s.mode!=='result'){note('unfinished',mode+' '+s.age+' pending:'+(s.pending&&s.pending.id));continue;}
@@ -33,7 +34,7 @@ for(const mode of ['world','china'])for(let i=0;i<2500;i++){
   maxState=Math.max(maxState,JSON.stringify(s).length);
 }
 maxArchive=(mem[E.archiveKey]||'').length;
-console.log(JSON.stringify({lives,decisions,maxStateBytes:maxState,archiveBytes:maxArchive,problems:bad},null,1));
+console.log(JSON.stringify({lives,decisions,maxStateBytes:maxState,scenePairs:Object.keys(scenes).length,places:[...new Set(Object.keys(scenes).map(k=>k.split('/')[0]))],homes:[...new Set(Object.keys(scenes).map(k=>k.split('/')[1]))],archiveBytes:maxArchive,problems:bad},null,1));
 // corrupted saves must not crash load()
 for(const junk of ['','{','null','[]','{"version":2}','{"version":2,"country":"CHN","history":[],"health":-1}','{"version":2,"country":"XX","history":[],"health":5}']){mem[E.liveKey]=junk;try{const r=E.load();if(r&&junk!=='')console.log('accepted junk',junk);}catch(e){console.log('load threw on',junk,String(e));}}
 mem[E.archiveKey]='{bad';try{E.loadArchive();}catch(e){console.log('archive threw');}

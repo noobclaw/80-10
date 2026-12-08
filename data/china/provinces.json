@@ -61,7 +61,8 @@
      "U:早上在公园遛弯，你和几个老街坊下了一盘棋。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "north-city"
   },
   {
    "name": "天津",
@@ -103,7 +104,8 @@
      "你提着马扎去河边，听人唱了一下午的戏。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "north-city"
   },
   {
    "name": "河北",
@@ -147,7 +149,8 @@
      "庙会那天，你买了一串糖葫芦慢慢吃。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "north-plain"
   },
   {
    "name": "山西",
@@ -189,7 +192,8 @@
      "你坐在门口晒太阳，手边放着一碗老陈醋泡的花生。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "loess"
   },
   {
    "name": "内蒙古",
@@ -231,7 +235,8 @@
      "傍晚，你听着马头琴的调子，坐了很久。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "grassland"
   },
   {
    "name": "辽宁",
@@ -273,7 +278,8 @@
      "你在公园的长椅上，和老伙计聊了一上午。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "northeast"
   },
   {
    "name": "吉林",
@@ -315,7 +321,8 @@
      "大雪封门的日子，你在屋里包了一天饺子。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "northeast"
   },
   {
    "name": "黑龙江",
@@ -357,7 +364,8 @@
      "入冬前，你和老伴把秋菜一棵棵码进了菜窖。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "northeast"
   },
   {
    "name": "上海",
@@ -401,7 +409,8 @@
      "U:清早，你去菜场挑了一把最嫩的鸡毛菜。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "river-city"
   },
   {
    "name": "江苏",
@@ -445,7 +454,8 @@
      "你在茶馆里听了一下午评弹。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "water-town"
   },
   {
    "name": "浙江",
@@ -489,7 +499,8 @@
      "你泡了一杯新茶，在廊下坐了一上午。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "water-town"
   },
   {
    "name": "安徽",
@@ -532,7 +543,8 @@
      "你坐在老屋的天井里，看雨水从四面落下来。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "hills"
   },
   {
    "name": "福建",
@@ -575,7 +587,8 @@
      "你在骑楼下泡了一壶茶，和老邻居坐到天黑。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "coast"
   },
   {
    "name": "江西",
@@ -617,7 +630,8 @@
      "你在村口的大樟树下乘凉，一坐就是半天。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "hills"
   },
   {
    "name": "山东",
@@ -660,7 +674,8 @@
      "过年，你蒸了一大锅枣饽饽，分给了邻居。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "north-plain"
   },
   {
    "name": "河南",
@@ -704,7 +719,8 @@
      "你在戏台底下，听了一下午豫剧。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "north-plain"
   },
   {
    "name": "湖北",
@@ -746,7 +762,8 @@
      "你提着鸟笼去江边，站着看了很久的水。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "river-city"
   },
   {
    "name": "湖南",
@@ -789,7 +806,8 @@
      "你在堂屋里烤着火，剥了一下午橘子。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "hills"
   },
   {
    "name": "广东",
@@ -833,7 +851,8 @@
      "你提着一壶茶去茶楼，和老朋友坐到中午。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "south-city"
   },
   {
    "name": "广西",
@@ -875,7 +894,8 @@
      "你坐在榕树下，听人对了一下午山歌。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "karst"
   },
   {
    "name": "海南",
@@ -916,7 +936,8 @@
      "你在椰子树下的躺椅上，睡了一个午觉。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "tropical"
   },
   {
    "name": "重庆",
@@ -959,7 +980,8 @@
      "你在黄葛树下的茶摊上，摆了一下午龙门阵。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "mountain-city"
   },
   {
    "name": "四川",
@@ -1002,7 +1024,8 @@
      "你端着盖碗茶，在竹林下面晒太阳。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "basin"
   },
   {
    "name": "贵州",
@@ -1044,7 +1067,8 @@
      "你在风雨桥上坐着，和人下了一下午棋。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "karst"
   },
   {
    "name": "云南",
@@ -1087,7 +1111,8 @@
      "你在院子里种满了花，一年到头都有开的。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "highland"
   },
   {
    "name": "西藏",
@@ -1128,7 +1153,8 @@
      "你坐在院子里晒太阳，手边是一壶甜茶。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "plateau"
   },
   {
    "name": "陕西",
@@ -1170,7 +1196,8 @@
      "你在村口的戏台下，听了一晚上秦腔。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "loess"
   },
   {
    "name": "甘肃",
@@ -1212,7 +1239,8 @@
      "你坐在门口，剥了一下午百合。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "desert"
   },
   {
    "name": "青海",
@@ -1253,7 +1281,8 @@
      "你坐在炉子边，喝了一下午熬茶。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "plateau"
   },
   {
    "name": "宁夏",
@@ -1293,7 +1322,8 @@
      "你在葡萄架下坐着，看孙辈跑来跑去。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "desert"
   },
   {
    "name": "新疆",
@@ -1336,7 +1366,8 @@
      "你坐在院子的葡萄架下，喝了一下午茶。"
     ]
    },
-   "region": null
+   "region": null,
+   "land": "desert"
   },
   {
    "le2020": null,
@@ -1382,7 +1413,8 @@
      "早上，你去茶楼叹了一盅两件。"
     ]
    },
-   "region": "hk"
+   "region": "hk",
+   "land": "south-city"
   },
   {
    "le2020": null,
@@ -1421,7 +1453,8 @@
      "你在议事亭前地的长椅上，坐了一下午。"
     ]
    },
-   "region": "mo"
+   "region": "mo",
+   "land": "south-city"
   },
   {
    "le2020": null,
@@ -1468,8 +1501,10 @@
      "你在公园里和人泡茶，聊了一上午。"
     ]
    },
-   "region": "tw"
+   "region": "tw",
+   "land": "tropical"
   }
  ],
- "flavorNote": "每个地区 8 条：童年 3、少年 2、成年 2、老年 1。句首 U: 只给住在城里的人，R: 只给住在乡下的人，不标的都可以。只写地方，不写人。"
+ "flavorNote": "每个地区 8 条：童年 3、少年 2、成年 2、老年 1。句首 U: 只给住在城里的人，R: 只给住在乡下的人，不标的都可以。只写地方，不写人。",
+ "landNote": "land：画面用的地貌大类，只决定背景怎么画，不带任何统计含义。"
 }

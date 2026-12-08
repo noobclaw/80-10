@@ -3,7 +3,7 @@
 // 所有随机都来自存档里的种子，读档重来得到同一结果。
 // 模型说明见 README「规则模型」；这里的公式是游戏规则，不是现实预测。
 
-exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
+exports.sceneModel = exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
 let storage;
 function bindStorage(adapter) { storage = adapter; }
 exports.bindStorage = bindStorage;
@@ -308,7 +308,7 @@ const ACTS = {
     },
     retake(s) { s.flags.retook = true; s.flags.retakeAt = s.age + 1; s.inSchool = false; s.job = '备考'; },
     trade(s) { s.knowledge = clamp(s.knowledge + 3); s.flags.prep = true; leaveSchool(s, '你去学了一门手艺'); },
-    partner(s) { if (cnMainland(s) && !s.flags.hadPartner) offer(s, 'wedding', '两家坐下来商量婚事', '彩礼、房子、酒席，一样一样地谈。', [option('办得体面些', { relations: 4 }, '要花掉不少积蓄', 'family', 'wedBig'), option('一切从简', { happiness: 1 }, '', 'rest', 'wedSmall')]); if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
+    partner(s) { if (cnMainland(s) && !s.flags.hadPartner) offer(s, 'wedding', '两家坐下来商量婚事', '彩礼、房子、酒席，一样一样地谈。', [option('办得体面些', { relations: 4 }, '要花掉不少积蓄', 'family', 'wedBig'), option('一切从简', { happiness: 1 }, '', 'rest', 'wedSmall')]); if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.partnerSince = s.age; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
     child(s) { addChild(s); },
     city(s) { s.urban = true; s.city = cityOf(s, area(s)); if (s.jobKind === 'farm') startJob(s, chance(s, .6) ? 'manual' : 'service'); else s.income = Math.round(s.income * 1.2); },
     treat(s) { s.assets -= 500; const ill = s.ills[s.ills.length - 1]; if (ill) ill.treated = true; },
@@ -389,6 +389,27 @@ const REGION_TEXT = {
     tw: { exam: ['学测', '考完那天，你把参考书全收进了箱子。'], retire: '你开始领劳保的老年年金。', house: ['要不要买房', '头期款要攒很多年，之后每个月还贷。'] }
 };
 const regionOf = s => (s.cn && !s.abroad ? birthArea(s).region : null);
+
+// ---------- 画面要画什么 ----------
+// 只描述「这一年该画什么」，不管怎么画。美术和界面按这份数据出图，规则层不依赖任何引擎。
+function sceneModel(s) {
+    const c = area(s), a = s.age, st = stage(s);
+    const home = s.refugee ? 'camp' : s.flags.migrant && !s.flags.house ? 'dorm' : s.flags.house || s.owns && s.owns.house ? (s.urban ? 'flat-own' : 'house') : s.urban ? (s.quintile >= 4 ? 'flat' : s.quintile <= 1 ? 'crowded' : 'flat-small') : s.quintile <= 2 ? 'hut' : 'cottage';
+    const place = s.mode === 'result' ? 'memorial' : s.war ? 'war' : st === 'baby' ? 'home' : s.inSchool ? (s.education >= 3 ? 'campus' : 'classroom') : st === 'kid' ? (s.urban ? 'street' : 'field') : s.retired ? (s.urban ? 'park' : 'yard') : { farm: 'field', manual: 'site', factory: 'factory', service: 'shop', craft: 'workshop', clerk: 'office', tech: 'office', pro: 'office', civil: 'office' }[s.jobKind] || 'home';
+    const people = [{ role: 'me', age: a, sex: s.sex }];
+    if (!s.motherGone && (a < 22 || s.flags.carem)) people.push({ role: 'mother', age: s.mother + a, sex: '女' });
+    if (!s.fatherGone && (a < 22 || s.flags.caref)) people.push({ role: 'father', age: s.father + a, sex: '男' });
+    if (s.flags.cnKid === 'left' && a < 16) { people.splice(1); people.push({ role: 'grandparent', age: 62 + a, sex: '女' }); }
+    if (s.partner) people.push({ role: 'partner', age: s.partnerAge + (a - (s.flags.partnerSince || a)), sex: s.sex === '女' ? '男' : '女' });
+    for (const k of s.kids) if (k.alive && a - k.born < 20) people.push({ role: 'child', age: a - k.born, sex: null });
+    return {
+        stage: st, place, home, urban: !!s.urban, land: s.abroad ? null : c.land || null, cn: !!s.cn && !s.abroad, region: regionOf(s), abroad: !!s.abroad,
+        wealth: s.quintile, mood: s.happiness >= 66 ? 'high' : s.happiness < 38 ? 'low' : 'mid', frail: s.health < 40, ill: s.ills.some(i => !i.treated && i.drain),
+        people, grandchildren: s.grandchildren, year: s.year + a, focus: s.focus,
+        last: s.history[0] ? { age: s.history[0].age, big: !!s.history[0].big, text: s.history[0].text } : null
+    };
+}
+exports.sceneModel = sceneModel;
 
 // ---------- 每年发生的事 ----------
 function schooling(s) {
