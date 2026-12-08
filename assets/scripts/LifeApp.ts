@@ -1,0 +1,247 @@
+import { _decorator, Component, Node, Canvas, Camera, Layers, UITransform, Graphics, Color, Label,
+    ScrollView, Mask, Vec2, AudioSource, AudioClip, resources, JsonAsset, view, ResolutionPolicy, sys, profiler, game, Game, isValid } from 'cc';
+import { DEBUG } from 'cc/env';
+import Data from './Data.js';
+const {countries,dataInfo}=Data;
+import Engine from './Engine.js';
+const {bindStorage,newPerson,area,phase,focuses,focusLabels,advance,nextDecision,choose,save,load,loadArchive,log}=Engine;
+const {ccclass}=_decorator;
+const palette={paper:'#EBF0ED',card:'#F7FAF8',ink:'#13212A',muted:'#5F6E72',rule:'#C7D2CE',faint:'#DCE4E1',red:'#8C1D3C',teal:'#0F6E68',gold:'#9C7020'};
+const color=(s:string)=>new Color().fromHEX(s);
+@ccclass('OneLifeApp')
+export class OneLifeApp extends Component {
+    private root!:Node;private body!:Node;private scroll!:ScrollView;private overlay:Node|null=null;
+    private width=720;private height=1280;private mobile=true;private s:any=null;private screen='home';
+    private clock=0;private births!:Label;private deaths!:Label;private ageLabel:Label|null=null;
+    private worldPoints:number[][]=[];private dark=false;private effects!:AudioSource;private musicSource!:AudioSource;private tapClip:AudioClip|null=null;private musicOn=true;private musicStarted=false;
+    private options={world:'now',year:2026,draw:'birth',duration:60,origin:'CHN'};
+    private tapTargets:{name:string,x:number,y:number,w:number,h:number}[]=[];
+    start():void{
+        profiler.hideStats();bindStorage(sys.localStorage);this.s=load();
+        const size=view.getVisibleSize();const frame=view.getFrameSize();this.mobile=frame.width/frame.height<1.1;
+        this.width=this.mobile?720:1440;this.height=Math.round(this.width*frame.height/frame.width);
+        view.setDesignResolutionSize(this.width,this.height,ResolutionPolicy.SHOW_ALL);
+        this.root=new Node('LifeCanvas');this.root.layer=Layers.Enum.UI_2D;this.node.addChild(this.root);
+        this.root.addComponent(UITransform).setContentSize(this.width,this.height);const canvas=this.root.addComponent(Canvas);
+        const camNode=new Node('InterfaceCamera');this.node.addChild(camNode);camNode.setPosition(0,0,1000);
+        const camera=camNode.addComponent(Camera);camera.projection=Camera.ProjectionType.ORTHO;camera.orthoHeight=this.height/2;
+        camera.visibility=Layers.Enum.UI_2D;camera.clearColor=color(palette.paper);camera.near=.1;camera.far=2000;canvas.cameraComponent=camera;
+        this.effects=this.node.addComponent(AudioSource);this.musicSource=this.node.addComponent(AudioSource);this.musicSource.loop=true;this.musicSource.volume=.1;this.musicOn=sys.localStorage.getItem('one-life.music')!=='off';
+        resources.load('audio/tap',AudioClip,(e,a)=>{if(!e&&isValid(this.node))this.tapClip=a;});
+        resources.load('audio/station',AudioClip,(e,a)=>{if(!e&&isValid(this.node))this.musicSource.clip=a;});
+        this.show('home');
+        resources.load('world-points',JsonAsset,(err,asset)=>{if(!err&&isValid(this.node)){this.worldPoints=asset.json as number[][];if(this.screen==='home')this.show('home');}});
+        game.on(Game.EVENT_HIDE,this.hide,this);
+        if(DEBUG)(globalThis as any).__oneLife=()=>({screen:this.screen,state:this.s,targets:this.tapTargets,offset:this.scroll?.getScrollOffset().y||0,width:this.width,height:this.height});
+    }
+    private hide():void{this.musicSource?.pause();this.musicStarted=false;if(this.s){this.s.paused=true;save(this.s);}}
+    private makeNode(name:string,parent=this.body):Node{const n=new Node(name);n.layer=Layers.Enum.UI_2D;parent.addChild(n);return n;}
+    private box(x:number,y:number,w:number,h:number,fill=palette.card,parent=this.body,stroke=palette.rule):Node{
+        const n=this.makeNode('Panel',parent);n.setPosition(x,-y);const t=n.addComponent(UITransform);t.setAnchorPoint(0,1);t.setContentSize(w,h);
+        const g=n.addComponent(Graphics);g.fillColor=color(fill);g.strokeColor=color(stroke);g.lineWidth=1;
+        g.rect(0,-h,w,h);g.fill();if(stroke)g.stroke();return n;
+    }
+    private text(value:string,x:number,y:number,w:number,h:number,size=24,ink=palette.ink,parent=this.body,serif=false,bold=false):Label{
+        const n=this.makeNode('Text',parent);n.setPosition(x,-y);const t=n.addComponent(UITransform);t.setAnchorPoint(0,1);t.setContentSize(w,h);
+        const l=n.addComponent(Label);l.string=value.replace(/177个国家与地区/g,countries.length+'个国家与地区');l.fontSize=size;l.lineHeight=size*(serif?.95:1.55);l.color=color(ink);l.isBold=bold;
+        l.fontFamily=serif?'Songti SC':'Arial';l.horizontalAlign=Label.HorizontalAlign.LEFT;l.verticalAlign=Label.VerticalAlign.TOP;
+        l.overflow=Label.Overflow.SHRINK;l.enableWrapText=true;return l;
+    }
+    private button(value:string,x:number,y:number,w:number,h:number,action:()=>void,primary=false,parent=this.body):void{
+        const header=value.startsWith('80亿分之10'),pill=header||value.includes('珍藏')||value.includes('简体中文');const n=this.box(x,y,w,h,header?palette.ink:primary?palette.red:palette.card,parent);const graphics=n.getComponent(Graphics)!;graphics.clear();graphics.fillColor=color(header?palette.ink:primary?palette.red:palette.card);graphics.strokeColor=color(palette.rule);graphics.lineWidth=1;graphics.roundRect(0,-h,w,h,pill?h/2:4);graphics.fill();graphics.stroke();const pad=w<100?4:12;const label=this.text(value,pad,0,w-pad*2,h,Math.min(this.mobile?25:14,h*.4),(primary||header)?'#FFFFFF':palette.ink,n,false,primary);
+        label.verticalAlign=Label.VerticalAlign.CENTER;label.horizontalAlign=Label.HorizontalAlign.CENTER;
+        n.on(Node.EventType.TOUCH_END,()=>{if(this.tapClip)this.effects.playOneShot(this.tapClip,.25);if(this.musicOn&&!this.musicStarted&&this.musicSource.clip){this.musicSource.play();this.musicStarted=true;}action();},this);if(parent===this.body||parent.name==='LifeToolbar')this.tapTargets.push({name:value,x,y,w,h});
+    }
+    private page(height:number):void{
+        this.overlay=null;this.ageLabel=null;this.tapTargets=[];for(const n of [...this.root.children])n.destroy();
+        const viewport=this.makeNode('Viewport',this.root);viewport.addComponent(UITransform).setContentSize(this.width,this.height);viewport.addComponent(Mask).type=Mask.Type.GRAPHICS_RECT;
+        this.scroll=viewport.addComponent(ScrollView);this.scroll.horizontal=false;this.scroll.vertical=true;this.scroll.inertia=true;
+        this.body=this.makeNode('Page',viewport);this.body.setPosition(-this.width/2,this.height/2);const t=this.body.addComponent(UITransform);t.setAnchorPoint(0,1);t.setContentSize(this.width,Math.max(height,this.height));this.scroll.content=this.body;
+        this.box(0,0,this.width,Math.max(height,this.height),palette.paper,this.body,palette.paper);
+    }
+    private show(screen:string):void{if(this.screen!==screen)this.scroll?.scrollToTop(0);this.screen=screen;if(screen==='home')this.home();else if(screen==='birth')this.birth();else if(screen==='life')this.life();else this.result();}
+    private world(x:number,y:number,w:number,h:number):void{
+        const n=this.makeNode('World');n.setPosition(x,-y);const g=n.addComponent(Graphics);g.fillColor=color('#CBD5D1');
+        for(const [a,b]of this.worldPoints)g.circle(a*w,-b*h,this.mobile?1.2:.9);g.fill();
+        const clusters=[[.27,.36,2],[.51,.25,8],[.59,.57,5],[.73,.39,10],[.81,.36,6],[.88,.4,3]];
+        g.fillColor=color(palette.red);for(const [a,b,num]of clusters)for(let i=0;i<num;i++){const dx=Math.sin(i*2.7)*.03,dy=Math.cos(i*3.2)*.05;g.circle((a+dx)*w,-(b+dy)*h,3+(i%3)*2);}g.fill();
+    }
+    private shares(x:number,y:number,w:number):void{const total=countries.reduce((n,c)=>n+c.b,0);const sorted=[...countries].sort((a,b)=>b.b-a.b).slice(0,9);const k=this.mobile?1.45:1;
+        this.box(x,y,w,460*k);this.text('如果你是此刻出生的婴儿',x+22,y+20,w-44,35*k,20*k,palette.ink,this.body,true,true);
+        this.text(dataInfo.attribution,x+22,y+58*k,w-44,35*k,12*k,palette.muted);
+        sorted.forEach((c,i)=>{const yy=y+(98+i*29)*k,p=c.b/total*100;this.text(c.ko,x+22,yy,w*.32,32*k,13*k);this.box(x+w*.35,yy+10,w*.53,8*k,palette.faint,this.body,palette.faint);this.box(x+w*.35,yy+10,w*.53*Math.min(1,p/17.6),8*k,palette.teal,this.body,palette.teal);this.text(p.toFixed(1)+'%',x+w*.9,yy,w*.09,32*k,12*k,palette.muted);});
+        this.button('查看全部177个国家与地区的统计',x+22,y+392*k,w-44,42*k,()=>this.countryList());
+    }
+    private home():void{
+        if(this.mobile){this.mobileHome();return;}
+        const m=this.mobile,k=m?1.55:1,x=m?30:80,left=m?660:672;
+        this.page(m?2980:1780);
+        this.button('80亿分之10  重看 ›',x,18,150*k,38*k,()=>this.info('同一秒里的十段人生','不同的出生地，生活从同一刻开始。此处为本地随机人生，不连接原站在线用户。'));
+        this.button('珍藏 ›',x+165*k,18,98*k,38*k,()=>this.archive());
+        this.button('◐  简体中文',m?480:1200,18,m?210:160,42*k,()=>this.info('画面与语言','当前优先对齐中文。浅色纸张、洋红印章与青绿统计为原站界面参照。'));
+        const yy=m?125:78;
+        this.text('80亿',x,yy+30*k,left,m?215:155,m?192:168,palette.ink,this.body,true,true);
+        this.text('分之',x,yy+153*k,left*.7,m?215:155,m?192:168,palette.ink,this.body,true,true);
+        this.text('1',x+(m?360:330),yy+153*k,150,m?215:155,m?192:168,palette.red,this.body,true);
+        const descY=m?650:460;
+        this.text('就在此刻，每秒大约有四个婴儿诞生。你将成为其中一个，把仅此一次的人生走到最后。在哪里出生、成为谁的孩子，都无法选择。就像你当初一样。',x,descY,m?660:620,m?140:80,m?29:18,palette.muted);
+        const countY=m?820:550;
+        this.births=this.text(String(Math.floor(this.clock*4.2)),x,countY,155,56*k,32*k,palette.ink,this.body,true);
+        this.deaths=this.text(String(Math.floor(this.clock*1.9)),x+184*k,countY,155,56*k,32*k,palette.ink,this.body,true);
+        this.text('打开这个页面后出生的婴儿',x,countY+43*k,185*k,35*k,12*k,palette.muted);
+        this.text('同一段时间里离世的人',x+184*k,countY+43*k,200*k,35*k,12*k,palette.muted);
+        this.button('看看2026年，大家活过的人生',x,countY+90*k,305*k,42*k,()=>this.archive());
+        this.text('今日主题　“日常”　每一段人生，都会走过这个主题。',x,countY+149*k,left,45*k,13*k,palette.teal);
+        this.text('177个国家与地区，每个人都有属于自己的故事。',x,countY+202*k,left,55*k,13*k,palette.ink);
+        const mapX=m?30:800,mapY=m?1320:76,mapW=m?660:560,mapH=m?320:276;
+        this.world(mapX,mapY,mapW,mapH);this.shares(mapX,mapY+mapH+(m?18:3),mapW);
+        const sceneY=m?1160:825;this.pixelScene(x,sceneY,m?660:620,m?130:124,0,true);
+        const sy=m?2380:1040;this.text('出生的世界',x,sy,600,55,32,palette.ink,this.body,true);
+        this.text('在今天的世界度过一生。现在的统计会一直延续到最后。',x,sy+60,660,70,20,palette.muted);
+        this.text('一段人生的长度',x,sy+130,600,40,23);
+        [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*210,sy+180,196,64,()=>{this.options.duration=d;this.home();},this.options.duration===d));
+        this.button(this.s?.mode==='life'?'继续这一生':'出生',x,sy+300,660,80,()=>this.beginBirth(),true);
+        this.button('♪ 轻柔的音乐',x,sy+410,300,64,()=>{this.musicOn=!this.musicOn;sys.localStorage.setItem('one-life.music',this.musicOn?'on':'off');if(!this.musicOn){this.musicSource.stop();this.musicStarted=false;}this.info('音乐',this.musicOn?'背景音乐已开启。':'背景音乐已关闭。');});
+        const dock=this.makeNode('HomeDock',this.root);dock.setPosition(-this.width/2,this.height/2);const by=this.height-110;this.button(this.s?.mode==='life'?'继续':'出生',this.width/2-100,by,200,85,()=>this.beginBirth(),true,dock);this.tapTargets.push({name:'固定出生按钮',x:this.width/2-100,y:by,w:200,h:85});
+    }
+    private mobileHome():void{
+        this.page(3250);const x=30,w=660;
+        this.world(0,110,720,440);
+        this.button('◐  简体中文',400,15,290,86,()=>this.info('画面与语言','当前优先对齐简体中文。字体与真机显示仍需校对。'));
+        this.button('80亿分之10  重看 ›',x,455,280,70,()=>this.info('同一秒里的十段人生','此处展示本地模拟的平行人生，不连接原站在线用户。'));
+        this.button('珍藏 ›',335,455,180,70,()=>this.archive());
+        this.text('80亿分之',x,635,550,130,105,palette.ink,this.body,true);
+        this.text('1',490,635,130,130,105,palette.red,this.body,true);
+        const desc=this.text('就在此刻，每秒大约有四个婴儿诞生。你将成为其中一个，把仅此一次的人生走到最后。在哪里出生、成为谁的孩子，都无法选择。就像你当初一样。',x,794,w,215,29.5,palette.muted);desc.lineHeight=52;
+        this.births=this.text(String(Math.floor(this.clock*4.2)),x,1040,180,80,58,palette.ink,this.body,true);
+        this.deaths=this.text(String(Math.floor(this.clock*1.9)),370,1040,180,80,58,palette.ink,this.body,true);
+        this.text('打开这个页面后出生的婴儿',x,1120,325,40,22,palette.muted);
+        this.text('同一段时间里离世的人',370,1120,320,40,22,palette.muted);
+        this.button('看看2026年，大家活过的人生',x,1185,420,74,()=>this.archive());
+        this.text('今日主题　“日常”　今天诞生的每一段人生，都会一起走过这个主题。',x,1280,w,100,24,palette.teal);
+        this.text('177个国家与地区，每个人都有属于自己的故事。',x,1410,w,80,24);
+        this.pixelScene(x,1520,w,150,0,true);this.shares(x,1740,w);
+        this.text('出生的世界',x,2480,w,60,40,palette.ink,this.body,true);
+        this.text('在今天的世界度过一生。现在的统计会一直延续到最后。',x,2570,w,110,26,palette.muted);
+        this.text('一段人生的长度',x,2730,w,50,28);
+        [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*220,2800,200,70,()=>{this.options.duration=d;this.mobileHome();},this.options.duration===d));
+        this.button('♪ 轻柔的音乐',x,2930,w,75,()=>{this.musicOn=!this.musicOn;sys.localStorage.setItem('one-life.music',this.musicOn?'on':'off');if(!this.musicOn){this.musicSource.stop();this.musicStarted=false;}this.info('音乐',this.musicOn?'背景音乐已开启。':'背景音乐已关闭。');});
+        const dock=this.makeNode('HomeDock',this.root);dock.setPosition(-this.width/2,this.height/2);
+        this.box(0,this.height-160,this.width,160,palette.card,dock);
+        this.button(this.s?.mode==='life'?'继续':'出生',x,this.height-134,w,110,()=>this.beginBirth(),true,dock);
+        this.tapTargets.push({name:'固定出生按钮',x,y:this.height-134,w,h:110});
+    }
+    private mobileLife():void{
+        const old=this.scroll?.getScrollOffset().y||0,s=this.s,c=area(s),x=30,w=660;
+        this.page(3000);
+        const toolbar=this.makeNode('LifeToolbar',this.root);toolbar.setPosition(-this.width/2,this.height/2);
+        this.box(0,0,this.width,205,palette.paper,toolbar);
+        const ageWidth=String(s.age).length*30+5,suffixX=x+ageWidth+8,yearX=suffixX+37,yearWidth=this.width-yearX-30;
+        this.ageLabel=this.text(String(s.age),x,10,ageWidth,80,60,palette.ink,toolbar,true);this.text('岁',suffixX,31,30,44,26,palette.ink,toolbar,true);
+        this.text((s.year+s.age)+'年 · '+s.name+' · 1年≈'+Math.round(s.yearSec)+'秒',yearX,42,yearWidth,40,22,palette.muted,toolbar);
+        this.box(yearX,90,yearWidth,6,palette.faint,toolbar,palette.faint);
+        this.button(s.paused?'▶':'❚❚',x,112,66,73,()=>{s.paused=!s.paused;save(s);this.mobileLife();},false,toolbar);
+        this.tapTargets.push({name:s.paused?'▶ 继续':'❚❚ 暂停',x,y:112,w:66,h:73});
+        [1,2,4,8,12,16].forEach((n,i)=>this.button(n+'×',102+i*56,112,50,73,()=>{s.speed=n;save(s);this.mobileLife();},s.speed===n,toolbar));
+        this.button('下一个 »',440,112,130,73,()=>{nextDecision(s);this.show(s.mode==='result'?'result':'life');},false,toolbar);
+        this.tapTargets.push({name:'下一个抉择 »',x:440,y:112,w:130,h:73});
+        this.button('⋯',580,112,60,73,()=>this.lifeMenu(),false,toolbar);
+        this.box(x,244,w,336);this.pixelScene(x,244,w,210,s.age);
+        this.text(c.ko+s.city+' · '+(s.age<18?'父母的家':'生活的地方')+' · 与家人一起生活 ⌄',x+28,474,w-56,95,28);
+        this.box(x,594,w,95);
+        [['health','健康','#2B7A4E'],['happiness','幸福','#9C7020'],['knowledge','知识','#0F6E68'],['relations','关系','#8C1D3C']].forEach(([key,label,tint],i)=>{const xx=x+18+i*157;this.text(label,xx,603,145,25,20,palette.muted);this.text(String(Math.round(s[key])),xx,631,145,32,26,palette.ink,this.body,false,true);this.box(xx,670,145,5,palette.faint,this.body,palette.faint);this.box(xx,670,145*Math.min(1,s[key]/100),5,tint,this.body,tint);});
+        this.box(x,708,w,700);this.text('人生纪录',x+30,734,300,60,32,palette.ink,this.body,false,true);
+        this.text('最新的在前 · 点选一行即可加☆',x+280,748,345,35,19,palette.muted);
+        this.button('母亲（'+(s.mother+s.age)+'岁）　还有'+(s.siblings+1)+'人　 ›',x+30,804,w-60,65,()=>this.info('家人与生活','母亲 '+(s.mother+s.age)+'岁\n父亲 '+(s.father+s.age)+'岁\n兄弟姐妹 '+s.siblings+'人\n伴侣 '+(s.partner||'尚未建立关系')+'\n孩子 '+s.children+'人'));
+        this.text('这一段人生，正在'+c.ko+'慢慢展开。',x+30,890,w-60,70,23,palette.teal);
+        s.history.slice(0,3).forEach((e:any,i:number)=>{const yy=990+i*130;this.text(e.age+'岁',x+30,yy,70,40,21,palette.muted);this.text(e.text,x+110,yy,w-145,115,25,palette.ink,this.body,false,i===0);});
+        this.focus(x,1440,w);this.family(x,1840,w);this.peers(x,2140,w);this.lifeMap(x,2530,w);
+        if(old>0)this.scroll.scrollToOffset(new Vec2(0,Math.min(old,1400)),0);
+        if(s.pending)this.decision();
+    }
+    private lifeMenu():void{
+        const n=this.modal('这一生',650);
+        this.button('身份纪录',25,115,610,80,()=>this.info('身份纪录',this.s.name+'\n'+area(this.s).ko+' · '+this.s.city+'\n职业：'+this.s.job+'\n净资产：'+this.money(this.s.assets)+'\n年收入：'+this.money(this.s.income)),false,n);
+        this.button('自动抉择：'+(this.s.auto?'开':'关'),25,215,610,80,()=>{this.s.auto=!this.s.auto;save(this.s);this.life();},false,n);
+        this.button('保存并离开',25,315,610,80,()=>{this.s.paused=true;save(this.s);this.show('home');},false,n);
+        this.button('返回这一生',25,525,610,85,()=>{this.overlay?.destroy();this.overlay=null;},true,n);
+    }
+    private beginBirth():void{if(this.s?.mode==='life'){this.show('life');return;}this.s=newPerson(this.options);save(this.s);this.show('birth');}
+    private birth():void{
+        const s=this.s,c=area(s);this.page(1840);const x=this.mobile?30:360,w=this.mobile?660:720,k=this.mobile?1.3:1;
+        this.box(x,40,w,1650);this.box(x,40,w,64,palette.red,this.body,palette.red);this.text('出生登记',x+24,49,w-48,48,26,'#FFFFFF',this.body,true);
+        this.text('No. '+c.id+'-'+s.year+'-'+s.id.slice(-7),x+24,116,w-48,40,16,palette.muted);
+        this.text('名字',x+24,170,w-48,35,18,palette.muted);this.text(s.name,x+24,215,w-48,75,44,palette.ink,this.body,true,true);
+        this.text(s.history[0].text,x+24,310,w-48,150,24,palette.muted);
+        this.text('中途关闭也会保存在这个浏览器里。回来后，可以继续这一生。',x+24,465,w-48,75,19,palette.muted);
+        const facts=[['性别',s.sex==='女'?'女性':'男性'],['出生国家／地区',c.ko],['出生地',s.city],['家境','●'.repeat(s.quintile)+'○'.repeat(5-s.quintile)],['父母年龄','母亲'+s.mother+'岁'],['平均寿命',c.le+'岁'],['5岁前死亡机率',(c.u5/10).toFixed(1)+'%'],['人均GDP（PPP）','US$'+c.ppp.toLocaleString()]];
+        facts.forEach(([a,b],i)=>{const xx=x+24+(i%2)*(w-48)/2,yy=560+Math.floor(i/2)*110;this.text(a,xx,yy,(w-60)/2,35,18,palette.muted);this.text(b,xx,yy+38,(w-60)/2,52,24,palette.ink,this.body,false,true);});
+        this.world(x+24,1040,w-48,300);this.text('同一秒在地球某处出生的人',x+24,1370,w-48,45,24,palette.ink,this.body,true);
+        this.text(s.peers.map(p=>p.name+' · '+p.country).join('\n'),x+24,1430,w-48,160,20,palette.muted);
+        this.button('返回',x+24,1610,160,65,()=>this.show('home'));
+        this.button('开始这一生',x+200,1610,w-224,65,()=>{s.mode='life';save(s);this.show('life');},true);
+    }
+    private pixelScene(x:number,y:number,w:number,h:number,age=0,mini=false):void{
+        const n=this.makeNode('PixelScene');n.setPosition(x,-y);const g=n.addComponent(Graphics);const sx=w/288,sy=h/90;
+        const r=(hex:string,a:number,b:number,c:number,d:number)=>{g.fillColor=color(hex);g.rect(a*sx,-(b+d)*sy,c*sx,d*sy);g.fill();};
+        r('#B1DCE6',0,0,288,90);
+        for(let i=0;i<4;i++){const a=45+i*67;r('#F7FCF4',a,12+(i%2)*6,30,10);r('#F7FCF4',a+8,8+(i%2)*6,16,8);}
+        r('#ABC9CC',0,48,288,22);
+        for(let i=0;i<9;i++){const a=i*34-10,b=24+i*17%35;r(i%2?'#A0BEC3':'#C2CECA',a,65-b,29,b);for(let j=0;j<b/9-1;j++)for(let k=0;k<3;k++)r('#8AADB5',a+4+k*8,69-b+j*9,4,5);}
+        r('#D4D9CB',0,70,288,7);r('#757C7E',0,78,288,12);for(let i=0;i<288;i+=24)r('#E6E5CC',i+3,84,12,1);
+        for(let i=0;i<288;i+=16){r('#7F9893',i,68,2,8);r('#7F9893',i,69,17,1);}
+        for(const a of [87,249]){r('#667D51',a,57,3,15);r('#739B62',a-4,50,12,13);r('#87AF73',a-2,47,8,7);}
+        const p=(a:number,b:number,k:number,shirt:string)=>{r('#49555B',a+k,b+7*k,2*k,5*k);r('#49555B',a+4*k,b+7*k,2*k,5*k);r(shirt,a,b+4*k,7*k,5*k);r('#E2B394',a+k,b,5*k,5*k);r(age>65?'#B8B7AC':'#49403A',a+k,b,5*k,k);r('#343D3D',a+4*k,b+2*k,k,k);};
+        p(142,49,1.8,'#6E9598');if(age<6||age>26)p(164,53,1.5,'#A47D7E');if(age<6||age>32)p(186,61,1,'#B8A45D');
+    }
+    private life():void{
+        if(this.mobile){this.mobileLife();return;}
+        const s=this.s,c=area(s),m=this.mobile;const oldOffset=this.scroll?.getScrollOffset().y||0;
+        this.page(m?3200:1580);const x=m?30:80,w=m?660:1280;
+        this.text('80亿分之1',x,18,180,45,m?26:17,palette.ink,this.body,true);
+        this.ageLabel=this.text(s.age+'岁',x+190,8,140,65,m?44:36,palette.ink,this.body,true);
+        this.text((s.year+s.age)+'年 · '+s.name,x,78,w,45,m?22:13,palette.muted);
+        this.button(s.paused?'▶ 继续':'❚❚ 暂停',x,136,m?145:100,54,()=>{s.paused=!s.paused;save(s);this.life();});
+        [1,2,4,8,16].forEach((n,i)=>this.button(n+'×',x+(m?155:110)+i*(m?100:60),136,m?90:52,54,()=>{s.speed=n;save(s);this.life();},s.speed===n));
+        this.button('下一个抉择 »',x,207,m?310:200,64,()=>{nextDecision(s);this.show(s.mode==='result'?'result':'life');});
+        this.button('保存并离开',x+(m?330:220),207,m?330:200,64,()=>{s.paused=true;save(s);this.show('home');});
+        const left=x,center=m?x:420,right=m?x:1020;let y=300;
+        if(!m){this.passport(left,y,320);this.stats(left,y+340,320);this.scene(center,y,580);this.focus(center,y+240,580);this.records(center,y+500,580);this.family(right,y,340);this.peers(right,y+280,340);this.lifeMap(right,y+650,340);}else{
+            this.scene(x,y,660);y+=270;this.passport(x,y,660);y+=350;this.stats(x,y,660);y+=410;this.focus(x,y,660);y+=400;this.records(x,y,660);y+=570;this.family(x,y,660);y+=300;this.lifeMap(x,y,660);
+        }
+        if(oldOffset>0)this.scroll.scrollToOffset(new Vec2(0,Math.min(oldOffset,m?1900:500)),0);
+        if(s.pending)this.decision();
+    }
+    private passport(x:number,y:number,w:number):void{const s=this.s,c=area(s);this.box(x,y,w,315);this.box(x,y,w,45,palette.red,this.body,palette.red);this.text('身份纪录 · '+c.id+'                    '+s.year,x+16,y+7,w-32,36,18,'#FFFFFF');
+        this.text(s.name,x+20,y+65,w-40,48,31,palette.ink,this.body,true,true);
+        this.text('性别        '+s.sex+'性\n出生        '+c.ko+' · '+s.year+'年\n居住地    '+s.city+'\n出身        '+'●'.repeat(s.quintile)+'○'.repeat(5-s.quintile)+'\n职业        '+s.job,x+20,y+125,w-40,180,21,palette.ink);
+    }
+    private stats(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,380);this.text('状态',x+20,y+18,w-40,40,26,palette.ink,this.body,false,true);
+        const fields=[['health','健康','#2B7A4E'],['happiness','幸福','#9C7020'],['knowledge','知识','#0F6E68'],['relations','人际关系','#8C1D3C']];
+        fields.forEach(([key,label,tint],i)=>{const yy=y+82+i*46;this.text(label,x+20,yy,100,36,20);this.box(x+110,yy+10,w-180,12,palette.faint,this.body,palette.faint);this.box(x+110,yy+10,(w-180)*Math.min(1,s[key]/100),12,tint,this.body,tint);this.text(String(Math.round(s[key])),x+w-56,yy,45,36,20);});
+        this.text('净资产　'+this.money(s.assets)+'\n年收入　'+this.money(s.income),x+20,y+280,w-40,90,21,palette.muted);
+    }
+    private scene(x:number,y:number,w:number):void{this.box(x,y,w,220);this.pixelScene(x,y,w,170,this.s.age);this.text(area(this.s).ko+this.s.city+' · 与家人一起生活',x+16,y+180,w-32,35,18);}
+    private focus(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,this.mobile?360:240);this.text('今年的重心',x+20,y+16,w-40,45,26,palette.ink,this.body,false,true);this.text(phase(s)+' · '+s.city+' · '+area(s).ko,x+20,y+70,w-40,40,18,palette.muted);
+        const fs=focuses(s);if(!fs.length)this.text('还是个婴儿，正由父母抚养。童年的点滴会慢慢累积；从六岁起，可以选择每一年的重心。此时可以用8×速度快转。',x+20,y+120,w-40,200,this.mobile?24:20,palette.muted);
+        else fs.forEach((f,i)=>{const col=i%3,row=Math.floor(i/3),bw=(w-56)/3;this.button(focusLabels[f],x+16+col*(bw+10),y+125+row*72,bw,60,()=>{s.focus=f;save(s);this.life();},f===s.focus);});
+    }
+    private records(x:number,y:number,w:number):void{this.box(x,y,w,this.mobile?530:850);this.text('人生纪录',x+20,y+16,w-40,45,26,palette.ink,this.body,false,true);this.text('最新的在前 · 这一段人生，正在慢慢展开。',x+20,y+69,w-40,36,18,palette.teal);
+        this.s.history.slice(0,this.mobile?4:7).forEach((e:any,i:number)=>{const yy=y+125+i*100;this.text(e.age+'岁',x+20,yy,65,35,17,palette.muted);this.text(e.text,x+95,yy,w-115,90,20,palette.ink,this.body,false,i===0);});
+    }
+    private family(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,260);this.text('家人与生活',x+20,y+20,w-40,45,26,palette.ink,this.body,false,true);this.text('母亲       '+(s.mother+s.age)+'岁\n父亲       '+(s.father+s.age)+'岁\n兄弟姐妹       '+s.siblings+'人\n伴侣       '+(s.partner||'尚未建立关系')+'\n孩子       '+s.children+'人',x+20,y+85,w-40,160,20);}
+    private peers(x:number,y:number,w:number):void{this.box(x,y,w,350);this.text('在同一秒出生的人们',x+20,y+20,w-40,45,24,palette.ink,this.body,false,true);this.s.peers.forEach((p:any,i:number)=>{this.text(p.name,x+20,y+85+i*61,w-40,35,20);this.text(p.country+' · '+p.sex,x+20,y+114+i*61,w-40,28,16,palette.muted);});}
+    private lifeMap(x:number,y:number,w:number):void{this.box(x,y,w,430);this.text('人生地图',x+20,y+20,w-40,45,26,palette.ink,this.body,false,true);const size=(w-60)/10;for(let i=0;i<100;i++)this.box(x+20+i%10*(size+2),y+85+Math.floor(i/10)*(size+2),size,size,i<this.s.age?'#7FBF86':palette.faint,this.body,i===this.s.age?palette.red:palette.card);}
+    private modal(title:string,height=520):Node{if(this.overlay)this.overlay.destroy();const mask=this.makeNode('ModalMask',this.root);mask.setPosition(-this.width/2,this.height/2);const bg=this.box(0,0,this.width,this.height,'#758488',mask,'#758488');const mg=bg.getComponent(Graphics)!;mg.clear();mg.fillColor=new Color(19,33,42,120);mg.rect(0,-this.height,this.width,this.height);mg.fill();bg.on(Node.EventType.TOUCH_END,()=>{},this);
+        const w=Math.min(660,this.width-50),x=(this.width-w)/2,y=(this.height-height)/2;const box=this.box(x,y,w,height,palette.card,mask);this.text(title,25,22,w-50,75,30,palette.ink,box,true,true);this.overlay=mask;return box;
+    }
+    private decision():void{const d=this.s.pending;if(!d)return;const n=this.modal(d.title,320+d.choices.length*95);this.text(d.body,25,105,610,110,24,palette.muted,n);d.choices.forEach((o:any,i:number)=>this.button(o.label,25,230+i*90,610,72,()=>{choose(this.s,i);this.show('life');},false,n));}
+    private info(title:string,body:string):void{const n=this.modal(title);this.text(body,25,110,610,240,24,palette.muted,n);this.button('知道了',25,410,610,72,()=>{this.overlay?.destroy();this.overlay=null;},true,n);}
+    private countryList():void{const n=this.modal('177个国家与地区',850);const a=[...countries].sort((a,b)=>b.b-a.b).slice(0,12);this.text(a.map(c=>c.ko+'　'+c.le+'岁　US$'+c.ppp.toLocaleString()).join('\n'),25,105,610,620,23,palette.ink,n);this.text('按出生人数展示前12位；完整基础统计已接入。',25,715,610,45,18,palette.muted,n);this.button('返回',25,770,610,60,()=>{this.overlay?.destroy();this.overlay=null;},true,n);}
+    private archive():void{const a=loadArchive();const n=this.modal('过去的人生',700);if(!a.length)this.text('还没有走完的人生。\n完成一生后，记录会留在这里。',25,120,610,220,26,palette.muted,n);else a.slice(0,4).forEach((s:any,i:number)=>this.button(s.name+' · '+s.age+'岁 · '+area(s).ko,25,115+i*105,610,85,()=>{this.s=s;this.show('result');},false,n));this.button('返回',25,590,610,75,()=>{this.overlay?.destroy();this.overlay=null;},true,n);}
+    private result():void{const s=this.s;this.page(1600);const x=this.mobile?30:360,w=this.mobile?660:720;this.text('一段人生，走到了最后',x,50,w,45,24,palette.teal);this.text(s.name,x,125,w,100,55,palette.ink,this.body,true,true);this.text(s.year+' — '+(s.year+s.age)+' · '+area(s).ko,x,245,w,65,30,palette.muted);this.pixelScene(x,350,w,220,s.age);this.text('在80亿人之中，\n你曾经成为过这个人。\n谢谢你，陪伴这一生。',x,640,w,220,40,palette.ink,this.body,true);this.text('走过 '+s.age+' 年　·　留下 '+s.history.length+' 个片段',x,930,w,65,28);this.button('追思馆',x,1080,w,85,()=>this.archive());this.button('再出生一次',x,1190,w,85,()=>{this.s=null;this.beginBirth();},true);this.button('回到首页',x,1300,w,75,()=>this.show('home'));}
+    private money(n:number):string{return n?'US$'+Math.round(n).toLocaleString():'—';}
+    update(dt:number):void{this.clock+=dt;if(this.screen==='home'){if(this.births?.isValid)this.births.string=String(Math.floor(this.clock*4.2));if(this.deaths?.isValid)this.deaths.string=String(Math.floor(this.clock*1.9));}
+        if(this.screen==='life'&&!this.overlay){const age=this.s.age;advance(this.s,Math.min(dt,.25)*1000);if(this.s.mode==='result')this.show('result');else if(this.s.age!==age||this.s.pending)this.life();}}
+    onDestroy():void{game.off(Game.EVENT_HIDE,this.hide,this);if(DEBUG)delete(globalThis as any).__oneLife;}
+}

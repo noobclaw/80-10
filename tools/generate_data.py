@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Create the runtime data module from offline demo settings or World Bank WDI."""
+import argparse,json,math,urllib.request,datetime
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+FIELDS={'b_rate':'SP.DYN.CBRT.IN','population':'SP.POP.TOTL','le':'SP.DYN.LE00.IN','female':'SP.DYN.LE00.FE.IN','male':'SP.DYN.LE00.MA.IN','u5':'SH.DYN.MORT','ppp':'NY.GDP.PCAP.PP.CD','gi':'SI.POV.GINI','urb':'SP.URB.TOTL.IN.ZS','agr':'SL.AGR.EMPL.ZS','ter':'SE.TER.ENRR','tfr':'SP.DYN.TFRT.IN'}
+def fetch(url,cache,name):
+    data=json.load(urllib.request.urlopen(url,timeout=45))
+    cache.mkdir(exist_ok=True,parents=True);(cache/name).write_text(json.dumps(data))
+    return data
+
+def demo():
+    # Intentionally synthetic settings, shared by every demo country; not real statistics.
+    labels=[('CHN','中国','北京'),('IND','印度','新德里'),('USA','美国','华盛顿'),('BRA','巴西','巴西利亚'),('FRA','法国','巴黎'),('JPN','日本','东京'),('NGA','尼日利亚','阿布贾'),('ZAF','南非','比勒陀利亚'),('EGY','埃及','开罗'),('IDN','印度尼西亚','雅加达'),('MEX','墨西哥','墨西哥城'),('AUS','澳大利亚','堪培拉')]
+    countries=[dict(id=code,ko=name,b=1000000,pop=10000,le=80,gap=4,u5=10,ppp=30000,gi=.35,urb=60,agr=15,eys=14,ter=40,tfr=2.5,wh=6) for code,name,_ in labels]
+    return countries,{code:city for code,_,city in labels},{'kind':'demo','attribution':'离线演示参数 · 不代表真实国家统计'}
+
+def worldbank(cache):
+    meta_url='https://api.worldbank.org/v2/country?format=json&per_page=400'
+    source_url='https://api.worldbank.org/v2/country/all/indicator/'+(';'.join(FIELDS.values()))+'?source=2&format=json&mrnev=1&per_page=20000'
+    meta=fetch(meta_url,cache,'countries.json');data=fetch(source_url,cache,'indicators.json')
+    if len(meta)<2 or len(data)<2 or not isinstance(data[1],list):raise ValueError('Unexpected World Bank response')
+    if data[0].get('pages',1)>1:raise ValueError('Response is paginated; increase per_page before generating')
+    by={};years={}
+    for item in data[1]:
+        code=item.get('countryiso3code');value=item.get('value')
+        if not code or value is None:continue
+        field=next((k for k,v in FIELDS.items() if v==item['indicator']['id']),None)
+        if field:by.setdefault(code,{})[field]=float(value);years.setdefault(code,{})[field]=item['date']
+    countries=[];cities={};assumptions={}
+    for m in meta[1]:
+        if m.get('region',{}).get('id')=='NA':continue
+        code=m['id'];v=by.get(code,{})
+        if not all(v.get(k,0)>0 for k in ['b_rate','population','le','u5','ppp']):continue
+        # eys/wh are not queried WDI series; these declared demo defaults are not estimates.
+        defaults={'gi':35,'urb':50,'agr':20,'ter':30,'tfr':2.5}
+        assumptions[code]={k:value for k,value in defaults.items() if k not in v}
+        for k,value in defaults.items():v.setdefault(k,value)
+        gap=max(0,v.get('female',v['le'])-v.get('male',v['le']))
+        countries.append(dict(id=code,ko=m['name'],b=round(v['b_rate']*v['population']/1000),pop=round(v['population']/1000),le=round(v['le'],2),gap=round(gap,2),u5=v['u5'],ppp=round(v['ppp']),gi=v['gi']/100,urb=v['urb'],agr=v['agr'],ter=v['ter'],tfr=v['tfr'],eys=14,wh=6))
+        cities[code]=m.get('capitalCity') or m['name']
+    countries.sort(key=lambda c:c['b'],reverse=True)
+    if len(countries)<20:raise ValueError('Too few complete country records')
+    countries=countries[:177];cities={c['id']:cities[c['id']] for c in countries}
+    info={'kind':'worldbank','attribution':'World Bank WDI · 各指标采用最近非空年度','sources':[meta_url,source_url],'retrieved':datetime.datetime.now(datetime.timezone.utc).isoformat(),'indicatorYears':{c['id']:years[c['id']] for c in countries},'assumptions':{'missingIndicators':assumptions,'eys':14,'wh':6},'license':'World Bank data terms / CC BY 4.0 where applicable; review each indicator metadata'}
+    return countries,cities,info
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--demo',action='store_true');mode.add_argument('--worldbank',action='store_true');args=p.parse_args()
+    values=demo() if args.demo else worldbank(ROOT/'data-cache')
+    countries,cities,info=values
+    assert countries and all(math.isfinite(c['le']) and c['b']>0 and c['ppp']>0 for c in countries)
+    text='"use strict";\nmodule.exports = '+json.dumps({'countries':countries,'cities':cities,'dataInfo':info},ensure_ascii=False,separators=(',',':'))+';\n'
+    target=ROOT/'assets/scripts/Data.js';target.write_text(text)
+    print('Generated',target,'with',len(countries),'countries; mode:',info['kind'])
+if __name__=='__main__':main()

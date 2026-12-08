@@ -1,0 +1,22 @@
+{
+  "platform": "wechatgame",
+  "buildPath": "project://build",
+  "outputName": "wechatgame",
+  "startScene": "934ed7b6-59b9-4546-a5fa-f4097e203466",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Launch.scene",
+      "uuid": "934ed7b6-59b9-4546-a5fa-f4097e203466"
+    }
+  ],
+  "debug": false,
+  "sourceMaps": false,
+  "md5Cache": false,
+  "packages": {
+    "wechatgame": {
+      "appid": "wx6ac3f5090a6b99c5",
+      "orientation": "portrait",
+      "separateEngine": false
+    }
+  }
+}
