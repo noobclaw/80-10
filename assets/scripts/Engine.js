@@ -67,7 +67,9 @@ function curveFor(c, sex) {
 const expectedLife = (c, sex) => lifeFromCurve(curveFor(c, sex));
 exports.expectedLife = expectedLife;
 const WEALTH_RISK = [1.22, 1.1, 1, .93, .87];
-function yearlyRisk(s) { const h = curveFor(area(s), s.sex)[clamp(s.age - 1, 0, 115)]; return Math.min(.97, h * (s.age <= 5 ? 1 : clamp((112 - s.health) / 52, .55, 2.2)) * WEALTH_RISK[s.quintile - 1]); }
+// 健康系数沿用 0.1.0 的写法；乘上这个常数，是为了让平均寿命仍落在该地区的预期寿命附近（由 tools/check-engine.cjs 核对）。
+const HEALTH_NORM = 1.8;
+function yearlyRisk(s) { const h = curveFor(area(s), s.sex)[clamp(s.age - 1, 0, 115)]; return Math.min(.97, h * (s.age <= 5 ? 1 : clamp((110 - s.health) / 40, .4, 2.5) * HEALTH_NORM) * WEALTH_RISK[s.quintile - 1]); }
 function drawDeathAge(s, c, sex, from = 0) { const h = curveFor(c, sex); for (let a = from; a < h.length; a++) if (chance(s, h[a])) return a; return 115; }
 
 // ---------- 文案 ----------
@@ -77,8 +79,9 @@ const wealthWords = ['最贫困的五分之一', '偏低收入', '中等收入',
 const TEMPERS = { warm: '重感情', driven: '有冲劲', curious: '爱琢磨', lively: '坐不住' };
 const TEMPER_LIKES = { warm: { family: 2.2, rest: 1.2 }, driven: { work: 2.2, learn: 1.3 }, curious: { learn: 2.2, hobby: 1.4 }, lively: { health: 1.8, hobby: 1.6 } };
 const JOBS = {
-    farm: { n: '务农', pay: .32, pension: .12 }, manual: { n: '体力劳动者', pay: .5, pension: .2 }, service: { n: '服务业员工', pay: .62, pension: .28 },
-    clerk: { n: '办公室职员', pay: .85, pension: .4 }, craft: { n: '技术工人', pay: .95, pension: .38 }, tech: { n: '技术人员', pay: 1.25, pension: .42 }, pro: { n: '专业人士', pay: 1.7, pension: .45 }
+    // 办公室职员 .55、技术人员 .7、手工艺师 .4 和退休后收入四成是 0.1.0 的原值；其余几种是新增的。
+    farm: { n: '务农', pay: .25 }, manual: { n: '体力劳动者', pay: .35 }, service: { n: '服务业员工', pay: .45 }, craft: { n: '手工艺师', pay: .4 },
+    clerk: { n: '办公室职员', pay: .55 }, tech: { n: '技术人员', pay: .7 }, pro: { n: '专业人士', pay: 1 }
 };
 const DAILY = {
     child: ['你认得了回家的每一条小路。', '你和别的孩子比谁跑得快，输了也不服气。', '夜里停电，一家人挤在一起说话。', '你偷偷尝了大人的饭菜，被辣得直流眼泪。', '你捡到一样小东西，当成宝贝藏了起来。', '有人教你写自己的名字，你写了满满一页。', '你学会了骑车，膝盖上多了一块疤。', '下雨天，你和邻居家的孩子在屋檐下玩了一下午。', '你第一次自己去买东西，把找回的零钱攥得很紧。', '家里来了客人，你躲在门后偷偷看。', '你养的小动物走丢了，难过了好几天。', '你把一件旧玩具修好了，高兴了很久。'],
@@ -87,11 +90,11 @@ const DAILY = {
     elder: ['你把年轻时的事讲给孩子们听，他们半信半疑。', '你的记性不如从前，开始把事情写在纸上。', '你坐在门口，看了一下午来来往往的人。', '有个年轻人来请教你，你讲得很高兴。', '你学着用一样新东西，学得很慢，但学会了。', '天气转凉，旧伤又开始疼。', '你把一些东西分给了家里人。', '早晨的散步成了你一天里最喜欢的时间。', '你翻出一张旧照片，看了很久。', '你把一门手艺教给了一个年轻人。', '老朋友又少了一位，你去送了他。', '你在窗台上种的东西开花了。', '晚饭后，你给很久没联系的人打了个电话。']
 };
 const REFLECT = {
-    5: ['五岁的你，最离不开的是什么？', [['家里人的怀抱', { relations: 3, happiness: 2 }, 'family'], ['院子外面的世界', { knowledge: 3, happiness: 1 }, 'learn'], ['能跑能跳的身体', { health: 3, happiness: 1 }, 'health']]],
-    15: ['十五岁，你最想证明什么？', [['我能靠自己', { knowledge: 2, happiness: 2 }, 'work'], ['有人懂我', { relations: 4 }, 'family'], ['我和别人不一样', { happiness: 3, knowledge: 1 }, 'hobby']]],
-    30: ['三十岁回头看，哪件事最值得？', [['一直没放下的人', { relations: 4, happiness: 1 }, 'family'], ['学到手的本事', { knowledge: 3, happiness: 1 }, 'learn'], ['咬牙撑过去的那几年', { happiness: 3, health: 1 }, 'work']]],
-    50: ['五十岁，你想把时间留给什么？', [['身边的人', { relations: 4, happiness: 2 }, 'family'], ['还没做完的事', { knowledge: 2, happiness: 2 }, 'work'], ['自己的身体', { health: 4 }, 'health']]],
-    70: ['七十岁，你怎么看这一路？', [['够了，我很知足', { happiness: 5 }, 'rest'], ['还有想见的人', { relations: 4, happiness: 1 }, 'family'], ['还有想弄明白的事', { knowledge: 3, happiness: 1 }, 'learn']]]
+    5: ['五岁的你，最离不开的是什么？', [['家里人的怀抱', { relations: 3, happiness: 2 }, 'family'], ['院子外面的世界', { knowledge: 2, happiness: 2 }, 'learn'], ['能跑能跳的身体', { health: 2, happiness: 2 }, 'health']]],
+    15: ['十五岁，你最想证明什么？', [['我能靠自己', { knowledge: 2, happiness: 2 }, 'work'], ['有人懂我', { relations: 3, happiness: 2 }, 'family'], ['我和别人不一样', { knowledge: 2, happiness: 2 }, 'hobby']]],
+    30: ['三十岁回头看，哪件事最值得？', [['一直没放下的人', { relations: 3, happiness: 2 }, 'family'], ['学到手的本事', { knowledge: 2, happiness: 2 }, 'learn'], ['咬牙撑过去的那几年', { knowledge: 2, happiness: 2 }, 'work']]],
+    50: ['五十岁，你想把时间留给什么？', [['身边的人', { relations: 3, happiness: 2 }, 'family'], ['还没做完的事', { knowledge: 2, happiness: 2 }, 'work'], ['自己的身体', { health: 2, happiness: 2 }, 'health']]],
+    70: ['七十岁，你怎么看这一路？', [['够了，我很知足', { relations: 3, happiness: 2 }, 'rest'], ['还有想见的人', { relations: 3, happiness: 2 }, 'family'], ['还有想弄明白的事', { knowledge: 2, happiness: 2 }, 'learn']]]
 };
 
 // ---------- 出生 ----------
@@ -102,8 +105,7 @@ function newPerson(options = {}) {
     for (const entry of Data.countries) { roll -= entry[field]; if (roll <= 0) { c = entry; break; } }
     if (options.country) c = byId(options.country);
     s.country = c.id;
-    const boys = num(c.srb, 1.05);
-    s.sex = chance(s, boys / (1 + boys)) ? '男' : '女';
+    s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
     s.urban = random(s) * 100 < num(c.urb, 50);
     s.city = s.urban ? pick(s, String((Data.cities && Data.cities[c.id]) || c.ko).split(',')) : '乡村';
@@ -111,16 +113,16 @@ function newPerson(options = {}) {
     s.temper = pick(s, Object.keys(TEMPERS));
     s.wealth = quintileShare(c.gi)[s.quintile - 1];
     // 家人：父母各自按同一地区的死亡率走完一生；兄弟姐妹人数围绕总和生育率。
-    s.mother = 18 + Math.floor(random(s) * 18);
-    s.father = s.mother + Math.floor(random(s) * 8);
+    s.mother = 24 + Math.floor(random(s) * 15);
+    s.father = s.mother + Math.floor(random(s) * 7);
     s.motherDies = Math.max(1, drawDeathAge(s, c, '女', s.mother) - s.mother);
     s.fatherDies = Math.max(1, drawDeathAge(s, c, '男', s.father) - s.father);
-    s.siblings = Math.min(9, poisson(s, Math.max(0, num(c.tfr, 2.4) - 1)));
+    s.siblings = Math.floor(random(s) * Math.min(5, Math.max(1, c.tfr || 2)));
     s.wantKids = Math.min(8, poisson(s, num(c.tfr, 2.4)));
     // 计划上学年数：地区预期受教育年限，按家境、城乡和个人差异调整。
     s.schoolPlan = Math.round(clamp(num(c.eys, 12) + (s.quintile - 3) * 1.1 * clamp(num(c.gi, .35) / .35, .6, 1.7) + (s.urban ? .6 : -.9) + gauss(s) * 1.6, 0, 17));
-    s.health = clamp(Math.round(78 + gauss(s) * 6 - (s.quintile === 1 ? 4 : 0)), 45, 96);
-    s.happiness = clamp(Math.round(52 + gauss(s) * 7), 30, 75);
+    s.health = 74 + Math.round(random(s) * 18);
+    s.happiness = 45 + Math.round(random(s) * 20);
     s.peers = Array.from({ length: 4 }, () => { const p = pick(s, Data.countries), sex = chance(s, .51) ? '男' : '女'; return { name: pick(s, fullNames[p.id] || anyNames), country: p.ko, cid: p.id, sex, quintile: 1 + Math.floor(random(s) * 5), longevity: drawDeathAge(s, p, sex), note: '刚出生' }; });
     s.yearSec = s.duration * 60 / expectedLife(c, s.sex);
     log(s, `${s.year}年，你出生在${c.ko}${s.city === '乡村' ? '的乡村' : s.city}，家里属于当地${wealthWords[s.quintile - 1]}，是个${s.sex === '女' ? '女孩' : '男孩'}。${s.siblings ? `上面有${s.siblings}个兄弟姐妹。` : '你是家里第一个孩子。'}`);
@@ -136,12 +138,13 @@ const PHASES = { baby: '童年', school: '求学', uni: '大学生活', kid: '�
 function phase(s) { return PHASES[stage(s)]; }
 exports.phase = phase;
 exports.focusLabels = { balance: '平衡生活', study: '专心学习', play: '玩耍交友', help: '帮助家人', sport: '运动', hobby: '兴趣爱好', work: '努力工作', family: '陪伴家人', health: '照顾健康', learn: '持续学习', rest: '休息', mind: '保持心智', parttime: '打零工', career: '准备找工作' };
-exports.focusHints = { balance: '各方面都顾一点', study: '知识↑ 快乐↓', play: '关系↑ 快乐↑', help: '关系↑ 知识略↓', sport: '健康↑', hobby: '快乐↑', work: '收入↑ 健康↓ 关系↓', family: '关系↑ 快乐↑', health: '健康↑ 花一点钱', learn: '知识↑ 机会↑', rest: '健康↑ 快乐↑ 知识略↓', mind: '知识↑ 记性保持', parttime: '有点收入 知识↓', career: '第一份工作更好 快乐↓' };
+exports.focusHints = { balance: '各方面都顾一点', study: '知识↑ 健康略↓', play: '快乐↑ 关系↑', help: '关系↑ 快乐↑', sport: '健康↑', hobby: '快乐↑', work: '收入↑ 健康↓ 关系↓', family: '关系↑ 快乐↑', health: '健康↑', learn: '知识↑', rest: '快乐↑ 健康↑ 关系略↓', mind: '知识↑', parttime: '有点收入 知识↓', career: '更容易找到工作 快乐↓' };
 const FOCUS_SETS = { baby: [], school: ['study', 'play', 'help', 'sport', 'hobby'], uni: ['study', 'play', 'parttime', 'career', 'sport', 'hobby'], kid: ['help', 'play', 'parttime', 'sport'], idle: ['career', 'learn', 'parttime', 'family', 'health', 'hobby'], adult: ['work', 'balance', 'family', 'health', 'learn', 'hobby'], elder: ['family', 'health', 'mind', 'hobby', 'rest'] };
 function focuses(s) { return FOCUS_SETS[stage(s)]; }
 exports.focuses = focuses;
 // [健康, 快乐, 知识, 关系]
-const FOCUS_FX = { balance: [.6, .8, .5, .8], study: [-.4, -1, 3.2, -.6], play: [.3, 2.6, -.3, 2.4], help: [0, .6, -.6, 2.6], sport: [2.6, 1, 0, .6], hobby: [.3, 2.8, .6, .4], work: [-1.6, -1, .6, -1.4], family: [.3, 2, 0, 3], health: [3, .6, 0, 0], learn: [-.2, -.4, 2.6, -.2], rest: [1.4, 1.8, -.6, 0], mind: [.2, .8, 2, .8], parttime: [-.4, -.4, -.8, .6], career: [-.2, -1.4, 1.4, 0] };
+// 前十二项是 0.1.0 的原值；打零工、准备找工作是 0.2.0 新增的两项。
+const FOCUS_FX = { balance: [.3, 1, .5, 1], study: [-.3, -.2, 3, .2], play: [0, 3, .2, 2], help: [0, 1, .5, 3], sport: [2, 1, .3, 1], hobby: [.5, 3, 1, 1], work: [-1, -.5, .5, -.5], family: [.5, 2, .1, 3], health: [3, 1, 0, 0], learn: [0, .5, 2, 0], rest: [1, 2, 0, -.5], mind: [.1, 1, 2, 1], parttime: [-.3, -.2, -.5, .5], career: [-.2, -.5, 1, 0] };
 const FOCUS_KIND = { study: 'learn', learn: 'learn', mind: 'learn', career: 'work', work: 'work', parttime: 'work', family: 'family', help: 'family', play: 'family', health: 'health', sport: 'health', hobby: 'hobby', rest: 'rest', balance: 'rest' };
 
 // ---------- 抉择 ----------
@@ -184,7 +187,7 @@ const ACTS = {
     leave(s) { leaveSchool(s, '你离开了学校'); },
     apply(s) {
         const c = area(s), p = clamp(num(c.ter, 35) / 100 * (.45 + s.knowledge / 90) * (.7 + s.quintile * .1), .03, .95);
-        if (chance(s, p)) { s.education = 3; s.inSchool = true; s.job = '大学生'; s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 4); s.assets -= Math.round(ppp(s) * .35); log(s, '你被录取了。' + fact(`该地区高等教育毛入学率约${Math.round(num(c.ter, 35))}%`)); }
+        if (chance(s, p)) { s.education = 3; s.inSchool = true; s.job = '大学生'; s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 4); s.assets -= 800; s.knowledge = clamp(s.knowledge + 8); log(s, '你被录取了。' + fact(`该地区高等教育毛入学率约${Math.round(num(c.ter, 35))}%`)); }
         else if (!s.flags.retook) offer(s, 'retake', '没有被录取', '名单上没有你的名字。', [option('再准备一年', { happiness: -3, knowledge: 3 }, '明年再试一次', 'learn', 'retake'), option('去找工作', {}, '', 'work', 'leave')]);
         else { log(s, '这一次还是没有被录取。'); leaveSchool(s, '你决定开始工作'); }
     },
@@ -193,8 +196,8 @@ const ACTS = {
     partner(s) { s.partner = '伴侣'; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
     child(s) { addChild(s); },
     city(s) { s.urban = true; s.city = pick(s, String((Data.cities && Data.cities[s.country]) || area(s).ko).split(',')); if (s.jobKind === 'farm') startJob(s, chance(s, .6) ? 'manual' : 'service'); else s.income = Math.round(s.income * 1.2); },
-    treat(s) { s.assets -= Math.round(ppp(s) * .25); s.flags.chronic = 0; },
-    endure(s) { s.flags.chronic = 2; },
+    treat(s) { s.assets -= 500; },
+    endure(s) { },
     switchJob(s) { const up = { farm: 'manual', manual: 'craft', service: 'clerk', clerk: 'tech', craft: 'tech', tech: 'pro' }[s.jobKind]; if (up && chance(s, .3 + s.knowledge / 200)) { startJob(s, up); log(s, `你换了工作，${jobText(up)}。`); } else { s.income = Math.round(s.income * .9); log(s, '新工作不如预想，收入反而少了一些。'); } },
     wait(s) { s.flags.kidWait = s.age + 3; },
     solo(s) { s.flags.meetWait = s.age + 2; },
@@ -212,18 +215,18 @@ function leaveSchool(s, text) {
 function addChild(s) {
     const c = area(s), kid = { born: s.age, alive: true };
     s.kids.push(kid); s.children = s.kids.filter(k => k.alive).length;
-    s.happiness = clamp(s.happiness + 5); s.assets -= Math.round(ppp(s) * .06);
+    s.happiness = clamp(s.happiness + 6); s.assets -= 1500;
     log(s, s.kids.length === 1 ? '你的第一个孩子出生了。' : `你的第${s.kids.length}个孩子出生了。`);
     if (chance(s, clamp(num(c.u5, 30) / 1000 * WEALTH_RISK[s.quintile - 1], 0, .6))) kid.dies = s.age + (chance(s, .7) ? 0 : 1 + Math.floor(random(s) * 4));
 }
-function doRetire(s) { s.retired = true; s.income = Math.round(s.income * (JOBS[s.jobKind] ? JOBS[s.jobKind].pension : .2)); s.jobKind = null; s.job = '退休'; }
+function doRetire(s) { s.retired = true; s.income = Math.round(s.income * .4); s.jobKind = null; s.job = '退休'; }
 
 // ---------- 每年发生的事 ----------
 function schooling(s) {
     const c = area(s), a = s.age;
     if (a === 6) {
         if (s.schoolPlan <= 0) { s.job = '在家帮忙'; log(s, '到了上学的年纪，家里没有送你去学校。' + fact(`该地区预期受教育年限约${num(c.eys, 12)}年`)); }
-        else { s.inSchool = true; s.education = 1; s.job = '小学生'; offer(s, 'school', '第一天上学', '教室里坐满了不认识的孩子。', [option('坐到前排去', { focus: 'study', knowledge: 3 }, '', 'learn'), option('先找个伴', { focus: 'play', relations: 4 }, '', 'family'), option('盯着窗外的操场', { focus: 'sport', health: 2, happiness: 2 }, '', 'health')]); }
+        else { s.inSchool = true; s.education = 1; s.job = '小学生'; offer(s, 'school', '第一天上学', '教室里坐满了不认识的孩子。', [option('坐到前排去', { focus: 'study', knowledge: 4 }, '', 'learn'), option('先找个伴', { focus: 'play', relations: 5 }, '', 'family'), option('盯着窗外的操场', { focus: 'sport', health: 2, happiness: 2 }, '', 'health')]); }
     }
     if (s.flags.retakeAt === a) { s.flags.retakeAt = null; ACTS.apply(s); return; }
     if (!s.inSchool) return;
@@ -256,12 +259,11 @@ function work(s) {
         if (chance(s, found)) { startJob(s, firstJob(s)); log(s, s.jobKind === 'farm' ? '你回到地里，开始务农。' : `你找到了工作，成为${s.job}。`); } else if (chance(s, .4)) log(s, '这一年你还是没找到稳定的工作。');
         return;
     }
-    s.income = Math.round(s.income * (s.focus === 'work' ? 1.045 : s.focus === 'learn' ? 1.025 : 1.012));
     if (chance(s, clamp(num(c.uem, 6) / 100 * (s.education >= 3 ? .35 : .6), .005, .25))) { s.flags.lostJob = JOBS[s.jobKind].n; s.jobKind = null; s.job = '待业'; s.income = 0; s.happiness = clamp(s.happiness - 6); log(s, '你失业了。' + fact(`该地区失业率约${num(c.uem, 6).toFixed(1)}%`)); return; }
     if (a >= 25 && a < 50 && chance(s, .045)) offer(s, 'switch' + a, '另一份工作找上门', '收入可能更高，也可能不如现在稳。', [option('去试试', { happiness: 1 }, '有风险', 'work', 'switchJob'), option('留在原处', { relations: 1 }, '', 'rest')], true);
     if (!s.urban && a >= 16 && a <= 32 && chance(s, clamp(num(c.urb, 50) / 100 * .08, .005, .08))) offer(s, 'city', '有人叫你一起进城', '城里挣得多，但要离开熟悉的人。', [option('进城', { relations: -4, happiness: 1 }, '收入上升，离家远了', 'work', 'city'), option('留在村里', { relations: 2 }, '', 'family')]);
     const due = s.flags.lateRetire || 62 + (s.jobKind === 'farm' ? 6 : 0);
-    if (a >= due) { if (s.jobKind === 'farm' || s.flags.lateRetire) { doRetire(s); log(s, '你干不动了，把活交给了年轻人。'); } else offer(s, 'retire', '该不该停下来', '身边同龄的人开始退休。', [option('退休', { happiness: 3, health: 2 }, '收入下降', 'rest', 'retire'), option('再干几年', { health: -2 }, '', 'work', 'workOn')]); }
+    if (a >= due) { if (s.jobKind === 'farm' || s.flags.lateRetire) { doRetire(s); log(s, '你干不动了，把活交给了年轻人。'); } else offer(s, 'retire', '该不该停下来', '身边同龄的人开始退休。', [option('退休，多陪家人', { focus: 'family', relations: 5 }, '收入降到四成', 'family', 'retire'), option('退休，培养新的兴趣', { focus: 'hobby', happiness: 6 }, '收入降到四成', 'hobby', 'retire'), option('退休，认真照顾健康', { focus: 'health', health: 5 }, '收入降到四成', 'health', 'retire'), option('再干几年', {}, '', 'work', 'workOn')]); }
 }
 function family(s) {
     const a = s.age, c = area(s);
@@ -270,10 +272,10 @@ function family(s) {
         log(s, `你的${who}去世了。`, true);
         if (s.flags.lostm && s.flags.lostf && a >= 18) { const left = Math.round(ppp(s) * s.wealth * .5); s.assets += left; if (left > 0) log(s, '父母留下的东西分到了你手里。'); }
     }
-    if (!s.partner && a >= 18 && a <= 48 && !s.flags.single && a >= (s.flags.meetWait || 0) && chance(s, clamp(.09 + s.relations / 450, .06, .3))) offer(s, 'meet' + a, '遇见一个人', '和这个人待在一起，时间过得很快。', [option('走近一些', { relations: 6, happiness: 5 }, '', 'family', 'partner', 2), option('先顾好自己', { knowledge: 1 }, '', 'work', 'solo')], true);
+    if (!s.partner && a >= 18 && a <= 48 && !s.flags.single && a >= (s.flags.meetWait || 0) && chance(s, clamp(.09 + s.relations / 450, .06, .3))) offer(s, 'meet' + a, '遇见一个人', '和这个人待在一起，时间过得很快。', [option('走近一些', { relations: 8, happiness: 7 }, '', 'family', 'partner', 2), option('先顾好自己', { knowledge: 3 }, '', 'work', 'solo')], true);
     if (s.partner && a === s.partnerDies) { s.partner = null; s.flags.single = true; s.happiness = clamp(s.happiness - 12); s.relations = clamp(s.relations - 6); log(s, '你的伴侣去世了。', true); }
     if (s.partner && a < 55 && s.relations < 28 && chance(s, .06)) { s.partner = null; s.happiness = clamp(s.happiness - 6); log(s, '你和伴侣分开了。', true); }
-    if (s.partner && a >= 18 && a <= 42 && s.kids.length < s.wantKids && a >= (s.flags.kidWait || 0) && chance(s, .42)) { if (!s.kids.length) offer(s, 'child', '要不要孩子', '你们开始认真谈这件事。', [option('要一个孩子', {}, '', 'family', 'child', 2), option('再等等', { relations: 1 }, '', 'work', 'wait')], true); else addChild(s); }
+    if (s.partner && a >= 18 && a <= 42 && s.kids.length < s.wantKids && a >= (s.flags.kidWait || 0) && chance(s, .42)) { if (!s.kids.length) offer(s, 'child', '要不要孩子', '你们开始认真谈这件事。', [option('要一个孩子', {}, '', 'family', 'child', 2), option('再等等', { relations: 3 }, '', 'work', 'wait')], true); else addChild(s); }
     for (const kid of s.kids) {
         if (kid.alive && kid.dies === a) { kid.alive = false; s.children = s.kids.filter(k => k.alive).length; s.happiness = clamp(s.happiness - 18); log(s, '你的一个孩子夭折了。' + fact(`该地区每千名儿童约${Math.round(num(c.u5, 30))}人活不到5岁`), true); }
         if (kid.alive && !kid.grand && a - kid.born >= 24 && a - kid.born <= 40 && chance(s, clamp(num(c.tfr, 2.4) / 30, .02, .2))) { kid.grand = true; s.grandchildren++; s.happiness = clamp(s.happiness + 4); log(s, s.grandchildren === 1 ? '你当上了祖辈。' : `你有了第${s.grandchildren}个孙辈。`); }
@@ -281,8 +283,7 @@ function family(s) {
 }
 function body(s) {
     const a = s.age;
-    if (s.flags.chronic) s.health = clamp(s.health - s.flags.chronic);
-    if (a >= 35 && !s.flags.ill && chance(s, clamp((a - 30) / 900 + (70 - s.health) / 600, .002, .12))) { s.flags.ill = true; s.health = clamp(s.health - 8); offer(s, 'ill', '身体出了问题', '医生说，这个病要长期治。', [option('花钱好好治', { health: 6 }, '要一大笔钱', 'health', 'treat'), option('先扛着', { happiness: -2 }, '身体会一年年变差', 'work', 'endure')]); }
+    if (a >= 35 && !s.flags.ill && chance(s, clamp((a - 30) / 900 + (70 - s.health) / 600, .002, .12))) { s.flags.ill = true; s.health = clamp(s.health - 8); offer(s, 'ill', '身体出了问题', '医生说，这个病要长期治。', [option('花钱好好治', { health: 10, focus: 'health' }, '要一笔钱', 'health', 'treat'), option('先改善作息', { health: 4, focus: 'balance' }, '', 'rest', 'endure')]); }
     if (a >= 15 && chance(s, .006)) { s.health = clamp(s.health - 10); log(s, pick(s, ['你出了一次事故，养了很久才好。', '一次受伤让你落下了老毛病。'])); }
 }
 function peersTick(s) {
@@ -310,14 +311,10 @@ function daily(s) {
 }
 function completeYear(s) {
     s.age++; s.part = 0;
-    const fx = FOCUS_FX[s.focus] || FOCUS_FX.balance, old = s.age > 55 ? (s.age - 55) * .045 : 0;
-    s.health = clamp(s.health + fx[0] - .5 - old + gauss(s) * .9);
-    s.happiness = clamp(s.happiness + fx[1] - .9 + gauss(s) * 1.4 + (50 - s.happiness) * .03);
-    s.knowledge = clamp(s.knowledge + fx[2] - .6 - (s.age > 70 && s.focus !== 'mind' ? .8 : 0) + gauss(s) * .6);
-    s.relations = clamp(s.relations + fx[3] - 1 + gauss(s) * .9);
-    if (s.focus === 'health') s.assets -= Math.round(ppp(s) * .01);
+    const fx = FOCUS_FX[s.focus] || FOCUS_FX.balance;
+    ['health', 'happiness', 'knowledge', 'relations'].forEach((k, i) => s[k] = clamp(s[k] + fx[i] + (random(s) - .5) * 2 - (k === 'health' && s.age > 50 ? .7 : 0)));
     if (s.focus === 'parttime') s.assets += Math.round(ppp(s) * .05);
-    if (s.income > 0) s.assets = Math.round(s.assets + s.income * (.14 - .04 * s.children));
+    if (s.age >= 18 && s.income > 0) { const gain = s.income * (s.focus === 'work' ? 1.06 : 1.02); s.income = Math.round(gain); s.assets = Math.round(s.assets + gain * .18 - (s.children ? gain * .04 : 0)); }
     if (random(s) < yearlyRisk(s) || s.age >= 115) { endLife(s); return; }
     if (s.age < 15) childhood(s);
     schooling(s);
