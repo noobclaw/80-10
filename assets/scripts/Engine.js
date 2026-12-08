@@ -14,7 +14,7 @@ exports.archiveKey = 'one-life.rebuild.archive.v2';
 exports.liveKey = 'one-life.rebuild.current.v2';
 const VERSION = 2;
 // 规则版本：规则或文字一改就要加一。分享码只在同一规则版本、同一份数据下才能原样重演。
-const RULES = '0.3.1';
+const RULES = '0.3.2';
 exports.RULES = RULES;
 
 // ---------- 随机 ----------
@@ -104,10 +104,10 @@ const JOBS = {
     clerk: { n: '办公室职员', pay: .55 }, tech: { n: '技术人员', pay: .7 }, pro: { n: '专业人士', pay: 1 }, civil: { n: '公务员', pay: .65 }, factory: { n: '工厂工人', pay: .5 }
 };
 const DAILY = {
-    child: ['你认得了回家的每一条小路。', '你和别的孩子比谁跑得快，输了也不服气。', '夜里停电，一家人挤在一起说话。', '你偷偷尝了大人的饭菜，被辣得直流眼泪。', '你捡到一样小东西，当成宝贝藏了起来。', '有人教你写自己的名字，你写了满满一页。', '你学会了骑车，膝盖上多了一块疤。', '下雨天，你和邻居家的孩子在屋檐下玩了一下午。', '你第一次自己去买东西，把找回的零钱攥得很紧。', '家里来了客人，你躲在门后偷偷看。', '你养的小动物走丢了，难过了好几天。', '你把一件旧玩具修好了，高兴了很久。'],
-    teen: ['你有了一个不想告诉家里人的秘密。', '你迷上了一样东西，攒了很久的钱。', '你帮家里办成了一件事，大人第一次认真谢了你。', '你在很多人面前出了丑，后来发现没人记得。', '你和朋友约好以后要去同一个地方。', '有个晚上你睡不着，想了很多以后的事。', '你和最好的朋友吵了一架，过了一周才和好。', '你开始在意自己的样子。', '一位老师的一句话，你记了很多年。', '你熬夜做完了一件自己真正想做的事。', '你第一次独自出远门。', '你发现父母也有他们解决不了的事。'],
-    adult: ['你生了一场小病，才想起很久没好好休息。', '邻居家办喜事，你去帮了一整天的忙。', '你把一个拖了很久的决定做了。', '有人向你借钱，你想了一夜。', '你学会了做一道家乡的菜。', '一场大雨把出门的计划全打乱了，你在家待了一天。', '你在路上被人认错，对方道歉时你们都笑了。', '你把旧衣服整理出来，送给了用得上的人。', '你和朋友分享了一顿简单的饭，聊到很晚。', '工作上的一件小事，让你觉得自己还是有用的。', '有些计划没有如期发生，日子照样往前走。', '你换了一条回家的路，发现一家没去过的小店。', '你攒钱买了一件想了很久的东西。', '一位旧友突然来信，你们约好再见面。', '你搬了一次家，扔掉很多东西，也留下一些。', '你开始记账，发现钱都花在了哪里。'],
-    elder: ['你把年轻时的事讲给孩子们听，他们半信半疑。', '你的记性不如从前，开始把事情写在纸上。', '你坐在门口，看了一下午来来往往的人。', '有个年轻人来请教你，你讲得很高兴。', '你学着用一样新东西，学得很慢，但学会了。', '天气转凉，旧伤又开始疼。', '你把一些东西分给了家里人。', '早晨的散步成了你一天里最喜欢的时间。', '你翻出一张旧照片，看了很久。', '你把一门手艺教给了一个年轻人。', '老朋友又少了一位，你去送了他。', '你在窗台上种的东西开花了。', '晚饭后，你给很久没联系的人打了个电话。']
+    child: ['你在墙上量身高，比去年高了一截。', '你第一次看见海报上的远方，问了大人很多问题。', '你把饭里不爱吃的东西悄悄挑给了别人。', '夏天的傍晚，你在外面玩到天黑才回家。', '你学会了一首歌，一路唱着回去。', '你掉了一颗牙，把它小心收了起来。', '你和伙伴搭了一个只有你们知道的小窝。', '大人吵架的那天晚上，你很早就装睡了。', '你帮家里跑了一趟腿，回来得了夸奖。', '你生病躺了几天，窗外的声音听得特别清楚。', '你有了一个最要好的朋友。', '你怕黑，但没有告诉任何人。', '过节那天，你穿上了新衣服。', '你把攒下的零钱数了一遍又一遍。', '有人给你讲了一个故事，你记到很久以后。', '你第一次被大人认真地问了意见。', '你认得了回家的每一条小路。', '你和别的孩子比谁跑得快，输了也不服气。', '夜里停电，一家人挤在一起说话。', '你偷偷尝了大人的饭菜，被辣得直流眼泪。', '你捡到一样小东西，当成宝贝藏了起来。', '有人教你写自己的名字，你写了满满一页。', '你学会了骑车，膝盖上多了一块疤。', '下雨天，你和邻居家的孩子在屋檐下玩了一下午。', '你第一次自己去买东西，把找回的零钱攥得很紧。', '家里来了客人，你躲在门后偷偷看。', '你养的小动物走丢了，难过了好几天。', '你把一件旧玩具修好了，高兴了很久。'],
+    teen: ['你个子窜得很快，衣服一年就短了。', '你写了很长的一段话，最后没有给任何人看。', '你第一次自己挣到了钱。', '你和家里顶了嘴，摔门出去走了很久。', '你发现自己擅长一件事，偷偷高兴。', '朋友搬走了，你们说好要常联系。', '你学着大人的样子处理了一件麻烦事。', '一次考试没考好，你把卷子藏了几天。', '你喜欢上一个人，没有说出口。', '你听到一首歌，反复听了一整个夏天。', '你第一次觉得家乡很小。', '你替朋友保守了一个秘密。', '有个下午你什么也没做，只是看着天。', '你开始攒钱，想买一样属于自己的东西。', '你被人误会了，没有解释。', '你第一次认真想了想自己以后要做什么。', '你有了一个不想告诉家里人的秘密。', '你迷上了一样东西，攒了很久的钱。', '你帮家里办成了一件事，大人第一次认真谢了你。', '你在很多人面前出了丑，后来发现没人记得。', '你和朋友约好以后要去同一个地方。', '有个晚上你睡不着，想了很多以后的事。', '你和最好的朋友吵了一架，过了一周才和好。', '你开始在意自己的样子。', '一位老师的一句话，你记了很多年。', '你熬夜做完了一件自己真正想做的事。', '你第一次独自出远门。', '你发现父母也有他们解决不了的事。'],
+    adult: ['你加了很久的班，回家时街上已经没什么人。', '你给家里打了个电话，说了些不要紧的话。', '体检的单子上多了一项要注意的。', '你帮同事顶了一次班，对方请你吃了顿饭。', '你把欠了很久的一笔钱还清了。', '老朋友结婚，你坐了很久的车去喝喜酒。', '你修好了家里一样坏了很久的东西。', '这一年的开销比想的多，年底算账时你叹了口气。', '你认识了新邻居，互相送了点吃的。', '孩子问了一个你答不上来的问题。', '你去看了一位很久没见的长辈。', '工作换了个新搭档，磨合了好一阵。', '你在整理旧物时翻到一张照片，看了很久。', '你开始注意自己的身体，戒掉了一个坏习惯。', '一个平常的周末，你睡到了自然醒。', '你替别人做了担保，心里一直悬着。', '有个机会你犹豫了一下，就过去了。', '你学会了一样新本事，虽然不知道用不用得上。', '你和伴侣为一件小事冷战了几天。', '年底你回了一趟老家，发现路又修宽了。', '你生了一场小病，才想起很久没好好休息。', '邻居家办喜事，你去帮了一整天的忙。', '你把一个拖了很久的决定做了。', '有人向你借钱，你想了一夜。', '你学会了做一道家乡的菜。', '一场大雨把出门的计划全打乱了，你在家待了一天。', '你在路上被人认错，对方道歉时你们都笑了。', '你把旧衣服整理出来，送给了用得上的人。', '你和朋友分享了一顿简单的饭，聊到很晚。', '工作上的一件小事，让你觉得自己还是有用的。', '有些计划没有如期发生，日子照样往前走。', '你换了一条回家的路，发现一家没去过的小店。', '你攒钱买了一件想了很久的东西。', '一位旧友突然来信，你们约好再见面。', '你搬了一次家，扔掉很多东西，也留下一些。', '你开始记账，发现钱都花在了哪里。'],
+    elder: ['你的老花镜又换了一副。', '你每天按时去同一个地方走一圈。', '孩子们回来看你，屋子里热闹了几天。', '你把一样用了很多年的东西送给了晚辈。', '你记不清一位老朋友的名字，想了一下午。', '天冷了，你早早把厚衣服翻了出来。', '你去送了一位老友最后一程。', '你开始把重要的东西放在固定的地方。', '有人来问你从前的事，你讲得很仔细。', '你种的东西今年长得特别好。', '你睡得越来越少，天不亮就醒了。', '你把旧相册从头到尾翻了一遍。', '你学会了用一样新东西，虽然慢，但学会了。', '一场小病拖了很久才好。', '你和老伴坐着晒太阳，谁也没说话。', '你把自己的事交代了一遍，心里踏实了些。', '你把年轻时的事讲给孩子们听，他们半信半疑。', '你的记性不如从前，开始把事情写在纸上。', '你坐在门口，看了一下午来来往往的人。', '有个年轻人来请教你，你讲得很高兴。', '你学着用一样新东西，学得很慢，但学会了。', '天气转凉，旧伤又开始疼。', '你把一些东西分给了家里人。', '早晨的散步成了你一天里最喜欢的时间。', '你翻出一张旧照片，看了很久。', '你把一门手艺教给了一个年轻人。', '老朋友又少了一位，你去送了他。', '你在窗台上种的东西开花了。', '晚饭后，你给很久没联系的人打了个电话。']
 };
 const REFLECT = {
     5: ['五岁的你，最离不开的是什么？', [['家里人的怀抱', { relations: 3, happiness: 2 }, 'family'], ['院子外面的世界', { knowledge: 2, happiness: 2 }, 'learn'], ['能跑能跳的身体', { health: 2, happiness: 2 }, 'health']]],
@@ -195,7 +195,7 @@ function migrate(s) {
 
 // ---------- 出生 ----------
 function newPerson(options = {}) {
-    const opt = { seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', gentle: !!options.gentle, year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
+    const opt = { seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', gentle: !!options.gentle, theme: Number.isInteger(options.theme) && THEMES[options.theme] ? options.theme : null, year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
     const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, trail: { p: [], f: [], a: [] }, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
     s.seed0 = s.seed;
     const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : Data.countries;
@@ -473,10 +473,15 @@ function memorial(s) {
     if (m.age >= 60) add('老花镜', '活到了要戴它的年纪');
     if (!things.length) add(m.age < 6 ? '一双小鞋' : '一个旧书包', m.age < 6 ? '还没来得及长大' : '走得太早');
     const asc = s.history.slice().reverse(), big = asc.filter(h => h.big), moments = (big.length > 10 ? big.filter((h, i) => i % Math.ceil(big.length / 10) === 0) : big).slice(0, 10).map(h => ({ age: h.age, text: h.text }));
-    return { things, moments, last: s.history.slice(0, 3).reverse().map(h => ({ age: h.age, text: h.text })), years: (s.years || []).slice(0, 120) };
+    const avg = k => (s.years && s.years.length ? s.years.reduce((n, v) => n + v, 0) / s.years.length : s.happiness);
+    const tone = [['happiness', avg(), '暖橙', '大半时候是高兴的'], ['knowledge', s.knowledge, '靛蓝', '一直在学东西'], ['relations', s.relations, '柿红', '身边总有人'], ['health', s.health, '青绿', '身体一直不错']].sort((a, b) => b[1] - a[1])[0];
+    const colour = m.age < 13 ? { name: '浅白', note: '还没来得及染上颜色' } : tone[1] < 45 ? { name: '灰蓝', note: '这一生过得不容易' } : { name: tone[2], note: tone[3] };
+    const album = (s.album || []).map(a => ({ age: a.age, scene: a.scene, caption: a.age === 0 ? '出生' : `${a.age}岁 · ${a.job}` }));
+    return { album, colour, theme: s.opt && s.opt.theme != null ? THEMES[s.opt.theme].name : null, things, moments, last: s.history.slice(0, 3).reverse().map(h => ({ age: h.age, text: h.text })), years: (s.years || []).slice(0, 120) };
 }
 exports.memorial = memorial;
 // 所有出生地的名字（服务器用来核对客户端报上来的地名，只收名单里有的）。
+exports.facts = id => { const c = byId(id), list = c && c.cn ? CHINA : Data.countries, total = list.reduce((n, x) => n + x.b, 0); return c ? { le: num(c.le, null), share: +(c.b / total * 100).toFixed(1) } : null; };
 exports.places = () => Data.countries.map(c => c.ko).concat(CHINA.map(c => c.ko));
 const WEALTH_SHORT = ['最穷的那五分之一', '偏穷的', '中等的', '偏宽裕的', '最宽裕的那五分之一'];
 // 生平：lines 是给结局卡用的三到五句；paragraphs 是结局页的完整版；compare 是与出生地预期寿命的对照。
@@ -515,7 +520,7 @@ const b64 = { enc: t => (typeof Buffer !== 'undefined' ? Buffer.from(t, 'utf8').
 let TAG = null;
 function dataTag() { if (TAG) return TAG; const t = JSON.stringify([Data.countries, CHINA]); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (TAG = RULES + '.' + (h >>> 0).toString(36)); }
 exports.dataTag = dataTag;
-function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a, o.gentle ? 1 : 0])); }
+function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a, o.gentle ? 1 : 0, o.theme == null ? -1 : o.theme])); }
 exports.lifeCode = lifeCode;
 // 重演。成功返回走完（或走到分享时那个年龄）的状态；规则版本不同、数据不同或码被改过时返回 null。
 function replay(code) {
@@ -525,7 +530,7 @@ function replay(code) {
     const keep = storage, noStore = { getItem: () => null, setItem: () => { } };
     storage = noStore;
     try {
-        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined, gentle: v[11] === 1 });
+        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined, gentle: v[11] === 1, theme: v[12] >= 0 ? v[12] : undefined });
         if (v[5] && s.country !== v[5]) return null;
         s.mode = 'life'; s.auto = false;
         s.replaying = { p: v[8].map(n => [n >> 1, n & 1]), f: v[9].slice(), a: v[10].slice(), bad: false };
@@ -655,8 +660,24 @@ function daily(s) {
     const left = pool.map((_, i) => i).filter(i => !used.includes(i)), i = pick(s, left);
     used.push(i); log(s, pool[i]);
 }
+const ALBUM_AGES = [0, 6, 12, 18, 25, 35, 50, 65, 80, 95];
+// 今日主题：同一天出生的每一段人生，都会在某个年纪遇到同一件事。由日期决定，记在人生码里。
+const THEMES = [
+    { name: '远行', age: 19, stat: 'knowledge', line: '这一年你出了一趟远门，第一次知道外面有多大。' },
+    { name: '家书', age: 24, stat: 'relations', line: '你认认真真给家里写了一封信，说了平时说不出口的话。' },
+    { name: '手艺', age: 16, stat: 'knowledge', line: '有人手把手教了你一样本事，你练了很久。' },
+    { name: '邻里', age: 33, stat: 'relations', line: '邻居家出了事，你去搭了把手，从此两家走得很近。' },
+    { name: '歇一歇', age: 41, stat: 'health', line: '你给自己放了一个长假，什么也没做，好好睡了几天。' },
+    { name: '重逢', age: 52, stat: 'happiness', line: '你和一位失散多年的老朋友重新联系上了。' },
+    { name: '种树', age: 9, stat: 'happiness', line: '你亲手种下一棵小树，隔几天就去看它长高了没有。' }
+];
+exports.themes = THEMES.map(t => t.name);
+exports.themeOfDay = (date = new Date()) => Math.floor(date.getTime() / 864e5 + 8 / 24) % THEMES.length;   // 按北京时间换日
 function completeYear(s) {
     (s.years || (s.years = [])).push(Math.round(s.happiness));   // 每年的幸福，人生馆里画成一排小柱子；不参与任何随机
+    if (ALBUM_AGES.includes(s.age)) (s.album || (s.album = [])).push({ age: s.age, scene: sceneModel(s), job: s.job });   // 相簿：几个年纪各留一张，不参与随机
+    const th = s.opt && s.opt.theme != null ? THEMES[s.opt.theme] : null;
+    if (th && s.age === th.age) { s[th.stat] = clamp(s[th.stat] + 4); log(s, th.line, true); }
     FACT_CN = !!area(s).cn;
     // 记下这一年结束时的重心和是否自动：重演一生时照着走。
     if (s.replaying) { const f = s.replaying.f, a = s.replaying.a; if (f.length && f[0][0] === s.age) s.focus = f.shift()[1]; if (a.length && a[0][0] === s.age) s.auto = !!a.shift()[1]; }

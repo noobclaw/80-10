@@ -42,9 +42,11 @@ const server = http.createServer(async (req, res) => {
         if (req.method === 'GET' && p === '/health') return send(res, 200, { ok: true, tag: TAG, lives: lives.length }, origin);
         if (req.method === 'GET' && limited(ip, 'r', 240, 60e3)) return send(res, 429, { error: 'slow down' }, origin);
         if (req.method === 'GET' && p === '/stats') {
-            const day = Date.now() - 864e5, born = {}; let today = 0, years = 0;
-            for (const r of lives) { if (r.t > day) today++; years += r.sum.age; born[r.sum.bornName] = (born[r.sum.bornName] || 0) + 1; }
-            return send(res, 200, { tag: TAG, lives: lives.length, today, meanAge: lives.length ? +(years / lives.length).toFixed(1) : null, top: Object.entries(born).sort((a, b) => b[1] - a[1]).slice(0, 10) }, origin);
+            // 「这个模拟里的人们」：各出生地的人数、占比和平均寿命，旁边放真实的出生占比和预期寿命。
+            const day = Date.now() - 864e5, born = new Map(), game = u.searchParams.get('game'); let today = 0, years = 0, n = 0;
+            for (const r of lives) { if (game && r.sum.game !== game) continue; n++; if (r.t > day) today++; years += r.sum.age; const b = born.get(r.sum.born) || { id: r.sum.born, name: r.sum.bornName, n: 0, years: 0 }; b.n++; b.years += r.sum.age; born.set(r.sum.born, b); }
+            const top = [...born.values()].sort((a, b) => b.n - a.n).slice(0, 8).map(b => { const f = E.facts(b.id) || {}; return { name: b.name, n: b.n, share: +(b.n / n * 100).toFixed(1), meanAge: +(b.years / b.n).toFixed(1), realShare: f.share == null ? null : f.share, realLe: f.le == null ? null : f.le }; });
+            return send(res, 200, { tag: TAG, lives: n, today, meanAge: n ? +(years / n).toFixed(1) : null, top }, origin);
         }
         if (req.method === 'GET' && p === '/lives') {
             if (u.searchParams.get('tag') && u.searchParams.get('tag') !== TAG) return send(res, 409, { error: 'version', tag: TAG }, origin);
