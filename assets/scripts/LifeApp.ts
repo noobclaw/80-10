@@ -48,7 +48,7 @@ export class OneLifeApp extends Component {
         l.overflow=Label.Overflow.SHRINK;l.enableWrapText=true;return l;
     }
     private button(value:string,x:number,y:number,w:number,h:number,action:()=>void,primary=false,parent=this.body):void{
-        const header=value.startsWith('80亿分之10'),pill=header||value.includes('珍藏')||value.includes('简体中文');const n=this.box(x,y,w,h,header?palette.ink:primary?palette.red:palette.card,parent);const graphics=n.getComponent(Graphics)!;graphics.clear();graphics.fillColor=color(header?palette.ink:primary?palette.red:palette.card);graphics.strokeColor=color(palette.rule);graphics.lineWidth=1;graphics.roundRect(0,-h,w,h,pill?h/2:4);graphics.fill();graphics.stroke();const pad=w<100?4:12;const label=this.text(value,pad,0,w-pad*2,h,Math.min(this.mobile?25:14,h*.4),(primary||header)?'#FFFFFF':palette.ink,n,false,primary);
+        const header=value.startsWith('十四亿分之一'),pill=header||value.includes('珍藏')||value.includes('简体中文');const n=this.box(x,y,w,h,header?palette.ink:primary?palette.red:palette.card,parent);const graphics=n.getComponent(Graphics)!;graphics.clear();graphics.fillColor=color(header?palette.ink:primary?palette.red:palette.card);graphics.strokeColor=color(palette.rule);graphics.lineWidth=1;graphics.roundRect(0,-h,w,h,pill?h/2:4);graphics.fill();graphics.stroke();const pad=w<100?4:12;const label=this.text(value,pad,0,w-pad*2,h,Math.min(this.mobile?25:14,h*.4),(primary||header)?'#FFFFFF':palette.ink,n,false,primary);
         label.verticalAlign=Label.VerticalAlign.CENTER;label.horizontalAlign=Label.HorizontalAlign.CENTER;
         n.on(Node.EventType.TOUCH_END,()=>{if(this.tapClip)this.effects.playOneShot(this.tapClip,.25);if(this.musicOn&&!this.musicStarted&&this.musicSource.clip){this.musicSource.play();this.musicStarted=true;}action();},this);if(parent===this.body||parent.name==='LifeToolbar')this.tapTargets.push({name:value,x,y,w,h});
     }
@@ -76,7 +76,7 @@ export class OneLifeApp extends Component {
         if(this.mobile){this.mobileHome();return;}
         const m=this.mobile,k=m?1.55:1,x=m?30:80,left=m?660:672;
         this.page(m?2980:1780);
-        this.button('80亿分之10  重看 ›',x,18,150*k,38*k,()=>this.info('同一秒里的十段人生','不同的出生地，生活从同一刻开始。此处为本地随机人生，不连接原站在线用户。'));
+        this.button('十四亿分之一  重看 ›',x,18,150*k,38*k,()=>this.info('同一秒里的十段人生','不同的出生地，生活从同一刻开始。此处为本地随机人生，不连接原站在线用户。'));
         this.button('珍藏 ›',x+165*k,18,98*k,38*k,()=>this.archive());
         this.button('◐  简体中文',m?480:1200,18,m?210:160,42*k,()=>this.info('画面与语言','当前优先对齐中文。浅色纸张、洋红印章与青绿统计为原站界面参照。'));
         const yy=m?125:78;
@@ -108,7 +108,7 @@ export class OneLifeApp extends Component {
         this.page(3250);const x=30,w=660;
         this.world(0,110,720,440);
         this.button('◐  简体中文',400,15,290,86,()=>this.info('画面与语言','当前优先对齐简体中文。字体与真机显示仍需校对。'));
-        this.button('80亿分之10  重看 ›',x,455,280,70,()=>this.info('同一秒里的十段人生','此处展示本地模拟的平行人生，不连接原站在线用户。'));
+        this.button('十四亿分之一  重看 ›',x,455,280,70,()=>this.info('同一秒里的十段人生','此处展示本地模拟的平行人生，不连接原站在线用户。'));
         this.button('珍藏 ›',335,455,180,70,()=>this.archive());
         this.text('80亿分之',x,635,550,130,105,palette.ink,this.body,true);
         this.text('1',490,635,130,130,105,palette.red,this.body,true);
@@ -198,7 +198,7 @@ export class OneLifeApp extends Component {
         if(this.mobile){this.mobileLife();return;}
         const s=this.s,c=area(s),m=this.mobile;const oldOffset=this.scroll?.getScrollOffset().y||0;
         this.page(m?3200:1580);const x=m?30:80,w=m?660:1280;
-        this.text('80亿分之1',x,18,180,45,m?26:17,palette.ink,this.body,true);
+        this.text('十四亿分之一',x,18,180,45,m?26:17,palette.ink,this.body,true);
         this.ageLabel=this.text(s.age+'岁',x+190,8,140,65,m?44:36,palette.ink,this.body,true);
         this.text((s.year+s.age)+'年 · '+s.name,x,78,w,45,m?22:13,palette.muted);
         this.button(s.paused?'▶ 继续':'❚❚ 暂停',x,136,m?145:100,54,()=>{s.paused=!s.paused;save(s);this.life();});
