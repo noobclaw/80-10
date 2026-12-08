@@ -3,7 +3,7 @@
 // 所有随机都来自存档里的种子，读档重来得到同一结果。
 // 模型说明见 README「规则模型」；这里的公式是游戏规则，不是现实预测。
 
-exports.replay = exports.lifeCode = exports.biography = exports.summary = exports.RULES = exports.sceneModel = exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
+exports.dataTag = exports.replay = exports.lifeCode = exports.biography = exports.summary = exports.RULES = exports.sceneModel = exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
 let storage;
 function bindStorage(adapter) { storage = adapter; }
 exports.bindStorage = bindStorage;
@@ -461,13 +461,17 @@ function biography(s) {
 exports.biography = biography;
 // 分享码：种子、开局选项和一路上的选择。拿到它就能在同一规则、同一份数据下把这一生原样重演出来，不需要服务器保存任何内容。
 const b64 = { enc: t => (typeof Buffer !== 'undefined' ? Buffer.from(t, 'utf8').toString('base64') : btoa(unescape(encodeURIComponent(t)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), dec: t => { const x = t.replace(/-/g, '+').replace(/_/g, '/'); return typeof Buffer !== 'undefined' ? Buffer.from(x, 'base64').toString('utf8') : decodeURIComponent(escape(atob(x))); } };
-function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([RULES, o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a])); }
+// 数据指纹：规则版本相同但统计数据不同，重演也会不同，所以码里两样都带。
+let TAG = null;
+function dataTag() { if (TAG) return TAG; const t = JSON.stringify([Data.countries, CHINA]); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (TAG = RULES + '.' + (h >>> 0).toString(36)); }
+exports.dataTag = dataTag;
+function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a])); }
 exports.lifeCode = lifeCode;
 // 重演。成功返回走完（或走到分享时那个年龄）的状态；规则版本不同、数据不同或码被改过时返回 null。
 function replay(code) {
     let v;
     try { v = JSON.parse(b64.dec(String(code))); } catch { return null; }
-    if (!Array.isArray(v) || v[0] !== RULES || !Array.isArray(v[8]) || v[8].length > 400 || !Array.isArray(v[9]) || !Array.isArray(v[10]) || !(v[7] >= 0 && v[7] <= 116)) return null;
+    if (!Array.isArray(v) || v[0] !== dataTag() || !Array.isArray(v[8]) || v[8].length > 400 || !Array.isArray(v[9]) || !Array.isArray(v[10]) || !(v[7] >= 0 && v[7] <= 116)) return null;
     const keep = storage, noStore = { getItem: () => null, setItem: () => { } };
     storage = noStore;
     try {

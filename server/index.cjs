@@ -1,0 +1,77 @@
+'use strict';
+// 「别人的人生」服务。零依赖，Node 18 以上直接跑：
+//   PORT=8787 DATA_DIR=/var/lib/life ENGINE=/path/to/assets/scripts/Engine.js node server/index.cjs
+// 只存人生码和几项由规则算出来的字段，不存任何玩家输入的文字。
+// 每个提交的码都在服务器上用同一份规则和数据重演一遍：重演不出来的（改过的、别的版本的）直接拒收。
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const PORT = +process.env.PORT || 8787, HOST = process.env.HOST || '127.0.0.1';
+const DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const ORIGINS = (process.env.ORIGINS || '*').split(',').map(s => s.trim());
+const E = require(process.env.ENGINE || path.join(__dirname, '..', 'assets', 'scripts', 'Engine.js'));
+const TAG = E.dataTag();
+fs.mkdirSync(DIR, { recursive: true });
+const FILE = path.join(DIR, `lives-${TAG}.jsonl`);      // 规则或数据一换就是新文件，旧码不会混进来
+const lives = [], byId = new Map(), flowers = new Map();
+if (fs.existsSync(FILE)) for (const line of fs.readFileSync(FILE, 'utf8').split('\n')) { if (!line) continue; try { const r = JSON.parse(line); if (r.f) flowers.set(r.f, (flowers.get(r.f) || 0) + 1); else if (r.id && !byId.has(r.id)) { lives.push(r); byId.set(r.id, r); } } catch { /* 写到一半的行跳过 */ } }
+const out = fs.createWriteStream(FILE, { flags: 'a' });
+const pub = r => ({ id: r.id, t: r.t, flowers: flowers.get(r.id) || 0, ...r.sum });
+function summarize(s) {
+    const m = E.summary(s), b = E.biography(s);
+    return { game: m.game, name: m.name, sex: m.sex, born: m.born, bornName: m.bornName, year: m.year, age: m.age, cause: m.cause, quintile: m.quintile, edu: m.edu, job: m.lastJob, kids: m.kids, moved: m.moved, line: b.compare };
+}
+// 限流：每个地址每小时提交 40 次、献花 120 次，每分钟读取 240 次。
+const hits = new Map();
+function limited(ip, kind, max, windowMs) { const k = kind + ip, now = Date.now(), h = hits.get(k); if (!h || now - h.t > windowMs) { hits.set(k, { t: now, n: 1 }); return false; } return ++h.n > max; }
+setInterval(() => { const now = Date.now(); for (const [k, h] of hits) if (now - h.t > 3600e3) hits.delete(k); }, 600e3).unref();
+const flowered = new Set();
+function send(res, code, body, origin) {
+    const o = ORIGINS.includes('*') ? '*' : ORIGINS.includes(origin) ? origin : ORIGINS[0];
+    res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': o, 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type', 'cache-control': 'no-store', vary: 'origin' });
+    res.end(body == null ? '' : JSON.stringify(body));
+}
+function readBody(req, max = 6000) { return new Promise((ok, no) => { let n = 0; const parts = []; req.on('data', c => { n += c.length; if (n > max) { no(new Error('too big')); req.destroy(); } else parts.push(c); }); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(parts).toString('utf8') || '{}')); } catch (e) { no(e); } }); req.on('error', no); }); }
+const server = http.createServer(async (req, res) => {
+    const origin = req.headers.origin || '', ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');
+    try {
+        const u = new URL(req.url, 'http://x'), p = u.pathname.replace(/\/+$/, '').replace(/^.*\/(?=lives|stats|health)/, '/');
+        if (req.method === 'OPTIONS') return send(res, 204, null, origin);
+        if (req.method === 'GET' && p === '/health') return send(res, 200, { ok: true, tag: TAG, lives: lives.length }, origin);
+        if (req.method === 'GET' && limited(ip, 'r', 240, 60e3)) return send(res, 429, { error: 'slow down' }, origin);
+        if (req.method === 'GET' && p === '/stats') {
+            const day = Date.now() - 864e5, born = {}; let today = 0, years = 0;
+            for (const r of lives) { if (r.t > day) today++; years += r.sum.age; born[r.sum.bornName] = (born[r.sum.bornName] || 0) + 1; }
+            return send(res, 200, { tag: TAG, lives: lives.length, today, meanAge: lives.length ? +(years / lives.length).toFixed(1) : null, top: Object.entries(born).sort((a, b) => b[1] - a[1]).slice(0, 10) }, origin);
+        }
+        if (req.method === 'GET' && p === '/lives') {
+            if (u.searchParams.get('tag') && u.searchParams.get('tag') !== TAG) return send(res, 409, { error: 'version', tag: TAG }, origin);
+            const game = u.searchParams.get('game'), born = u.searchParams.get('born'), before = +u.searchParams.get('before') || Infinity, limit = Math.min(30, Math.max(1, +u.searchParams.get('limit') || 12)), list = [];
+            for (let i = lives.length - 1; i >= 0 && list.length < limit; i--) { const r = lives[i]; if (r.t < before && (!game || r.sum.game === game) && (!born || r.sum.born === born)) list.push(pub(r)); }
+            return send(res, 200, { tag: TAG, list, next: list.length === limit ? list[list.length - 1].t : null }, origin);
+        }
+        let m = /^\/lives\/([a-z0-9]{6,20})$/.exec(p);
+        if (req.method === 'GET' && m) { const r = byId.get(m[1]); return r ? send(res, 200, { ...pub(r), code: r.code }, origin) : send(res, 404, { error: 'not found' }, origin); }
+        m = /^\/lives\/([a-z0-9]{6,20})\/flower$/.exec(p);
+        if (req.method === 'POST' && m) {
+            const r = byId.get(m[1]); if (!r) return send(res, 404, { error: 'not found' }, origin);
+            if (limited(ip, 'f', 120, 3600e3)) return send(res, 429, { error: 'slow down' }, origin);
+            const key = ip + '|' + r.id; if (!flowered.has(key)) { flowered.add(key); if (flowered.size > 200000) flowered.clear(); flowers.set(r.id, (flowers.get(r.id) || 0) + 1); out.write(JSON.stringify({ f: r.id }) + '\n'); }
+            return send(res, 200, { flowers: flowers.get(r.id) || 0 }, origin);
+        }
+        if (req.method === 'POST' && p === '/lives') {
+            if (limited(ip, 'w', 40, 3600e3)) return send(res, 429, { error: 'slow down' }, origin);
+            const body = await readBody(req), code = String(body.code || '');
+            if (!/^[A-Za-z0-9_-]{20,4000}$/.test(code)) return send(res, 400, { error: 'bad code' }, origin);
+            const id = BigInt('0x' + crypto.createHash('sha256').update(code).digest('hex').slice(0, 16)).toString(36);
+            if (byId.has(id)) return send(res, 200, { id, known: true }, origin);
+            const s = E.replay(code);
+            if (!s) return send(res, 422, { error: 'cannot replay', tag: TAG }, origin);
+            if (s.mode !== 'result') return send(res, 422, { error: 'life not finished' }, origin);
+            const r = { id, t: Date.now(), code, sum: summarize(s) };
+            lives.push(r); byId.set(id, r); out.write(JSON.stringify(r) + '\n');
+            return send(res, 201, { id }, origin);
+        }
+        send(res, 404, { error: 'not found' }, origin);
+    } catch (e) { send(res, 400, { error: 'bad request' }, origin); }
+});
+server.listen(PORT, HOST, () => console.log(`life server on ${HOST}:${PORT}, tag ${TAG}, ${lives.length} lives`));
+module.exports = server;
