@@ -33,8 +33,10 @@ const byId = id => Data.countries.find(c => c.id === id) || CHINA.find(c => c.id
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
 exports.sourceLabel = sourceLabel;
-const fact = text => `（${text}；${sourceLabel()}）`;
+let FACT_CN = false;
+const fact = text => `（${FACT_CN ? text.replace('该地区', '全国') : text}；${sourceLabel()}）`;
 // 中国模式里用到的全国性事实，出处单独写。
+const eduFact = s => { const c = area(s); return c.cn ? (c.eduYears ? cnFact(`${c.ko}15岁及以上人口平均受教育年限${c.eduYears}年`, CENSUS) : '') : fact(`该地区预期受教育年限约${num(c.eys, 12)}年`); };
 const cnFact = (text, source) => `（${text}；${source}）`;
 const CENSUS = '第七次全国人口普查';
 
@@ -177,7 +179,7 @@ function migrate(s) {
     const a = s.age, c = area(s);
     if (s.refugee && a >= s.refugee + 1 && chance(s, .3)) {
         const dest = richer(s, 1.2);
-        if (dest && chance(s, .5)) offer(s, 'resettle' + a, '有一个去别国安置的名额', `可以去${dest.ko}，从头开始。`, [option('去', { relations: -3, happiness: 4 }, '', 'work', 'resettle'), option('等着回家', { happiness: -2 }, '', 'family', 'goHome')], true), s.flags.dest = dest.id;
+        if (dest && chance(s, .5)) { s.flags.dest = dest.id; offer(s, 'resettle' + a, '有一个去别国安置的名额', `可以去${dest.ko}，从头开始。`, [option('去', { relations: -3, happiness: 4 }, '', 'work', 'resettle'), option('等着回家', { happiness: -2 }, '', 'family', 'goHome')], true); }
         else if (!area(s).conf || chance(s, .5)) ACTS.goHome(s);
         return;
     }
@@ -252,6 +254,7 @@ function pump(s) { while (!s.pending && s.queue.length) { s.pending = s.queue.sh
 function autoPick(s, choices) { const likes = TEMPER_LIKES[s.temper] || {}; return weighted(s, choices.map(o => (o.w || 1) * (likes[o.kind] || 1))); }
 function choose(s, index) {
     if (!s.pending) return;
+    FACT_CN = !!area(s).cn;
     const d = s.pending, o = d.choices[index];
     if (!o) return;
     for (const [key, value] of Object.entries(o.effect || {})) s[key] = typeof value === 'number' ? (s[key] || 0) + value : value;
@@ -293,7 +296,7 @@ const ACTS = {
     carePay(s) { s.assets -= Math.round(ppp(s) * .15); },
     wedBig(s) { s.assets -= Math.round(Math.max(0, s.assets) * .5 + s.income * .5); },
     wedSmall(s) { },
-    factoryOut(s) { s.flags.migrant = true; s.urban = true; s.city = '外省的工业区'; startJob(s, 'factory'); s.income = Math.round(s.income * 1.3); log(s, '你坐了很久的车，进了外省的一家工厂。'); },
+    factoryOut(s) { s.flags.migrant = true; s.urban = true; s.city = '外省的工业区'; s.inc = 1; startJob(s, 'factory'); s.income = Math.round(s.income * 1.3); log(s, '你坐了很久的车，进了外省的一家工厂。'); },
     stayLocal(s) { leaveSchool(s, '你留在了本地'); },
     stay(s) { s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 3); s.assets -= Math.round(ppp(s) * .08); },
     leave(s) { leaveSchool(s, '你离开了学校'); },
@@ -320,7 +323,7 @@ function leaveSchool(s, text) {
     if (cnMainland(s) && s.hukou === '农村' && !s.urban && s.age >= 15 && s.age <= 24 && s.education < 3 && !s.flags.outAsked && text !== '你留在了本地') { s.flags.outAsked = true; s.inSchool = false; s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0; log(s, `${text}，上了${s.schoolYears}年学。`); offer(s, 'goout', '老乡叫你一起出去', '外省的厂里在招人，包吃住。', [option('跟着去', { relations: -4 }, '挣得多，离家远', 'work', 'factoryOut'), option('留在本地', { relations: 2 }, '', 'family', 'stayLocal')]); return; }
     if (s.education < 3) s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0;
     s.inSchool = false;
-    if (s.age < 15) { s.job = '在家帮忙'; log(s, `${text}，上了${s.schoolYears}年学。` + fact(`该地区预期受教育年限约${num(area(s).eys, 12)}年`)); return; }
+    if (s.age < 15) { s.job = '在家帮忙'; log(s, `${text}，上了${s.schoolYears}年学。` + eduFact(s)); return; }
     const c = area(s), idle = clamp(num(c.uem, 6) / 100 * (s.flags.prep ? 1.2 : 2.4), .02, .6);
     if (chance(s, idle)) { s.job = '待业'; s.jobKind = null; s.income = 0; log(s, `${text}，但一时没找到工作。` + fact(`该地区失业率约${num(c.uem, 6).toFixed(1)}%`)); }
     else { startJob(s, firstJob(s)); log(s, `${text}，${jobText(s.jobKind)}。`); }
@@ -391,7 +394,7 @@ const regionOf = s => (s.cn && !s.abroad ? birthArea(s).region : null);
 function schooling(s) {
     const c = area(s), a = s.age;
     if (a === 6) {
-        if (s.schoolPlan <= 0) { s.job = '在家帮忙'; log(s, '到了上学的年纪，家里没有送你去学校。' + fact(`该地区预期受教育年限约${num(c.eys, 12)}年`)); }
+        if (s.schoolPlan <= 0) { s.job = '在家帮忙'; log(s, '到了上学的年纪，家里没有送你去学校。' + eduFact(s)); }
         else { s.inSchool = true; s.education = 1; s.job = '小学生'; offer(s, 'school', '第一天上学', '教室里坐满了不认识的孩子。', [option('坐到前排去', { focus: 'study', knowledge: 4 }, '', 'learn'), option('先找个伴', { focus: 'play', relations: 5 }, '', 'family'), option('盯着窗外的操场', { focus: 'sport', health: 2, happiness: 2 }, '', 'health')]); }
     }
     if (s.flags.retakeAt === a) { s.flags.retakeAt = null; ACTS.apply(s); return; }
@@ -437,7 +440,7 @@ function work(s) {
 function family(s) {
     const a = s.age, c = area(s);
     for (const [who, at, key] of [['母亲', s.motherDies, 'm'], ['父亲', s.fatherDies, 'f']]) if (a === at && !s.flags['lost' + key]) {
-        s.flags['lost' + key] = true; s.happiness = clamp(s.happiness - (a < 18 ? 14 : 8)); if (a < 18) s.schoolPlan = Math.min(s.schoolPlan, s.schoolYears + 2);
+        s.flags['lost' + key] = true; s[key === 'm' ? 'motherGone' : 'fatherGone'] = a; s.happiness = clamp(s.happiness - (a < 18 ? 14 : 8)); if (a < 18) s.schoolPlan = Math.min(s.schoolPlan, s.schoolYears + 2);
         log(s, `你的${who}去世了。`, true);
         if (s.flags.lostm && s.flags.lostf && a >= 18) { const left = Math.round(ppp(s) * s.wealth * .5); s.assets += left; if (left > 0) log(s, '父母留下的东西分到了你手里。'); }
     }
@@ -477,6 +480,7 @@ function daily(s) {
     used.push(i); log(s, pool[i]);
 }
 function completeYear(s) {
+    FACT_CN = !!area(s).cn;
     s.age++; s.part = 0;
     const fx = FOCUS_FX[s.focus] || FOCUS_FX.balance;
     ['health', 'happiness', 'knowledge', 'relations'].forEach((k, i) => s[k] = clamp(s[k] + fx[i] + (random(s) - .5) * 2 - (k === 'health' && s.age > 50 ? .7 : 0)));
