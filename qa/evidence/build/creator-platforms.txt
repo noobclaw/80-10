@@ -1,0 +1,24 @@
+Observed on 2026-12-08 in the native Creator 3.8.8 Build & Publish panel.
+Release platforms shown:
+Android
+Google Play
+HarmonyOS
+HarmonyOS Next
+HUAWEI AppGallery Connect
+iOS
+Mac
+Alipay Mini Game
+Taobao Mini Game
+Douyin Mini Game
+OPPO Mini Game
+Huawei Quick Game
+Migu Mini Game
+Honor Mini Game
+vivo Mini Game
+Xiaomi Quick Game
+WeChat Mini Game
+Facebook Instant Games
+Web Desktop
+Web Mobile
+
+No TapTap Mini Game entry was present. No TapTap-specific settings were displayed or changed.

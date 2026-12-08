@@ -9,7 +9,8 @@
       "uuid": "934ed7b6-59b9-4546-a5fa-f4097e203466"
     }
   ],
-  "debug": true,
-  "sourceMaps": true,
-  "md5Cache": false
+  "debug": false,
+  "sourceMaps": false,
+  "md5Cache": false,
+  "name": "80亿分之一"
 }

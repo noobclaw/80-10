@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mobile",
+    "birthCountry": "CN-江苏",
+    "ended": true,
+    "age": 101,
+    "decisions": 19,
+    "blockedClock": true,
+    "speedSelected": true,
+    "guestReplayed": true,
+    "unexpectedAds": false,
+    "errors": [],
+    "publicResult": [
+      "现在连不上。\n不联网也可以照常开始自己的一生。"
+    ]
+  },
+  {
+    "id": "desktop",
+    "birthCountry": "USA",
+    "ended": true,
+    "age": 90,
+    "decisions": 13,
+    "blockedClock": true,
+    "speedSelected": true,
+    "guestReplayed": true,
+    "unexpectedAds": false,
+    "errors": [],
+    "publicResult": [
+      "现在连不上。\n不联网也可以照常开始自己的一生。"
+    ]
+  }
+]

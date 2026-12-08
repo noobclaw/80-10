@@ -1,13 +1,305 @@
 {
  "note": "范围：全国34个省级行政区。大陆31个省、自治区、直辖市用国家统计局口径的数据（该口径未包括香港、澳门特别行政区和台湾省）；香港、澳门、台湾用当地统计部门公布的数据，年份和口径与大陆各省不同，见 sources。null 表示还没有核对过出处的数值，不得用估计值填。",
  "sources": {
-  "le": "《中国人口和就业统计年鉴2024》第七次人口普查各地区人均预期寿命（2020年），经腾讯新闻/网易 2025-02-26 转载表核对",
-  "edu": "国家统计局《第七次全国人口普查公报（第六号）》表6-2，15岁及以上人口平均受教育年限（2020年）",
-  "uni": "同上，表6-1，每10万人口中拥有大学（大专及以上）文化程度人数（2020年）",
-  "births": "《中国统计年鉴2025》2024年出生人口，经第一财经 2025-10 报道核对；仅四省",
-  "香港": "香港特别行政区政府卫生署《香港健康数字一览（2025年编订）》：2024年年中人口、粗出生率、出生时平均预期寿命（男82.8、女88.4，临时数字）；政府统计处《香港的女性及男性—主要统计数字（2025年版）》：2024年活产婴儿36,723人",
-  "台湾": "台湾地区户政统计：2024年出生134,856人、粗出生率5.76‰、年末人口23,400,220人；2024年简易生命表：平均寿命80.77岁（男77.42、女84.30）",
-  "澳门": "待取：澳门特别行政区政府统计暨普查局"
+  "le": "国家卫生健康委《中国卫生健康统计年鉴2022》表9-2-2 各地区预期寿命，2020人口普查数；本次核对北京、天津、河北、山西、内蒙古，取数2026-12-08；https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202305/49beded3bd984669bfe9089c6f231cf5/files/1740022550235_90098.pdf （PDF第232页/印刷231页）",
+  "edu": "国家统计局《第七次全国人口普查公报（第六号）》表6-2（2020年，15岁及以上）；取数2026-12-08；https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902006.html",
+  "uni": "同一公报表6-1（2020年，每10万人口大学/大专及以上文化程度人数），不等于高考本科录取率；取数2026-12-08",
+  "births": "已用原始统计年鉴填齐，直接/计算方法、逐省输入与出处见 sources.fields.births2024_wan；旧二手来源说明不再作为本次依据。",
+  "香港": {
+   "demography": {
+    "publication": "政府统计处《香港的女性及男性—主要统计数字2026》表2.3",
+    "year": 2024,
+    "url": "https://www.censtatd.gov.hk/wbr/B1130303/B11303032026AN26/att/sc/B11303032026AN26.pdf",
+    "retrieved": "2026-12-08",
+    "births": 36723,
+    "leMale": 82.7,
+    "leFemale": 88.2,
+    "note": "原2025版82.8/88.4为临时数；本次改为修订数"
+   },
+   "population": {
+    "publication": "政府统计处2025年年中人口数字",
+    "year": 2024,
+    "url": "https://www.info.gov.hk/gia/general/202508/14/P2025081400405p.htm",
+    "retrieved": "2026-12-08",
+    "value": 7500600,
+    "definition": "2024年底总人口修订数；原752.41万人不是年底值"
+   },
+   "education": {
+    "publication": "香港政府统计处综合住户统计调查；中国统计年鉴2025表26-46原表",
+    "year": 2024,
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C26-46.jpg",
+    "retrieved": "2026-12-08",
+    "method": "4.38+4.43+12.96+13.89=35.66；为教育程度构成，非平均年限"
+   },
+   "income": {
+    "publication": "政府统计处表130-06610及2024按区议会分区划分的人口及住户统计数字",
+    "year": 2024,
+    "url": "https://www.censtatd.gov.hk/tc/wbr.html?ecode=B11303012024AN24",
+    "retrieved": "2026-12-08",
+    "unit": "HKD/月/户，中位数"
+   },
+   "infantMortality": {
+    "publication": "卫生防护中心2024及2025主要健康指标",
+    "year": 2024,
+    "url": "https://www.chp.gov.hk/sc/statistics/data/10/27/110.html",
+    "retrieved": "2026-12-08",
+    "value": 1.7,
+    "unit": "‰"
+   }
+  },
+  "台湾": {
+   "demography": {
+    "publication": "户政司113年12月户口统计及113年人口统计年刊表78",
+    "year": 2024,
+    "url": "https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858?p=10",
+    "retrieved": "2026-12-08",
+    "births": 134856,
+    "population": 23400220,
+    "birthRate": 5.76
+   },
+   "life": {
+    "publication": "内政部113年简易生命表发布说明",
+    "year": 2024,
+    "url": "https://www.moi.gov.tw/News_Content.aspx?n=2&s=330934",
+    "retrieved": "2026-12-08",
+    "value": 80.77,
+    "note": "已对照2024年总数与分性别数，与原条目一致",
+    "le": 80.77,
+    "leMale": 77.42,
+    "leFemale": 84.3
+   },
+   "education": {
+    "publication": "主计总处2022年HDI通报",
+    "year": 2022,
+    "url": "https://ws.dgbas.gov.tw/001/Upload/463/relfile/11759/233228/2022年我國hdi位居全球第24名.pdf",
+    "retrieved": "2026-12-08",
+    "value": 12.6,
+    "population": "25岁及以上，HDI定义"
+   },
+   "infantMortality": {
+    "publication": "卫生福利部统计处表7 死因统计",
+    "year": 2024,
+    "url": "https://www.mohw.gov.tw/dl-63149-220bd4b6-a814-4591-98c0-6eb5458def59.html",
+    "retrieved": "2026-12-08",
+    "value": 3.5,
+    "definition": "排除怀孕周数小于22周或出生体重小于500克的婴儿死亡率；不可替代u5"
+   },
+   "income": {
+    "publication": "主计总处113年家庭收支调查报告·历年简明资料表（113年）",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "value": 419139,
+    "currency": "TWD",
+    "definition": "全体家庭平均每人可支配所得，非所得收入者平均数605889元",
+    "url": "https://ws.dgbas.gov.tw/Download.ashx?n=MTEzLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDY2L3JlbGZpbGUvMTE1MDMvMjM1Mjk2LzExMy5wZGY%3D",
+    "corroboration": "https://www.stat.gov.tw/News_Content.aspx?n=3703&s=235209"
+   }
+  },
+  "澳门": {
+   "demography": {
+    "publication": "统计暨普查局《澳门资料2025》人口/生命统计；2024年人口统计",
+    "year": 2024,
+    "url": "https://www.dsec.gov.mo/getAttachment/f1af5852-7a58-4647-899e-6e0fd2df4690/C_MN_PUB_2025_Y.aspx",
+    "retrieved": "2026-12-08",
+    "birthsSource": "https://www.gov.mo/zh-hans/news/810537/",
+    "births": 3607,
+    "population": 688300,
+    "lifePeriod": "2021—2024四年合编生命表，不是单年期望寿命",
+    "le": 83.3,
+    "leMale": 80.4,
+    "leFemale": 86.1,
+    "infantMortality": 1.7
+   },
+   "education": {
+    "publication": "澳门统计暨普查局2021人口普查；中国统计年鉴2025表27-27",
+    "year": 2021,
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C27-27.jpg",
+    "retrieved": "2026-12-08",
+    "method": "高等专科4.4%+大学25.5%=29.9%；14岁及以上，不能直接比较大陆15岁口径"
+   },
+   "income": {
+    "publication": "统计暨普查局2024全年及第4季就业调查",
+    "year": 2024,
+    "url": "https://www.gov.mo/zh-hant/news/1120468/",
+    "retrieved": "2026-12-08",
+    "value": 20500,
+    "unit": "MOP/月/本地就业居民，中位数"
+   }
+  },
+  "fields": {
+   "pop2024_wan": {
+    "publisher": "国家统计局",
+    "publication": "中国统计年鉴2025",
+    "table": "C02-07",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-07.jpg",
+    "unit": "万人",
+    "definition": "2024年末常住人口；分地区数据未包括现役军人"
+   },
+   "birthRate2024": {
+    "publisher": "国家统计局",
+    "publication": "中国统计年鉴2025",
+    "table": "C02-07",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-07.jpg",
+    "unit": "‰"
+   },
+   "urbanRate2024": {
+    "publisher": "国家统计局",
+    "publication": "中国统计年鉴2025",
+    "table": "C02-07",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-07.jpg",
+    "unit": "%",
+    "definition": "年末城镇常住人口占常住人口比重"
+   },
+   "incomeUrban2024": {
+    "publisher": "国家统计局",
+    "publication": "中国统计年鉴2025",
+    "table": "C06-24",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C06-24.jpg",
+    "unit": "CNY/year/person",
+    "definition": "城镇居民人均可支配收入"
+   },
+   "incomeRural2024": {
+    "publisher": "国家统计局",
+    "publication": "中国统计年鉴2025",
+    "table": "C06-30",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C06-30.jpg",
+    "unit": "CNY/year/person",
+    "definition": "农村居民人均可支配收入"
+   },
+   "births2024_wan": {
+    "method": "广东采用公报直接值；其余30省未取得同口径直接出生人数，采用出生率×年平均常住人口/1000；年平均人口=(2023年末+2024年末)/2。由公布舍入值计算，保留4位小数，非精确出生登记数。",
+    "unit": "万人",
+    "year": 2024,
+    "retrieved": "2026-12-08",
+    "urls": [
+     "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-05.jpg",
+     "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-07.jpg"
+    ],
+    "derivedProvinces": [
+     "北京",
+     "天津",
+     "河北",
+     "山西",
+     "内蒙古",
+     "辽宁",
+     "吉林",
+     "黑龙江",
+     "上海",
+     "江苏",
+     "浙江",
+     "安徽",
+     "福建",
+     "江西",
+     "山东",
+     "河南",
+     "湖北",
+     "湖南",
+     "广西",
+     "海南",
+     "重庆",
+     "四川",
+     "贵州",
+     "云南",
+     "西藏",
+     "陕西",
+     "甘肃",
+     "青海",
+     "宁夏",
+     "新疆"
+    ],
+    "inputsFile": "data/china/source-values-2024.csv"
+   },
+   "outflow2020": {
+    "value": null,
+    "year": 2020,
+    "retrieved": "2026-12-08",
+    "reason": "未取得同时具备分省跨省流出人数与对应户籍人口分母、口径一致的七普原表。不用流动人口占常住人口或净迁移率代替。",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/indexch.htm"
+   },
+   "gaokaoBachelor": {
+    "value": null,
+    "retrieved": "2026-12-08",
+    "reason": "未核实同年度普通高考本科实际录取人数/可比报名人数的逐省原表；招生计划、达线率、含专升本录取数不能替代本科录取率。",
+    "url": "https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/"
+   },
+   "u5": {
+    "unit": "‰",
+    "retrieved": "2026-12-08",
+    "availableProvinces": [
+     "北京"
+    ],
+    "missingProvinces": [
+     "天津",
+     "河北",
+     "山西",
+     "内蒙古",
+     "辽宁",
+     "吉林",
+     "黑龙江",
+     "上海",
+     "江苏",
+     "浙江",
+     "安徽",
+     "福建",
+     "江西",
+     "山东",
+     "河南",
+     "湖北",
+     "湖南",
+     "广东",
+     "广西",
+     "海南",
+     "重庆",
+     "四川",
+     "贵州",
+     "云南",
+     "西藏",
+     "陕西",
+     "甘肃",
+     "青海",
+     "宁夏",
+     "新疆",
+     "香港",
+     "澳门",
+     "台湾"
+    ],
+    "reason": "统计年鉴2025表22-16是儿童保健覆盖率，不是死亡率，不可替代；除北京外，本轮未取得核实过的分省死亡率原表；三地仅取得婴儿死亡率，单独存放而不填u5。"
+   }
+  },
+  "provinceOverrides": {
+   "北京": {
+    "u5": {
+     "publisher": "北京市卫生健康委员会",
+     "publication": "2024年北京卫生健康事业发展统计公报·妇幼卫生",
+     "year": 2024,
+     "unit": "‰",
+     "population": "常住人口，妇幼卫生年报初步数据",
+     "retrieved": "2026-12-08",
+     "url": "https://wjw.beijing.gov.cn/sjfb/bjstjgb/bjstjgb2024/202505/t20250530_4103360.html"
+    }
+   },
+   "广东": {
+    "births2024_wan": {
+     "publisher": "广东省统计局、国家统计局广东调查总队",
+     "publication": "2024年广东省国民经济和社会发展统计公报",
+     "page": 2,
+     "year": 2024,
+     "retrieved": "2026-12-08",
+     "url": "https://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf",
+     "method": "direct"
+    }
+   }
+  }
  },
  "national": {
   "births2024_wan": 954,
@@ -26,13 +318,13 @@
    "le2020": 82.49,
    "eduYears2020": 12.64,
    "uniPer100k2020": 41980,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
-   "u5": null,
+   "births2024_wan": 13.3036,
+   "birthRate2024": 6.09,
+   "pop2024_wan": 2183,
+   "urbanRate2024": 88.22,
+   "incomeUrban2024": 92464,
+   "incomeRural2024": 39856,
+   "u5": 1.72,
    "cities": [
     "东城",
     "西城",
@@ -62,7 +354,10 @@
     ]
    },
    "region": null,
-   "land": "north-city"
+   "land": "north-city",
+   "outflow2020": null,
+   "gaokaoBachelor": null,
+   "u5Year": 2024
   },
   {
    "name": "天津",
@@ -70,12 +365,12 @@
    "le2020": 81.3,
    "eduYears2020": 11.29,
    "uniPer100k2020": 26940,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 6.8064,
+   "birthRate2024": 4.99,
+   "pop2024_wan": 1364,
+   "urbanRate2024": 86.01,
+   "incomeUrban2024": 57705,
+   "incomeRural2024": 32715,
    "u5": null,
    "cities": [
     "和平",
@@ -105,7 +400,9 @@
     ]
    },
    "region": null,
-   "land": "north-city"
+   "land": "north-city",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "河北",
@@ -113,12 +410,12 @@
    "le2020": 77.75,
    "eduYears2020": 9.84,
    "uniPer100k2020": 12418,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 43.5745,
+   "birthRate2024": 5.9,
+   "pop2024_wan": 7378,
+   "urbanRate2024": 63.42,
+   "incomeUrban2024": 45610,
+   "incomeRural2024": 22022,
    "u5": null,
    "cities": [
     "石家庄",
@@ -150,7 +447,9 @@
     ]
    },
    "region": null,
-   "land": "north-plain"
+   "land": "north-plain",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "山西",
@@ -158,12 +457,12 @@
    "le2020": 77.91,
    "eduYears2020": 10.45,
    "uniPer100k2020": 17358,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 23.9846,
+   "birthRate2024": 6.94,
+   "pop2024_wan": 3446,
+   "urbanRate2024": 66.32,
+   "incomeUrban2024": 43036,
+   "incomeRural2024": 18741,
    "u5": null,
    "cities": [
     "太原",
@@ -193,7 +492,9 @@
     ]
    },
    "region": null,
-   "land": "loess"
+   "land": "loess",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "内蒙古",
@@ -201,12 +502,12 @@
    "le2020": 77.56,
    "eduYears2020": 10.08,
    "uniPer100k2020": 18688,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 13.2038,
+   "birthRate2024": 5.52,
+   "pop2024_wan": 2388,
+   "urbanRate2024": 70.73,
+   "incomeUrban2024": 50888,
+   "incomeRural2024": 22543,
    "u5": null,
    "cities": [
     "呼和浩特",
@@ -236,7 +537,9 @@
     ]
    },
    "region": null,
-   "land": "grassland"
+   "land": "grassland",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "辽宁",
@@ -244,12 +547,12 @@
    "le2020": 78.68,
    "eduYears2020": 10.34,
    "uniPer100k2020": 18216,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 18.0079,
+   "birthRate2024": 4.32,
+   "pop2024_wan": 4155,
+   "urbanRate2024": 74.18,
+   "incomeUrban2024": 47982,
+   "incomeRural2024": 22744,
    "u5": null,
    "cities": [
     "沈阳",
@@ -279,7 +582,9 @@
     ]
    },
    "region": null,
-   "land": "northeast"
+   "land": "northeast",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "吉林",
@@ -287,12 +592,12 @@
    "le2020": 78.41,
    "eduYears2020": 10.17,
    "uniPer100k2020": 16738,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 9.7078,
+   "birthRate2024": 4.17,
+   "pop2024_wan": 2317,
+   "urbanRate2024": 65.78,
+   "incomeUrban2024": 39157,
+   "incomeRural2024": 20704,
    "u5": null,
    "cities": [
     "长春",
@@ -322,7 +627,9 @@
     ]
    },
    "region": null,
-   "land": "northeast"
+   "land": "northeast",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "黑龙江",
@@ -330,12 +637,12 @@
    "le2020": 78.25,
    "eduYears2020": 9.93,
    "uniPer100k2020": 14793,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 10.2024,
+   "birthRate2024": 3.35,
+   "pop2024_wan": 3029,
+   "urbanRate2024": 68.05,
+   "incomeUrban2024": 38212,
+   "incomeRural2024": 20963,
    "u5": null,
    "cities": [
     "哈尔滨",
@@ -365,7 +672,9 @@
     ]
    },
    "region": null,
-   "land": "northeast"
+   "land": "northeast",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "上海",
@@ -373,12 +682,12 @@
    "le2020": 82.55,
    "eduYears2020": 11.81,
    "uniPer100k2020": 33872,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 11.7966,
+   "birthRate2024": 4.75,
+   "pop2024_wan": 2480,
+   "urbanRate2024": 89.85,
+   "incomeUrban2024": 93095,
+   "incomeRural2024": 45644,
    "u5": null,
    "cities": [
     "黄浦",
@@ -410,7 +719,9 @@
     ]
    },
    "region": null,
-   "land": "river-city"
+   "land": "river-city",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "江苏",
@@ -418,12 +729,12 @@
    "le2020": 79.32,
    "eduYears2020": 10.21,
    "uniPer100k2020": 18663,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 42.4595,
+   "birthRate2024": 4.98,
+   "pop2024_wan": 8526,
+   "urbanRate2024": 75.53,
+   "incomeUrban2024": 66173,
+   "incomeRural2024": 32414,
    "u5": null,
    "cities": [
     "南京",
@@ -455,7 +766,9 @@
     ]
    },
    "region": null,
-   "land": "water-town"
+   "land": "water-town",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "浙江",
@@ -463,12 +776,12 @@
    "le2020": 80.19,
    "eduYears2020": 9.79,
    "uniPer100k2020": 16990,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 41.0212,
+   "birthRate2024": 6.17,
+   "pop2024_wan": 6670,
+   "urbanRate2024": 75.46,
+   "incomeUrban2024": 78251,
+   "incomeRural2024": 42786,
    "u5": null,
    "cities": [
     "杭州",
@@ -500,7 +813,9 @@
     ]
    },
    "region": null,
-   "land": "water-town"
+   "land": "water-town",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "安徽",
@@ -508,12 +823,12 @@
    "le2020": 77.96,
    "eduYears2020": 9.35,
    "uniPer100k2020": 13280,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 37.7727,
+   "birthRate2024": 6.17,
+   "pop2024_wan": 6123,
+   "urbanRate2024": 62.57,
+   "incomeUrban2024": 49539,
+   "incomeRural2024": 22507,
    "u5": null,
    "cities": [
     "合肥",
@@ -544,7 +859,9 @@
     ]
    },
    "region": null,
-   "land": "hills"
+   "land": "hills",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "福建",
@@ -552,12 +869,12 @@
    "le2020": 78.49,
    "eduYears2020": 9.66,
    "uniPer100k2020": 14148,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 29.1066,
+   "birthRate2024": 6.95,
+   "pop2024_wan": 4193,
+   "urbanRate2024": 71.8,
+   "incomeUrban2024": 58763,
+   "incomeRural2024": 28525,
    "u5": null,
    "cities": [
     "福州",
@@ -588,7 +905,9 @@
     ]
    },
    "region": null,
-   "land": "coast"
+   "land": "coast",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "江西",
@@ -596,12 +915,12 @@
    "le2020": 77.64,
    "eduYears2020": 9.7,
    "uniPer100k2020": 11897,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 29.9815,
+   "birthRate2024": 6.65,
+   "pop2024_wan": 4502,
+   "urbanRate2024": 63.77,
+   "incomeUrban2024": 47514,
+   "incomeRural2024": 22673,
    "u5": null,
    "cities": [
     "南昌",
@@ -631,7 +950,9 @@
     ]
    },
    "region": null,
-   "land": "hills"
+   "land": "hills",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "山东",
@@ -639,12 +960,12 @@
    "le2020": 79.18,
    "eduYears2020": 9.75,
    "uniPer100k2020": 14384,
-   "births2024_wan": 64.9,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 64.8516,
+   "birthRate2024": 6.42,
+   "pop2024_wan": 10080,
+   "urbanRate2024": 66.48,
+   "incomeUrban2024": 54062,
+   "incomeRural2024": 25257,
    "u5": null,
    "cities": [
     "济南",
@@ -675,7 +996,9 @@
     ]
    },
    "region": null,
-   "land": "north-plain"
+   "land": "north-plain",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "河南",
@@ -683,12 +1006,12 @@
    "le2020": 77.6,
    "eduYears2020": 9.79,
    "uniPer100k2020": 11744,
-   "births2024_wan": 76.2,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 76.244,
+   "birthRate2024": 7.78,
+   "pop2024_wan": 9785,
+   "urbanRate2024": 59.22,
+   "incomeUrban2024": 42027,
+   "incomeRural2024": 21330,
    "u5": null,
    "cities": [
     "郑州",
@@ -720,7 +1043,9 @@
     ]
    },
    "region": null,
-   "land": "north-plain"
+   "land": "north-plain",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "湖北",
@@ -728,12 +1053,12 @@
    "le2020": 78.0,
    "eduYears2020": 10.02,
    "uniPer100k2020": 15502,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 31.3977,
+   "birthRate2024": 5.38,
+   "pop2024_wan": 5834,
+   "urbanRate2024": 66.35,
+   "incomeUrban2024": 46987,
+   "incomeRural2024": 22580,
    "u5": null,
    "cities": [
     "武汉",
@@ -763,7 +1088,9 @@
     ]
    },
    "region": null,
-   "land": "river-city"
+   "land": "river-city",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "湖南",
@@ -771,12 +1098,12 @@
    "le2020": 77.88,
    "eduYears2020": 9.88,
    "uniPer100k2020": 12239,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 38.6001,
+   "birthRate2024": 5.89,
+   "pop2024_wan": 6539,
+   "urbanRate2024": 62.07,
+   "incomeUrban2024": 51243,
+   "incomeRural2024": 22204,
    "u5": null,
    "cities": [
     "长沙",
@@ -807,7 +1134,9 @@
     ]
    },
    "region": null,
-   "land": "hills"
+   "land": "hills",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "广东",
@@ -816,11 +1145,11 @@
    "eduYears2020": 10.38,
    "uniPer100k2020": 15699,
    "births2024_wan": 113.3,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "birthRate2024": 8.89,
+   "pop2024_wan": 12780,
+   "urbanRate2024": 75.91,
+   "incomeUrban2024": 61629,
+   "incomeRural2024": 26729,
    "u5": null,
    "cities": [
     "广州",
@@ -852,7 +1181,9 @@
     ]
    },
    "region": null,
-   "land": "south-city"
+   "land": "south-city",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "广西",
@@ -860,12 +1191,12 @@
    "le2020": 78.06,
    "eduYears2020": 9.54,
    "uniPer100k2020": 10806,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 42.0174,
+   "birthRate2024": 8.37,
+   "pop2024_wan": 5013,
+   "urbanRate2024": 57.39,
+   "incomeUrban2024": 43044,
+   "incomeRural2024": 19954,
    "u5": null,
    "cities": [
     "南宁",
@@ -895,7 +1226,9 @@
     ]
    },
    "region": null,
-   "land": "karst"
+   "land": "karst",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "海南",
@@ -903,12 +1236,12 @@
    "le2020": 79.05,
    "eduYears2020": 10.1,
    "uniPer100k2020": 13919,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 9.7963,
+   "birthRate2024": 9.37,
+   "pop2024_wan": 1048,
+   "urbanRate2024": 63.08,
+   "incomeUrban2024": 44307,
+   "incomeRural2024": 22146,
    "u5": null,
    "cities": [
     "海口",
@@ -937,7 +1270,9 @@
     ]
    },
    "region": null,
-   "land": "tropical"
+   "land": "tropical",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "重庆",
@@ -945,12 +1280,12 @@
    "le2020": 78.56,
    "eduYears2020": 9.8,
    "uniPer100k2020": 15412,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 19.1111,
+   "birthRate2024": 5.99,
+   "pop2024_wan": 3190,
+   "urbanRate2024": 72.14,
+   "incomeUrban2024": 49778,
+   "incomeRural2024": 22221,
    "u5": null,
    "cities": [
     "渝中",
@@ -981,7 +1316,9 @@
     ]
    },
    "region": null,
-   "land": "mountain-city"
+   "land": "mountain-city",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "四川",
@@ -989,12 +1326,12 @@
    "le2020": 77.79,
    "eduYears2020": 9.24,
    "uniPer100k2020": 13267,
-   "births2024_wan": 53.6,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 53.6261,
+   "birthRate2024": 6.41,
+   "pop2024_wan": 8364,
+   "urbanRate2024": 60.1,
+   "incomeUrban2024": 47336,
+   "incomeRural2024": 21303,
    "u5": null,
    "cities": [
     "成都",
@@ -1025,7 +1362,9 @@
     ]
    },
    "region": null,
-   "land": "basin"
+   "land": "basin",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "贵州",
@@ -1033,12 +1372,12 @@
    "le2020": 75.2,
    "eduYears2020": 8.75,
    "uniPer100k2020": 10952,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 41.4833,
+   "birthRate2024": 10.74,
+   "pop2024_wan": 3860,
+   "urbanRate2024": 56.65,
+   "incomeUrban2024": 44558,
+   "incomeRural2024": 15856,
    "u5": null,
    "cities": [
     "贵阳",
@@ -1068,7 +1407,9 @@
     ]
    },
    "region": null,
-   "land": "karst"
+   "land": "karst",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "云南",
@@ -1076,12 +1417,12 @@
    "le2020": 74.02,
    "eduYears2020": 8.82,
    "uniPer100k2020": 11601,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 40.2037,
+   "birthRate2024": 8.62,
+   "pop2024_wan": 4655,
+   "urbanRate2024": 54.11,
+   "incomeUrban2024": 45312,
+   "incomeRural2024": 17450,
    "u5": null,
    "cities": [
     "昆明",
@@ -1112,7 +1453,9 @@
     ]
    },
    "region": null,
-   "land": "highland"
+   "land": "highland",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "西藏",
@@ -1120,12 +1463,12 @@
    "le2020": 72.19,
    "eduYears2020": 6.75,
    "uniPer100k2020": 11019,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 5.0972,
+   "birthRate2024": 13.87,
+   "pop2024_wan": 370,
+   "urbanRate2024": 39.68,
+   "incomeUrban2024": 55444,
+   "incomeRural2024": 21578,
    "u5": null,
    "cities": [
     "拉萨",
@@ -1154,7 +1497,9 @@
     ]
    },
    "region": null,
-   "land": "plateau"
+   "land": "plateau",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "陕西",
@@ -1162,12 +1507,12 @@
    "le2020": 77.8,
    "eduYears2020": 10.26,
    "uniPer100k2020": 18397,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 29.0904,
+   "birthRate2024": 7.36,
+   "pop2024_wan": 3953,
+   "urbanRate2024": 66.14,
+   "incomeUrban2024": 46821,
+   "incomeRural2024": 18199,
    "u5": null,
    "cities": [
     "西安",
@@ -1197,7 +1542,9 @@
     ]
    },
    "region": null,
-   "land": "loess"
+   "land": "loess",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "甘肃",
@@ -1205,12 +1552,12 @@
    "le2020": 75.64,
    "eduYears2020": 9.13,
    "uniPer100k2020": 14506,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 19.692,
+   "birthRate2024": 8.0,
+   "pop2024_wan": 2458,
+   "urbanRate2024": 56.83,
+   "incomeUrban2024": 41842,
+   "incomeRural2024": 14105,
    "u5": null,
    "cities": [
     "兰州",
@@ -1240,7 +1587,9 @@
     ]
    },
    "region": null,
-   "land": "desert"
+   "land": "desert",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "青海",
@@ -1248,12 +1597,12 @@
    "le2020": 73.96,
    "eduYears2020": 8.85,
    "uniPer100k2020": 14880,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 6.0003,
+   "birthRate2024": 10.11,
+   "pop2024_wan": 593,
+   "urbanRate2024": 63.86,
+   "incomeUrban2024": 42191,
+   "incomeRural2024": 16715,
    "u5": null,
    "cities": [
     "西宁",
@@ -1282,7 +1631,9 @@
     ]
    },
    "region": null,
-   "land": "plateau"
+   "land": "plateau",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "宁夏",
@@ -1290,12 +1641,12 @@
    "le2020": 76.58,
    "eduYears2020": 9.81,
    "uniPer100k2020": 17340,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 7.9971,
+   "birthRate2024": 10.97,
+   "pop2024_wan": 729,
+   "urbanRate2024": 68.22,
+   "incomeUrban2024": 44449,
+   "incomeRural2024": 19015,
    "u5": null,
    "cities": [
     "银川",
@@ -1323,7 +1674,9 @@
     ]
    },
    "region": null,
-   "land": "desert"
+   "land": "desert",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "name": "新疆",
@@ -1331,12 +1684,12 @@
    "le2020": 75.65,
    "eduYears2020": 10.11,
    "uniPer100k2020": 16536,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
-   "urbanRate2024": null,
-   "incomeUrban2024": null,
-   "incomeRural2024": null,
+   "births2024_wan": 24.5909,
+   "birthRate2024": 9.42,
+   "pop2024_wan": 2623,
+   "urbanRate2024": 60.36,
+   "incomeUrban2024": 42820,
+   "incomeRural2024": 19427,
    "u5": null,
    "cities": [
     "乌鲁木齐",
@@ -1367,7 +1720,9 @@
     ]
    },
    "region": null,
-   "land": "desert"
+   "land": "desert",
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "le2020": null,
@@ -1375,7 +1730,7 @@
    "uniPer100k2020": null,
    "births2024_wan": 3.6723,
    "birthRate2024": 4.9,
-   "pop2024_wan": 752.41,
+   "pop2024_wan": 750.06,
    "urbanRate2024": null,
    "incomeUrban2024": null,
    "incomeRural2024": null,
@@ -1383,8 +1738,8 @@
    "name": "香港",
    "full": "香港特别行政区",
    "kind": "sar",
-   "leMale2024": 82.8,
-   "leFemale2024": 88.4,
+   "leMale2024": 82.7,
+   "leFemale2024": 88.2,
    "cities": [
     "中西区",
     "湾仔",
@@ -1414,15 +1769,37 @@
     ]
    },
    "region": "hk",
-   "land": "south-city"
+   "land": "south-city",
+   "educationComparable": {
+    "value": 35.66,
+    "unit": "%",
+    "year": 2024,
+    "population": "15岁及以上",
+    "measure": "曾接受高等教育比例（男女非学位+学位课程比例相加）",
+    "notMeanYears": true
+   },
+   "incomeComparable": {
+    "value": 30000,
+    "currency": "HKD",
+    "period": "month",
+    "year": 2024,
+    "population": "家庭住户",
+    "measure": "全年家庭住户每月入息中位数；不是个人可支配收入"
+   },
+   "infantMortality": {
+    "value": 1.7,
+    "unit": "‰",
+    "year": 2024,
+    "definition": "每千名登记活产婴儿的婴儿死亡人数；不可替代u5"
+   }
   },
   {
    "le2020": null,
    "eduYears2020": null,
    "uniPer100k2020": null,
-   "births2024_wan": null,
-   "birthRate2024": null,
-   "pop2024_wan": null,
+   "births2024_wan": 0.3607,
+   "birthRate2024": 5.3,
+   "pop2024_wan": 68.83,
    "urbanRate2024": null,
    "incomeUrban2024": null,
    "incomeRural2024": null,
@@ -1454,7 +1831,32 @@
     ]
    },
    "region": "mo",
-   "land": "south-city"
+   "land": "south-city",
+   "le2024": 83.3,
+   "leMale2024": 80.4,
+   "leFemale2024": 86.1,
+   "educationComparable": {
+    "value": 29.9,
+    "unit": "%",
+    "year": 2021,
+    "population": "14岁及以上",
+    "measure": "高等专科与大学教育程度比例合计；不含文凭课程",
+    "notMeanYears": true
+   },
+   "incomeComparable": {
+    "value": 20500,
+    "currency": "MOP",
+    "period": "month",
+    "year": 2024,
+    "population": "本地就业居民",
+    "measure": "月工作收入中位数；不代表所有居民可支配收入"
+   },
+   "infantMortality": {
+    "value": 1.7,
+    "unit": "‰",
+    "year": 2024,
+    "definition": "婴儿死亡率；不可替代u5"
+   }
   },
   {
    "le2020": null,
@@ -1502,7 +1904,28 @@
     ]
    },
    "region": "tw",
-   "land": "tropical"
+   "land": "tropical",
+   "educationComparable": {
+    "value": 12.6,
+    "unit": "years",
+    "year": 2022,
+    "population": "25岁及以上（HDI定义）",
+    "measure": "平均就学年数；不是15岁及以上普查平均年限"
+   },
+   "infantMortality": {
+    "value": 3.5,
+    "unit": "‰",
+    "year": 2024,
+    "definition": "排除怀孕周数小于22周或出生体重小于500克的婴儿死亡率；不可替代u5"
+   },
+   "incomeComparable": {
+    "value": 419139,
+    "currency": "TWD",
+    "period": "year",
+    "year": 2024,
+    "population": "家庭收支调查全体家庭成员",
+    "measure": "平均每人可支配所得；不换算为人民币、不映射到大陆城乡收入字段"
+   }
   }
  ],
  "flavorNote": "每个地区 8 条：童年 3、少年 2、成年 2、老年 1。句首 U: 只给住在城里的人，R: 只给住在乡下的人，不标的都可以。只写地方，不写人。",

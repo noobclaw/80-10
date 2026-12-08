@@ -82,7 +82,7 @@ def china(countries):
         if not births:
             if p.get('kind'):skipped.append(p['name']);continue
             births=rest/len(mainland_unknown);fallbacks.setdefault(p['name'],[]).append('births (equal share of the unassigned national total, placeholder)')
-        a=dict(base);a.update(id='CN-'+p['name'],ko=p['name'],full=p['full'],cn=True,b=round(births*10000),pop=round((p.get('pop2024_wan') or births*150)))
+        a=dict(base);a.update(id='CN-'+p['name'],ko=p['name'],full=p['full'],cn=True,b=round(births*10000),pop=round((p.get('pop2024_wan') or births*150)*10))
         a['hukou']=not p.get('kind')
         le=p.get('le2024') or p.get('le2020')
         if p.get('leMale2024') and p.get('leFemale2024'):

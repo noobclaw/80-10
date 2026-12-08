@@ -417,7 +417,7 @@ const regionOf = s => (s.cn && !s.abroad ? birthArea(s).region : null);
 function summary(s) {
     const b = birthArea(s), here = area(s), gone = s.mode === 'result';
     const edu = s.flags.master ? '研究生' : s.education >= 3 ? '大学' : s.flags.vocational ? '职业学校' : s.schoolYears >= 12 ? '高中' : s.schoolYears >= 9 ? '初中' : s.schoolYears >= 6 ? '小学' : s.schoolYears > 0 ? `${s.schoolYears}年学` : '没上过学';
-    const jobs = [...new Set(s.history.slice().reverse().map(h => (/成为([^，。（]+?)[。，（]/.exec(h.text) || [])[1] || (/开始务农|回到地里/.test(h.text) ? '务农' : /进了外省的一家工厂/.test(h.text) ? '工厂工人' : null)).filter(Boolean))];
+    const jobs = Array.from(new Set(s.history.slice().reverse().map(h => (/成为([^，。（]+?)[。，（]/.exec(h.text) || [])[1] || (/开始务农|回到地里/.test(h.text) ? '务农' : /进了外省的一家工厂/.test(h.text) ? '工厂工人' : null)).filter(Boolean)));
     return {
         id: s.id, rules: RULES, game: s.game || 'world', name: s.name, sex: s.sex, born: b.id, bornName: b.ko, bornCity: s.flags.homeCity || null, urbanBirth: s.hukou ? s.hukou === '城镇' : null, hukou: s.hukou || null,
         year: s.year, age: s.age, alive: !gone, cause: s.cause || null, quintile: s.quintile, le: num(b.le, null), edu, schoolYears: s.schoolYears, jobs, lastJob: jobs[jobs.length - 1] || null,
