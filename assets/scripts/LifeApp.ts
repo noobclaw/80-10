@@ -80,9 +80,9 @@ export class OneLifeApp extends Component {
         this.button('珍藏 ›',x+165*k,18,98*k,38*k,()=>this.archive());
         this.button('◐  简体中文',m?480:1200,18,m?210:160,42*k,()=>this.info('画面与语言','当前优先对齐中文。浅色纸张、洋红印章与青绿统计为原站界面参照。'));
         const yy=m?125:78;
-        this.text('80亿',x,yy+30*k,left,m?215:155,m?192:168,palette.ink,this.body,true,true);
+        this.text('十四亿',x,yy+30*k,left,m?215:155,m?192:168,palette.ink,this.body,true,true);
         this.text('分之',x,yy+153*k,left*.7,m?215:155,m?192:168,palette.ink,this.body,true,true);
-        this.text('1',x+(m?360:330),yy+153*k,150,m?215:155,m?192:168,palette.red,this.body,true);
+        this.text('一',x+(m?390:345),yy+153*k,200,m?215:155,m?192:168,palette.red,this.body,true);
         const descY=m?650:460;
         this.text('就在此刻，每秒大约有四个婴儿诞生。你将成为其中一个，把仅此一次的人生走到最后。在哪里出生、成为谁的孩子，都无法选择。就像你当初一样。',x,descY,m?660:620,m?140:80,m?29:18,palette.muted);
         const countY=m?820:550;
@@ -110,8 +110,8 @@ export class OneLifeApp extends Component {
         this.button('◐  简体中文',400,15,290,86,()=>this.info('画面与语言','当前优先对齐简体中文。字体与真机显示仍需校对。'));
         this.button('十四亿分之一  重看 ›',x,455,280,70,()=>this.info('同一秒里的十段人生','此处展示本地模拟的平行人生，不连接原站在线用户。'));
         this.button('珍藏 ›',335,455,180,70,()=>this.archive());
-        this.text('80亿分之',x,635,550,130,105,palette.ink,this.body,true);
-        this.text('1',490,635,130,130,105,palette.red,this.body,true);
+        this.text('十四亿分之',x,635,535,130,105,palette.ink,this.body,true);
+        this.text('一',x+528,635,130,130,105,palette.red,this.body,true);
         const desc=this.text('就在此刻，每秒大约有四个婴儿诞生。你将成为其中一个，把仅此一次的人生走到最后。在哪里出生、成为谁的孩子，都无法选择。就像你当初一样。',x,794,w,215,29.5,palette.muted);desc.lineHeight=52;
         this.births=this.text(String(Math.floor(this.clock*4.2)),x,1040,180,80,58,palette.ink,this.body,true);
         this.deaths=this.text(String(Math.floor(this.clock*1.9)),370,1040,180,80,58,palette.ink,this.body,true);
