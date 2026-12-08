@@ -3,7 +3,7 @@
 // 所有随机都来自存档里的种子，读档重来得到同一结果。
 // 模型说明见 README「规则模型」；这里的公式是游戏规则，不是现实预测。
 
-exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
+exports.birthArea = exports.loadArchive = exports.load = exports.save = exports.endLife = exports.nextDecision = exports.advance = exports.choose = exports.focuses = exports.focusHints = exports.focusLabels = exports.phase = exports.log = exports.newPerson = exports.area = exports.random = exports.liveKey = exports.archiveKey = exports.clamp = exports.bindStorage = exports.expectedLife = exports.quintileShare = exports.sourceLabel = void 0;
 let storage;
 function bindStorage(adapter) { storage = adapter; }
 exports.bindStorage = bindStorage;
@@ -26,6 +26,8 @@ function weighted(s, weights) { const total = weights.reduce((n, w) => n + w, 0)
 // ---------- 数据 ----------
 const area = s => Data.countries.find(c => c.id === s.country) || Data.countries[0];
 exports.area = area;
+const birthArea = s => byId(s.born || s.country);
+exports.birthArea = birthArea;
 const byId = id => Data.countries.find(c => c.id === id) || Data.countries[0];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
@@ -68,7 +70,7 @@ const expectedLife = (c, sex) => lifeFromCurve(curveFor(c, sex));
 exports.expectedLife = expectedLife;
 const WEALTH_RISK = [1.22, 1.1, 1, .93, .87];
 // 健康系数沿用 0.1.0 的写法；乘上这个常数，是为了让平均寿命仍落在该地区的预期寿命附近（由 tools/check-engine.cjs 核对）。
-const HEALTH_NORM = 1.8;
+const HEALTH_NORM = 1.65;
 function yearlyRisk(s) { const h = curveFor(area(s), s.sex)[clamp(s.age - 1, 0, 115)]; return Math.min(.97, h * (s.age <= 5 ? 1 : clamp((110 - s.health) / 40, .4, 2.5) * HEALTH_NORM) * WEALTH_RISK[s.quintile - 1]); }
 function drawDeathAge(s, c, sex, from = 0) { const h = curveFor(c, sex); for (let a = from; a < h.length; a++) if (chance(s, h[a])) return a; return 115; }
 
@@ -97,9 +99,85 @@ const REFLECT = {
     70: ['七十岁，你怎么看这一路？', [['够了，我很知足', { relations: 3, happiness: 2 }, 'rest'], ['还有想见的人', { relations: 3, happiness: 2 }, 'family'], ['还有想弄明白的事', { knowledge: 2, happiness: 2 }, 'learn']]]
 };
 
+// ---------- 疾病 ----------
+// 病种、起病年龄和轻重是游戏规则。三大类（慢性病／传染病／伤害）之间的比例来自该地区的死因构成；缺数据时用声明的默认比例。
+// [编号, 名称, 类别, 最早年龄, 起病时健康下降, 不治疗时每年健康下降, 是否可致命, 只限性别]
+const ILLS = [
+    ['bp', '高血压', 'ncd', 35, 3, .5, 0], ['dm', '糖尿病', 'ncd', 35, 5, .7, 1], ['heart', '心脏病', 'ncd', 45, 10, 1, 1], ['stroke', '中风', 'ncd', 50, 14, 1, 1],
+    ['lung', '慢性肺病', 'ncd', 45, 7, .9, 1], ['kidney', '肾病', 'ncd', 40, 8, .9, 1], ['joint', '关节炎', 'ncd', 45, 4, .3, 0], ['mood', '抑郁症', 'ncd', 16, 4, .4, 0],
+    ['clung', '肺癌', 'ncd', 50, 14, 1.6, 1], ['cstom', '胃癌', 'ncd', 50, 13, 1.5, 1], ['cliver', '肝癌', 'ncd', 45, 14, 1.6, 1], ['cbreast', '乳腺癌', 'ncd', 40, 11, 1.2, 1, '女'], ['cpros', '前列腺癌', 'ncd', 60, 9, 1, 1, '男'],
+    ['dement', '失智症', 'ncd', 72, 8, 1.2, 1],
+    ['tb', '肺结核', 'com', 10, 10, 1.2, 1], ['malaria', '疟疾', 'com', 5, 8, 0, 1], ['hep', '肝炎', 'com', 15, 7, .6, 1], ['pneu', '肺炎', 'com', 5, 9, 0, 1], ['gut', '严重的肠道感染', 'com', 5, 7, 0, 1],
+    ['crash', '车祸受伤', 'inj', 12, 12, .2, 1], ['fall', '摔伤', 'inj', 12, 8, .2, 1], ['workinj', '干活时受伤', 'inj', 15, 9, .2, 1]
+];
+const causeMix = c => { const m = [num(c.dncd, 70), num(c.dcom, 20), num(c.dinj, 10)], t = m[0] + m[1] + m[2] || 1; return { ncd: m[0] / t, com: m[1] / t, inj: m[2] / t }; };
+function illness(s) {
+    const a = s.age, c = area(s), mix = causeMix(c);
+    for (const ill of s.ills) if (!ill.treated && ill.drain) s.health = clamp(s.health - ill.drain);
+    if (a < 5 || s.ills.length >= 5) return;
+    const base = clamp((a - 20) / 420 + (75 - s.health) / 500, .004, .2) * (s.war ? 1.5 : 1);
+    if (!chance(s, base)) return;
+    const young = a < 35, kind = ['ncd', 'com', 'inj'][weighted(s, [mix.ncd * (young ? .35 : 1), mix.com * (young ? 1.6 : 1), mix.inj * (young ? 1.8 : 1)])];
+    const pool = ILLS.filter(i => i[2] === kind && a >= i[3] && (!i[7] || i[7] === s.sex) && !s.ills.some(x => x.id === i[0]));
+    if (!pool.length) return;
+    const [id, name, , , hit, drain] = pick(s, pool);
+    s.health = clamp(s.health - hit);
+    const ill = { id, name, kind, since: a, drain, treated: false };
+    s.ills.push(ill);
+    const share = Math.round(mix[kind] * 100), label = { ncd: '慢性病', com: '传染病和母婴疾病', inj: '伤害' }[kind];
+    if (drain && s.ills.filter(x => x.asked).length < 3) { ill.asked = true; offer(s, 'ill-' + id, kind === 'inj' ? name : `查出了${name}`, (kind === 'inj' ? '伤得不轻，要养很久。' : '医生说，这个病要长期治。') + fact(`该地区约${share}%的死亡来自${label}`), [option('花钱好好治', { health: 10, focus: 'health' }, '要一笔钱', 'health', 'treat'), option('先改善作息', { health: 4, focus: 'balance' }, '不治的话身体会一年年变差', 'rest', 'endure')]); }
+    else log(s, (kind === 'inj' ? `你${name}，养了很久才好。` : `你得了${name}。`) + fact(`该地区约${share}%的死亡来自${label}`));
+}
+function causeOfDeath(s) {
+    if (s.age <= 5) return '幼年疾病';
+    if (s.flags.warDeath) return '战乱';
+    const deadly = s.ills.filter(i => (ILLS.find(x => x[0] === i.id) || [])[6]);
+    if (deadly.length && chance(s, .8)) { const i = deadly[weighted(s, deadly.map(x => (x.treated ? 1 : 2.5) * (x.kind === 'inj' ? .1 : 1)))]; return i.kind === 'inj' ? '旧伤的并发症' : i.name; }
+    if (s.age >= 88) return '年老体衰';
+    const mix = causeMix(area(s));
+    return ['突发的心脏病', '急性感染', '一场意外'][weighted(s, [mix.ncd, mix.com, mix.inj * (s.age < 45 ? 2.5 : 1)])];
+}
+
+// ---------- 战乱与迁移 ----------
+// conf：该地区的冲突强度（0到1），由战斗死亡人数和难民人数相对人口算出；没有数据就不会发生战乱。
+// mig：每千人每年的净迁移（负数为净流出）；没有数据就不会出现出国的机会。
+function war(s) {
+    const c = area(s), a = s.age, conf = clamp(num(c.conf, 0), 0, 1);
+    if (!s.war) {
+        if (conf > 0 && !s.refugee && chance(s, conf * .07)) { s.war = { since: a }; s.happiness = clamp(s.happiness - 10); log(s, `战火烧到了你住的地方。` + fact('该地区近年有武装冲突的伤亡或难民记录'), true); if (a >= 12) offer(s, 'flee' + a, '走还是留', '很多人开始往外逃。', [option('带上能带的东西离开', { relations: -6, happiness: -4 }, '成为难民', 'family', 'flee'), option('留下来', { happiness: -3 }, '日子会很难', 'work')], true); }
+        return;
+    }
+    s.health = clamp(s.health - 2); s.happiness = clamp(s.happiness - 3);
+    if (s.inSchool && chance(s, .5)) { s.inSchool = false; s.schoolPlan = s.schoolYears; s.job = s.age < 15 ? '在家帮忙' : '待业'; log(s, '学校关了门，你的学业停在了这里。'); }
+    if (s.jobKind && s.jobKind !== 'farm' && chance(s, .3)) { s.jobKind = null; s.job = '待业'; s.income = 0; log(s, '打仗以后，你的工作没了。'); }
+    if (s.sex === '男' && a >= 18 && a <= 40 && !s.flags.served && chance(s, .2)) { s.flags.served = true; s.health = clamp(s.health - 8); log(s, '你被征去当兵，过了两年才回来。', true); }
+    if (chance(s, .25)) { s.war = null; s.happiness = clamp(s.happiness + 6); log(s, '仗终于打完了。'); }
+}
+function richer(s, factor) { const here = ppp(s), list = Data.countries.filter(c => c.id !== s.country && num(c.ppp, 0) > here * factor); return list.length ? list[weighted(s, list.map(c => Math.sqrt(num(c.pop, 1))))] : null; }
+function moveTo(s, dest, text) {
+    if (!s.born) s.born = s.country;
+    s.country = dest.id; s.abroad = s.age; s.urban = true; s.war = null; s.city = cityOf(s, dest);
+    if (s.jobKind) { const down = { pro: 'tech', tech: 'clerk', clerk: 'service', craft: 'manual', farm: 'manual' }[s.jobKind] || s.jobKind; startJob(s, down); } else if (s.age >= 15 && !s.retired) s.job = '待业';
+    log(s, `${text}${dest.ko}${s.city}。`, true);
+}
+function migrate(s) {
+    const a = s.age, c = area(s);
+    if (s.refugee && a >= s.refugee + 1 && chance(s, .3)) {
+        const dest = richer(s, 1.2);
+        if (dest && chance(s, .5)) offer(s, 'resettle' + a, '有一个去别国安置的名额', `可以去${dest.ko}，从头开始。`, [option('去', { relations: -3, happiness: 4 }, '', 'work', 'resettle'), option('等着回家', { happiness: -2 }, '', 'family', 'goHome')], true), s.flags.dest = dest.id;
+        else if (!area(s).conf || chance(s, .5)) ACTS.goHome(s);
+        return;
+    }
+    if (!s.abroad && !s.refugee && a >= 18 && a <= 45 && !s.flags.noAbroad && chance(s, clamp(-num(c.mig, 0) / 1000 * 4, 0, .03))) {
+        const dest = richer(s, 1.5);
+        if (dest) { s.flags.dest = dest.id; offer(s, 'abroad', '有机会去国外', `有人能带你去${dest.ko}。挣得多，但要离开这里的一切。`, [option('出国', { relations: -8, happiness: 2 }, '在那边从低一级的工作做起', 'work', 'abroad'), option('留下', { relations: 2 }, '', 'family', 'stayHome')]); }
+    }
+    if (s.abroad && !s.flags.citizen && a - s.abroad >= 8 && chance(s, .2)) { s.flags.citizen = true; s.happiness = clamp(s.happiness + 4); log(s, `你入了${area(s).ko}的国籍。`); }
+}
+
 // ---------- 出生 ----------
 function newPerson(options = {}) {
-    const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, history: [], decisions: [], queue: [], pending: null, halt: false, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
+    const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
     const field = options.draw === 'pop' ? 'pop' : 'b';
     let roll = random(s) * Data.countries.reduce((n, c) => n + c[field], 0), c = Data.countries[Data.countries.length - 1];
     for (const entry of Data.countries) { roll -= entry[field]; if (roll <= 0) { c = entry; break; } }
@@ -108,7 +186,7 @@ function newPerson(options = {}) {
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
     s.urban = random(s) * 100 < num(c.urb, 50);
-    s.city = s.urban ? pick(s, String((Data.cities && Data.cities[c.id]) || c.ko).split(',')) : '乡村';
+    s.city = s.urban ? cityOf(s, c) : '乡村';
     s.name = pick(s, fullNames[c.id] || anyNames);
     s.temper = pick(s, Object.keys(TEMPERS));
     s.wealth = quintileShare(c.gi)[s.quintile - 1];
@@ -133,7 +211,7 @@ function log(s, text, big = false) { s.history.unshift({ age: s.age, text, star:
 exports.log = log;
 
 // ---------- 阶段与重心 ----------
-function stage(s) { return s.age < 6 ? 'baby' : s.inSchool ? (s.education >= 3 ? 'uni' : 'school') : s.age < 15 ? 'kid' : s.retired ? 'elder' : s.jobKind ? 'adult' : 'idle'; }
+function stage(s) { return s.age < 6 ? 'baby' : s.refugee ? (s.age < 15 ? 'kid' : 'idle') : s.inSchool ? (s.education >= 3 ? 'uni' : 'school') : s.age < 15 ? 'kid' : s.retired ? 'elder' : s.jobKind ? 'adult' : 'idle'; }
 const PHASES = { baby: '童年', school: '求学', uni: '大学生活', kid: '没上学的童年', elder: '退休生活', adult: '成年生活', idle: '寻找工作' };
 function phase(s) { return PHASES[stage(s)]; }
 exports.phase = phase;
@@ -182,7 +260,13 @@ function firstJob(s) {
     if (s.education === 2) return chance(s, .25 + (s.flags.prep ? .2 : 0)) ? 'clerk' : chance(s, .45) ? 'craft' : 'service';
     return chance(s, .55) ? 'manual' : 'service';
 }
+const cityOf = (s, c) => { const list = String((Data.cities && Data.cities[c.id]) || '').split(',').filter(Boolean); return list.length ? pick(s, list) : '城里'; };
 const ACTS = {
+    flee(s) { s.refugee = s.age; s.war = null; s.inSchool = false; s.jobKind = null; s.income = 0; s.job = s.age < 15 ? '在家帮忙' : '待业'; s.assets = Math.round(Math.min(s.assets, s.assets * .3)); s.flags.homeCity = s.city; s.city = '难民营'; log(s, '你离开了家，住进了难民营。', true); },
+    resettle(s) { const dest = byId(s.flags.dest); s.refugee = null; moveTo(s, dest, '你被安置到了'); },
+    goHome(s) { s.refugee = null; s.city = s.flags.homeCity || s.city; s.happiness = clamp(s.happiness + 5); log(s, '你回到了原来住的地方，很多东西已经不在了。', true); },
+    abroad(s) { moveTo(s, byId(s.flags.dest), '你搬到了'); },
+    stayHome(s) { s.flags.noAbroad = true; },
     stay(s) { s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 3); s.assets -= Math.round(ppp(s) * .08); },
     leave(s) { leaveSchool(s, '你离开了学校'); },
     apply(s) {
@@ -193,10 +277,10 @@ const ACTS = {
     },
     retake(s) { s.flags.retook = true; s.flags.retakeAt = s.age + 1; s.inSchool = false; s.job = '备考'; },
     trade(s) { s.knowledge = clamp(s.knowledge + 3); s.flags.prep = true; leaveSchool(s, '你去学了一门手艺'); },
-    partner(s) { s.partner = '伴侣'; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
+    partner(s) { if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
     child(s) { addChild(s); },
-    city(s) { s.urban = true; s.city = pick(s, String((Data.cities && Data.cities[s.country]) || area(s).ko).split(',')); if (s.jobKind === 'farm') startJob(s, chance(s, .6) ? 'manual' : 'service'); else s.income = Math.round(s.income * 1.2); },
-    treat(s) { s.assets -= 500; },
+    city(s) { s.urban = true; s.city = cityOf(s, area(s)); if (s.jobKind === 'farm') startJob(s, chance(s, .6) ? 'manual' : 'service'); else s.income = Math.round(s.income * 1.2); },
+    treat(s) { s.assets -= 500; const ill = s.ills[s.ills.length - 1]; if (ill) ill.treated = true; },
     endure(s) { },
     switchJob(s) { const up = { farm: 'manual', manual: 'craft', service: 'clerk', clerk: 'tech', craft: 'tech', tech: 'pro' }[s.jobKind]; if (up && chance(s, .3 + s.knowledge / 200)) { startJob(s, up); log(s, `你换了工作，${jobText(up)}。`); } else { s.income = Math.round(s.income * .9); log(s, '新工作不如预想，收入反而少了一些。'); } },
     wait(s) { s.flags.kidWait = s.age + 3; },
@@ -251,7 +335,7 @@ function childhood(s) {
 }
 function work(s) {
     const c = area(s), a = s.age;
-    if (s.retired || s.inSchool || a < 15) return;
+    if (s.retired || s.inSchool || a < 15 || s.refugee) return;
     if (!s.jobKind && a >= 65) { s.retired = true; s.job = '退休'; return; }
     if (!s.jobKind) {
         if (s.job === '备考') return;
@@ -272,9 +356,9 @@ function family(s) {
         log(s, `你的${who}去世了。`, true);
         if (s.flags.lostm && s.flags.lostf && a >= 18) { const left = Math.round(ppp(s) * s.wealth * .5); s.assets += left; if (left > 0) log(s, '父母留下的东西分到了你手里。'); }
     }
-    if (!s.partner && a >= 18 && a <= 48 && !s.flags.single && a >= (s.flags.meetWait || 0) && chance(s, clamp(.09 + s.relations / 450, .06, .3))) offer(s, 'meet' + a, '遇见一个人', '和这个人待在一起，时间过得很快。', [option('走近一些', { relations: 8, happiness: 7 }, '', 'family', 'partner', 2), option('先顾好自己', { knowledge: 3 }, '', 'work', 'solo')], true);
-    if (s.partner && a === s.partnerDies) { s.partner = null; s.flags.single = true; s.happiness = clamp(s.happiness - 12); s.relations = clamp(s.relations - 6); log(s, '你的伴侣去世了。', true); }
-    if (s.partner && a < 55 && s.relations < 28 && chance(s, .06)) { s.partner = null; s.happiness = clamp(s.happiness - 6); log(s, '你和伴侣分开了。', true); }
+    if (!s.partner && !s.refugee && a >= 18 && a <= (s.flags.hadPartner ? 72 : 48) && a >= (s.flags.meetWait || 0) && chance(s, clamp(.09 + s.relations / 450, .06, .3) * (s.flags.hadPartner ? .45 : 1))) offer(s, 'meet' + a, s.flags.hadPartner ? '又遇见一个人' : '遇见一个人', s.flags.hadPartner ? '你没想过还会再有这样的心情。' : '和这个人待在一起，时间过得很快。', [option('走近一些', { relations: 8, happiness: 7 }, '', 'family', 'partner', 2), option('先顾好自己', { knowledge: 3 }, '', 'work', 'solo')], true);
+    if (s.partner && a === s.partnerDies) { s.partner = null; s.flags.meetWait = a + 3; s.happiness = clamp(s.happiness - 12); s.relations = clamp(s.relations - 6); log(s, '你的伴侣去世了。', true); }
+    if (s.partner && a < 55 && s.relations < 28 && chance(s, .06)) { s.partner = null; s.flags.meetWait = a + 2; s.happiness = clamp(s.happiness - 6); log(s, '你和伴侣分开了。', true); }
     if (s.partner && a >= 18 && a <= 42 && s.kids.length < s.wantKids && a >= (s.flags.kidWait || 0) && chance(s, .42)) { if (!s.kids.length) offer(s, 'child', '要不要孩子', '你们开始认真谈这件事。', [option('要一个孩子', {}, '', 'family', 'child', 2), option('再等等', { relations: 3 }, '', 'work', 'wait')], true); else addChild(s); }
     for (const kid of s.kids) {
         if (kid.alive && kid.dies === a) { kid.alive = false; s.children = s.kids.filter(k => k.alive).length; s.happiness = clamp(s.happiness - 18); log(s, '你的一个孩子夭折了。' + fact(`该地区每千名儿童约${Math.round(num(c.u5, 30))}人活不到5岁`), true); }
@@ -282,9 +366,7 @@ function family(s) {
     }
 }
 function body(s) {
-    const a = s.age;
-    if (a >= 35 && !s.flags.ill && chance(s, clamp((a - 30) / 900 + (70 - s.health) / 600, .002, .12))) { s.flags.ill = true; s.health = clamp(s.health - 8); offer(s, 'ill', '身体出了问题', '医生说，这个病要长期治。', [option('花钱好好治', { health: 10, focus: 'health' }, '要一笔钱', 'health', 'treat'), option('先改善作息', { health: 4, focus: 'balance' }, '', 'rest', 'endure')]); }
-    if (a >= 15 && chance(s, .006)) { s.health = clamp(s.health - 10); log(s, pick(s, ['你出了一次事故，养了很久才好。', '一次受伤让你落下了老毛病。'])); }
+    illness(s);
 }
 function peersTick(s) {
     for (const p of s.peers) {
@@ -315,12 +397,14 @@ function completeYear(s) {
     ['health', 'happiness', 'knowledge', 'relations'].forEach((k, i) => s[k] = clamp(s[k] + fx[i] + (random(s) - .5) * 2 - (k === 'health' && s.age > 50 ? .7 : 0)));
     if (s.focus === 'parttime') s.assets += Math.round(ppp(s) * .05);
     if (s.age >= 18 && s.income > 0) { const gain = s.income * (s.focus === 'work' ? 1.06 : 1.02); s.income = Math.round(gain); s.assets = Math.round(s.assets + gain * .18 - (s.children ? gain * .04 : 0)); }
-    if (random(s) < yearlyRisk(s) || s.age >= 115) { endLife(s); return; }
+    if (random(s) < yearlyRisk(s) * (s.war ? 1.6 : 1) || s.age >= 115) { if (s.war && chance(s, .4)) s.flags.warDeath = true; endLife(s); return; }
     if (s.age < 15) childhood(s);
     schooling(s);
     work(s);
     family(s);
     body(s);
+    war(s);
+    migrate(s);
     if (REFLECT[s.age]) { const [q, opts] = REFLECT[s.age]; offer(s, 'reflect' + s.age, `${s.age}岁，停一停`, q, opts.map(o => option(o[0], o[1], '', o[2]))); }
     if (s.age > 5 && chance(s, .42)) daily(s);
     peersTick(s);
@@ -343,7 +427,8 @@ function nextDecision(s) {
 exports.nextDecision = nextDecision;
 function endLife(s) {
     s.mode = 'result'; s.alive = false; s.pending = null; s.queue = [];
-    log(s, `你在${s.age}岁时离开了这个世界。` + fact(`该地区出生时预期寿命约${num(area(s).le, 72)}岁`));
+    s.cause = causeOfDeath(s);
+    log(s, `你在${s.age}岁时因${s.cause}离开了这个世界。` + fact(`该地区出生时预期寿命约${num(area(s).le, 72)}岁`));
     const records = loadArchive();
     if (!records.some(p => p.id === s.id)) { records.unshift(JSON.parse(JSON.stringify(s))); try { storage.setItem(exports.archiveKey, JSON.stringify(records.slice(0, 50))); } catch { /* 存储已满时只保留当前这一生 */ } }
     save(s);

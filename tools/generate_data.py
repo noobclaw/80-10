@@ -4,7 +4,8 @@ import argparse,json,math,urllib.request,datetime
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 FIELDS={'b_rate':'SP.DYN.CBRT.IN','population':'SP.POP.TOTL','le':'SP.DYN.LE00.IN','female':'SP.DYN.LE00.FE.IN','male':'SP.DYN.LE00.MA.IN','u5':'SH.DYN.MORT','ppp':'NY.GDP.PCAP.PP.CD','gi':'SI.POV.GINI','urb':'SP.URB.TOTL.IN.ZS','agr':'SL.AGR.EMPL.ZS','ter':'SE.TER.ENRR','tfr':'SP.DYN.TFRT.IN'}
-OPTIONAL={'eys':'SE.SCH.LIFE','uem':'SL.UEM.TOTL.ZS','imm':'SH.IMM.IDPT','clab':'SL.TLF.0714.ZS','srb':'SP.POP.BRTH.MF'}
+OPTIONAL={'eys':'SE.SCH.LIFE','uem':'SL.UEM.TOTL.ZS','imm':'SH.IMM.IDPT','clab':'SL.TLF.0714.ZS','srb':'SP.POP.BRTH.MF','dcom':'SH.DTH.COMM.ZS','dncd':'SH.DTH.NCOM.ZS','dinj':'SH.DTH.INJR.ZS','btl':'VC.BTL.DETH','refo':'SM.POP.REFG.OR','netm':'SM.POP.NETM'}
+PLACES=json.loads((ROOT/'tools/places-zh.json').read_text())
 def fetch(url,cache,name):
     data=json.load(urllib.request.urlopen(url,timeout=45))
     cache.mkdir(exist_ok=True,parents=True);(cache/name).write_text(json.dumps(data))
@@ -48,12 +49,19 @@ def worldbank(cache):
         assumptions[code]={k:value for k,value in defaults.items() if k not in v}
         for k,value in defaults.items():v.setdefault(k,value)
         gap=max(0,v.get('female',v['le'])-v.get('male',v['le']))
-        countries.append(dict(id=code,ko=m['name'],b=round(v['b_rate']*v['population']/1000),pop=round(v['population']/1000),le=round(v['le'],2),gap=round(gap,2),u5=v['u5'],ppp=round(v['ppp']),gi=v['gi']/100,urb=v['urb'],agr=v['agr'],ter=v['ter'],tfr=v['tfr'],eys=round(v.get('eys',12),1),wh=6,**{k:round(v[k],3) for k in ('uem','imm','clab','srb') if k in v}))
-        cities[code]=m.get('capitalCity') or m['name']
+        countries.append(dict(id=code,ko=m['name'],b=round(v['b_rate']*v['population']/1000),pop=round(v['population']/1000),le=round(v['le'],2),gap=round(gap,2),u5=v['u5'],ppp=round(v['ppp']),gi=v['gi']/100,urb=v['urb'],agr=v['agr'],ter=v['ter'],tfr=v['tfr'],eys=round(v.get('eys',12),1),wh=6,**{k:round(v[k],3) for k in ('uem','imm','clab','srb','dcom','dncd','dinj') if k in v}))
+        entry=countries[-1];pop=v['population']
+        # Conflict level 0..1 (game rule): battle deaths per 100,000 people and refugees who left as a share of the population.
+        if 'btl' in v or 'refo' in v:entry['conf']=round(min(1,v.get('btl',0)/pop*100000/40+v.get('refo',0)/pop*6),3)
+        # Net migration per 1,000 people per year; negative means more people leave than arrive.
+        if 'netm' in v:entry['mig']=round(v['netm']/pop*1000,2)
+        entry['en']=m['name'];entry['ko']=PLACES['names'].get(code,m['name'])
+        # Chinese city names come from tools/places-zh.json; an area without an entry shows the generic "城里".
+        cities[code]=PLACES['cities'].get(code,'')
     countries.sort(key=lambda c:c['b'],reverse=True)
     if len(countries)<20:raise ValueError('Too few complete country records')
     countries=countries[:177];cities={c['id']:cities[c['id']] for c in countries}
-    info={'kind':'worldbank','attribution':'World Bank WDI · 各指标采用最近非空年度','sources':[meta_url,source_url],'retrieved':datetime.datetime.now(datetime.timezone.utc).isoformat(),'indicatorYears':{c['id']:years[c['id']] for c in countries},'assumptions':{'missingIndicators':assumptions,'eysDefault':12,'wh':6,'optionalSeries':OPTIONAL,'optionalFailed':optional_missing},'license':'World Bank data terms / CC BY 4.0 where applicable; review each indicator metadata'}
+    info={'kind':'worldbank','attribution':'World Bank WDI · 各指标采用最近非空年度','sources':[meta_url,source_url],'retrieved':datetime.datetime.now(datetime.timezone.utc).isoformat(),'indicatorYears':{c['id']:years[c['id']] for c in countries},'assumptions':{'missingIndicators':assumptions,'eysDefault':12,'wh':6,'optionalSeries':OPTIONAL,'untranslatedNames':[c['id'] for c in countries if c['id'] not in PLACES['names']],'optionalFailed':optional_missing},'license':'World Bank data terms / CC BY 4.0 where applicable; review each indicator metadata'}
     return countries,cities,info
 
 def main():
