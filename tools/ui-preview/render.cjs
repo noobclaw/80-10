@@ -10,6 +10,7 @@ try { cp.execFileSync('tsc', ['--ignoreConfig', '--target', 'es2020', '--module'
 const cc = require('./cc-stub.cjs'); cc.__assets = path.join(root, 'assets/resources');
 const load = Module._load; Module._load = function (req, ...r) { if (req === 'cc') return cc; if (req === 'cc/env') return { DEBUG: false }; return load.call(this, req, ...r); };
 const Net = require(path.join(work, 'Net.js')), E = require(path.join(work, 'Engine.js'));
+const Ads = require(path.join(work, 'Ads.js')); Ads.setTest(true);   // 预览里当作广告位已开通，才能看到带 ▶ 的按钮
 const { OneLifeApp } = require(path.join(work, 'LifeApp.js'));
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const rgba = c => `rgb(${c.r},${c.g},${c.b})` + (c.a < 255 ? `" fill-opacity="${(c.a / 255).toFixed(2)}` : '');
@@ -50,7 +51,7 @@ const tap = (app, label) => { const hit = []; const walk = n => { const l = n.ge
         tap(app, '众生'); await wait(); shot(app, tag + '-6-others', false);
         tap(app, sample[1].name); await wait(); await wait(); shot(app, tag + '-7-guest', true);
         app = boot(w, h); app.options.mode = 'china'; app.beginBirth(); shot(app, tag + '-2-birth', true);
-        const s = app.s; if (s) { s.mode = 'life'; for (let k = 0; k < 30 && s.mode === 'life' && s.age < 24; k++) { E.nextDecision(s); if (s.pending && s.age < 24) E.choose(s, 0); } app.show('life'); shot(app, tag + '-3-life', true); shot(app, tag + '-3-life-fold', false);
+        const s = app.s; if (s) { s.mode = 'life'; for (let k = 0; k < 30 && s.mode === 'life' && s.age < 24; k++) { E.nextDecision(s); if (s.pending && s.age < 24) E.choose(s, 0); } app.show('life'); if (s.pending) { tap(app, s.pending.choices[0].label); for (let k = 0; k < 30 && s === app.s && s.mode === 'life' && !s.pending; k++) E.nextDecision(s); app.show('life'); } shot(app, tag + '-3-life', true); shot(app, tag + '-3-life-fold', false);
             for (let k = 0; k < 400 && s.mode === 'life'; k++) { E.nextDecision(s); if (s.pending) E.choose(s, 0); } app.show('result'); shot(app, tag + '-5-result', true); }
     }
     console.log(JSON.stringify(report, null, 1)); fs.rmSync(work, { recursive: true, force: true });
