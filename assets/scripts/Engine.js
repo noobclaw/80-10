@@ -428,6 +428,29 @@ function summary(s) {
     };
 }
 exports.summary = summary;
+// 人生馆：这段人生留下的东西、重要的时刻、最后的时刻、每一年的幸福。全部由规则从这一生的经历里挑出来。
+function memorial(s) {
+    const m = summary(s), jobs = m.jobs.join('、'), things = [], add = (name, note) => { if (things.length < 8) things.push({ name, note }); };
+    if (m.schoolYears >= 9) add(/大学|研究生|本科|大专/.test(String(m.edu)) ? '录取通知书' : '毕业证书', `读了${m.schoolYears}年书`);
+    if (m.leftBehind) add('父母寄回来的信', '小时候父母在外地打工');
+    if (/务农/.test(jobs)) add('一把旧锄头', '种过地');
+    if (/工厂/.test(jobs)) add('厂牌', '在流水线上站过');
+    if (/手艺|技术|工匠|建筑|司机/.test(jobs)) add('工具箱', '靠手上的本事吃饭');
+    if (/办公室|专业|教师|医|公务/.test(jobs)) add('工牌', '在办公室里待过很多年');
+    if (m.served) add('旧军装', '被征去当过兵');
+    if (m.partnered) add('结婚照', m.remarried ? '后来又有了一位伴侣' : '和一个人过了很多年');
+    if (m.kids > 0) add('全家福', `养育了${m.kids}个孩子`);
+    if (m.grandchildren > 0) add('孙辈画的画', `见到了${m.grandchildren}个孙辈`);
+    if (m.house) add('房门钥匙', '有过一处自己的房子');
+    if (m.moved) add('护照', `后来去了${m.moved}`); else if (m.migrant) add('一张旧车票', '离开家乡去过外省');
+    if (m.refugee) add('难民登记卡', '在难民营里住过');
+    if (m.ills.length) add('药盒', `和${m.ills[0]}相处过`);
+    if (m.age >= 60) add('老花镜', '活到了要戴它的年纪');
+    if (!things.length) add(m.age < 6 ? '一双小鞋' : '一个旧书包', m.age < 6 ? '还没来得及长大' : '走得太早');
+    const asc = s.history.slice().reverse(), big = asc.filter(h => h.big), moments = (big.length > 10 ? big.filter((h, i) => i % Math.ceil(big.length / 10) === 0) : big).slice(0, 10).map(h => ({ age: h.age, text: h.text }));
+    return { things, moments, last: s.history.slice(0, 3).reverse().map(h => ({ age: h.age, text: h.text })), years: (s.years || []).slice(0, 120) };
+}
+exports.memorial = memorial;
 const WEALTH_SHORT = ['最穷的那五分之一', '偏穷的', '中等的', '偏宽裕的', '最宽裕的那五分之一'];
 // 生平：lines 是给结局卡用的三到五句；paragraphs 是结局页的完整版；compare 是与出生地预期寿命的对照。
 function biography(s) {
@@ -606,6 +629,7 @@ function daily(s) {
     used.push(i); log(s, pool[i]);
 }
 function completeYear(s) {
+    (s.years || (s.years = [])).push(Math.round(s.happiness));   // 每年的幸福，人生馆里画成一排小柱子；不参与任何随机
     FACT_CN = !!area(s).cn;
     // 记下这一年结束时的重心和是否自动：重演一生时照着走。
     if (s.replaying) { const f = s.replaying.f, a = s.replaying.a; if (f.length && f[0][0] === s.age) s.focus = f.shift()[1]; if (a.length && a[0][0] === s.age) s.auto = !!a.shift()[1]; }

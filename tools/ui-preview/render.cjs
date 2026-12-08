@@ -50,7 +50,7 @@ const tap = (app, label) => { const hit = []; const walk = n => { const l = n.ge
         let app = boot(w, h); shot(app, tag + '-1-home', true); shot(app, tag + '-1-home-fold', false);
         tap(app, '众生'); await wait(); shot(app, tag + '-6-others', false);
         tap(app, sample[1].name); await wait(); await wait(); shot(app, tag + '-7-guest', true);
-        app = boot(w, h); app.options.mode = 'china'; app.beginBirth(); shot(app, tag + '-2-birth', true);
+        app = boot(w, h); app.beginBirth(); shot(app, tag + '-2-where', false); tap(app, '中国 · 14亿人之一'); shot(app, tag + '-2-birth', true);
         const s = app.s; if (s) { s.mode = 'life'; for (let k = 0; k < 30 && s.mode === 'life' && s.age < 24; k++) { E.nextDecision(s); if (s.pending && s.age < 24) E.choose(s, 0); } app.show('life'); if (s.pending) { tap(app, s.pending.choices[0].label); for (let k = 0; k < 30 && s === app.s && s.mode === 'life' && !s.pending; k++) E.nextDecision(s); app.show('life'); } shot(app, tag + '-3-life', true); shot(app, tag + '-3-life-fold', false);
             for (let k = 0; k < 400 && s.mode === 'life'; k++) { E.nextDecision(s); if (s.pending) E.choose(s, 0); } app.show('result'); shot(app, tag + '-5-result', true); }
     }
