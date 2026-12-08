@@ -4,7 +4,7 @@ import { DEBUG } from 'cc/env';
 import Data from './Data.js';
 const {countries,dataInfo}=Data;
 import Engine from './Engine.js';
-const {bindStorage,newPerson,area,phase,focuses,focusLabels,advance,nextDecision,choose,save,load,loadArchive,log}=Engine;
+const {bindStorage,newPerson,area,phase,focuses,focusLabels,focusHints,advance,nextDecision,choose,save,load,loadArchive,log}=Engine;
 const {ccclass}=_decorator;
 const palette={paper:'#EBF0ED',card:'#F7FAF8',ink:'#13212A',muted:'#5F6E72',rule:'#C7D2CE',faint:'#DCE4E1',red:'#8C1D3C',teal:'#0F6E68',gold:'#9C7020'};
 const color=(s:string)=>new Color().fromHEX(s);
@@ -222,7 +222,7 @@ export class OneLifeApp extends Component {
         this.text('净资产　'+this.money(s.assets)+'\n年收入　'+this.money(s.income),x+20,y+280,w-40,90,21,palette.muted);
     }
     private scene(x:number,y:number,w:number):void{this.box(x,y,w,220);this.pixelScene(x,y,w,170,this.s.age);this.text(area(this.s).ko+this.s.city+' · 与家人一起生活',x+16,y+180,w-32,35,18);}
-    private focus(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,this.mobile?360:240);this.text('今年的重心',x+20,y+16,w-40,45,26,palette.ink,this.body,false,true);this.text(phase(s)+' · '+s.city+' · '+area(s).ko,x+20,y+70,w-40,40,18,palette.muted);
+    private focus(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,this.mobile?360:240);this.text('今年的重心',x+20,y+16,w-40,45,26,palette.ink,this.body,false,true);this.text(phase(s)+' · '+s.city+' · '+area(s).ko+(focuses(s).length&&focusHints[s.focus]?' · '+focusHints[s.focus]:''),x+20,y+70,w-40,40,18,palette.muted);
         const fs=focuses(s);if(!fs.length)this.text('还是个婴儿，正由父母抚养。童年的点滴会慢慢累积；从六岁起，可以选择每一年的重心。此时可以用8×速度快转。',x+20,y+120,w-40,200,this.mobile?24:20,palette.muted);
         else fs.forEach((f,i)=>{const col=i%3,row=Math.floor(i/3),bw=(w-56)/3;this.button(focusLabels[f],x+16+col*(bw+10),y+125+row*72,bw,60,()=>{s.focus=f;save(s);this.life();},f===s.focus);});
     }
@@ -230,7 +230,7 @@ export class OneLifeApp extends Component {
         this.s.history.slice(0,this.mobile?4:7).forEach((e:any,i:number)=>{const yy=y+125+i*100;this.text(e.age+'岁',x+20,yy,65,35,17,palette.muted);this.text(e.text,x+95,yy,w-115,90,20,palette.ink,this.body,false,i===0);});
     }
     private family(x:number,y:number,w:number):void{const s=this.s;this.box(x,y,w,260);this.text('家人与生活',x+20,y+20,w-40,45,26,palette.ink,this.body,false,true);this.text('母亲       '+(s.mother+s.age)+'岁\n父亲       '+(s.father+s.age)+'岁\n兄弟姐妹       '+s.siblings+'人\n伴侣       '+(s.partner||'尚未建立关系')+'\n孩子       '+s.children+'人',x+20,y+85,w-40,160,20);}
-    private peers(x:number,y:number,w:number):void{this.box(x,y,w,350);this.text('在同一秒出生的人们',x+20,y+20,w-40,45,24,palette.ink,this.body,false,true);this.s.peers.forEach((p:any,i:number)=>{this.text(p.name,x+20,y+85+i*61,w-40,35,20);this.text(p.country+' · '+p.sex,x+20,y+114+i*61,w-40,28,16,palette.muted);});}
+    private peers(x:number,y:number,w:number):void{this.box(x,y,w,350);this.text('在同一秒出生的人们',x+20,y+20,w-40,45,24,palette.ink,this.body,false,true);this.s.peers.forEach((p:any,i:number)=>{this.text(p.name,x+20,y+85+i*61,w-40,35,20);this.text(p.country+' · '+p.sex+(p.note?' · '+p.note:''),x+20,y+114+i*61,w-40,28,16,palette.muted);});}
     private lifeMap(x:number,y:number,w:number):void{this.box(x,y,w,430);this.text('人生地图',x+20,y+20,w-40,45,26,palette.ink,this.body,false,true);const size=(w-60)/10;for(let i=0;i<100;i++)this.box(x+20+i%10*(size+2),y+85+Math.floor(i/10)*(size+2),size,size,i<this.s.age?'#7FBF86':palette.faint,this.body,i===this.s.age?palette.red:palette.card);}
     private modal(title:string,height=520):Node{if(this.overlay)this.overlay.destroy();const mask=this.makeNode('ModalMask',this.root);mask.setPosition(-this.width/2,this.height/2);const bg=this.box(0,0,this.width,this.height,'#758488',mask,'#758488');const mg=bg.getComponent(Graphics)!;mg.clear();mg.fillColor=new Color(19,33,42,120);mg.rect(0,-this.height,this.width,this.height);mg.fill();bg.on(Node.EventType.TOUCH_END,()=>{},this);
         const w=Math.min(660,this.width-50),x=(this.width-w)/2,y=(this.height-height)/2;const box=this.box(x,y,w,height,palette.card,mask);this.text(title,25,22,w-50,75,30,palette.ink,box,true,true);this.overlay=mask;return box;
