@@ -332,7 +332,7 @@ function addChild(s) {
     log(s, s.kids.length === 1 ? '你的第一个孩子出生了。' : `你的第${s.kids.length}个孩子出生了。`);
     if (chance(s, clamp(num(c.u5, 30) / 1000 * WEALTH_RISK[s.quintile - 1], 0, .6))) kid.dies = s.age + (chance(s, .7) ? 0 : 1 + Math.floor(random(s) * 4));
 }
-function doRetire(s) { s.retired = true; const farmPension = cnMainland(s) && s.hukou === '农村' && (s.jobKind === 'farm' || s.flags.migrant && s.jobKind === 'factory'); if (farmPension) log(s, '你领的是城乡居民养老金，每个月不多。'); s.income = Math.round(s.income * (farmPension ? .15 : .4)); s.jobKind = null; s.job = '退休'; }
+function doRetire(s) { s.retired = true; const farmPension = cnMainland(s) && s.hukou === '农村' && (s.jobKind === 'farm' || s.flags.migrant && s.jobKind === 'factory'); if (farmPension) log(s, '你领的是城乡居民养老金，每个月不多。'); if (regionOf(s)) log(s, REGION_TEXT[regionOf(s)].retire); s.income = Math.round(s.income * (farmPension ? .15 : .4)); s.jobKind = null; s.job = '退休'; }
 
 // ---------- 中国模式 ----------
 // 文字全国通用：同一件事在每个省用同一套句子，各省只有数据不同。地方特色只写地方（吃的、天气、风景、节日），不写人。
@@ -362,15 +362,30 @@ function cnAfterUni(s) {
 }
 function cnAdult(s) {
     const a = s.age;
-    if (!cnMainland(s)) return;
-    if (s.jobKind && !s.flags.house && !s.flags.rent && a >= 27 && a <= 42 && chance(s, .12)) offer(s, 'house', '要不要买房', '首付要掏空家里的积蓄，之后每个月还贷。', [option('贷款买房', { happiness: 3 }, '背上很多年的房贷', 'family', 'buyHouse'), option('继续租房', { happiness: -1 }, '', 'work', 'rentOn')]);
+    const rg = regionOf(s);
+    if (!cnMainland(s) && !rg) return;
+    if (s.jobKind && !s.flags.house && !s.flags.rent && a >= 27 && a <= 42 && chance(s, .12)) offer(s, 'house', rg ? REGION_TEXT[rg].house[0] : '要不要买房', rg ? REGION_TEXT[rg].house[1] : '首付要掏空家里的积蓄，之后每个月还贷。', [option('贷款买房', { happiness: 3 }, '背上很多年的房贷', 'family', 'buyHouse'), option('继续租房', { happiness: -1 }, '', 'work', 'rentOn')]);
     if (s.flags.mortgage > 0) { s.flags.mortgage--; s.assets -= Math.round(s.income * .25); if (!s.flags.mortgage) { s.happiness = clamp(s.happiness + 6); log(s, '最后一笔房贷还完了。'); } }
     for (const [who, age, key] of [['母亲', s.mother + a, 'm'], ['父亲', s.father + a, 'f']]) if (!s.flags['lost' + key] && !s.flags['care' + key] && age >= 66 && a >= 25 && chance(s, .05)) {
         s.flags['care' + key] = true;
-        offer(s, 'care' + key, `${who}住院了`, s.hukou === '农村' ? '医保能报一部分，剩下的要家里自己凑。' : '医保能报一部分，剩下的自己付。', [option('请假回去照顾', { relations: 5, happiness: -2 }, '这一年工作会受影响', 'family', 'careHome'), option('出钱请人照顾', { relations: 1 }, '要一笔钱', 'work', 'carePay')]);
+        offer(s, 'care' + key, `${who}住院了`, rg ? '医药费一部分要自己付，还要有人陪着。' : s.hukou === '农村' ? '医保能报一部分，剩下的要家里自己凑。' : '医保能报一部分，剩下的自己付。', [option('请假回去照顾', { relations: 5, happiness: -2 }, '这一年工作会受影响', 'family', 'careHome'), option('出钱请人照顾', { relations: 1 }, '要一笔钱', 'work', 'carePay')]);
     }
 }
-function cnDailyPool(s, key) { const b = birthArea(s), local = !s.abroad && Array.isArray(b.flavor) && s.age < 20 ? b.flavor : []; return (cnMainland(s) || s.cn ? CN_DAILY[key] : []).concat(key === 'child' || key === 'teen' ? local : []); }
+// 地方句子：只给还住在出生省份的人；U: 只给城里，R: 只给乡下。
+function localLines(s, key) {
+    const b = birthArea(s), f = b.flavor;
+    if (s.abroad || s.flags.migrant || !f) return [];
+    const list = Array.isArray(f) ? (key === 'child' || key === 'teen' ? f : []) : f[key] || [];
+    return list.filter(l => !/^[UR]:/.test(l) || l[0] === (s.urban ? 'U' : 'R')).map(l => l.replace(/^[UR]:/, ''));
+}
+function cnDailyPool(s, key) { return CN_DAILY[key].concat(localLines(s, key)); }
+// 香港、澳门、台湾：升学、住房、养老的说法各不相同，这里只换文字，规则不变。
+const REGION_TEXT = {
+    hk: { exam: ['文凭试', '考完最后一科，你在试场外站了很久。'], retire: '你开始领强积金里攒下的钱。', house: ['要不要买楼', '楼价很高，首期要攒很多年。也可以继续租，或者排队等公屋。'] },
+    mo: { exam: ['升大学', '中学的最后一年，你报了联考。'], retire: '你开始领养老金，每年还有一笔现金分享。', house: ['要不要买楼', '地方很小，楼价不低。'] },
+    tw: { exam: ['学测', '考完那天，你把参考书全收进了箱子。'], retire: '你开始领劳保的老年年金。', house: ['要不要买房', '头期款要攒很多年，之后每个月还贷。'] }
+};
+const regionOf = s => (s.cn && !s.abroad ? birthArea(s).region : null);
 
 // ---------- 每年发生的事 ----------
 function schooling(s) {
@@ -388,7 +403,7 @@ function schooling(s) {
     if (s.education === 3) { if (s.schoolYears >= s.schoolPlan) { if (s.flags.master) { log(s, '你研究生毕业了。'); s.knowledge = clamp(s.knowledge + 5); leaveSchool(s, '毕业后你开始找工作'); } else if (cnMainland(s)) { log(s, '你从大学毕业了。'); cnAfterUni(s); } else { log(s, '你从大学毕业了。'); leaveSchool(s, '毕业后你开始找工作'); } } return; }
     if (s.schoolYears >= 12) {
         if (cnMainland(s)) offer(s, 'after', '高考', '六月，考了两天。教室外面站满了等着的家长。', [option('填志愿，上大学', {}, '能不能录取要看分数', 'learn', 'apply', s.schoolPlan > 12 ? 4 : 2), option('学一门手艺', {}, '早点有收入', 'hobby', 'trade'), option('直接去工作', {}, '', 'work', 'leave')]);
-        else offer(s, 'after', '中学读完了', '接下来的路要自己选。', [option('申请大学', {}, '录取并不容易，还要一笔学费', 'learn', 'apply', s.schoolPlan > 12 ? 4 : 1), option('学一门手艺', {}, '早点有收入', 'hobby', 'trade'), option('直接去工作', {}, '', 'work', 'leave')]);
+        else offer(s, 'after', regionOf(s) ? REGION_TEXT[regionOf(s)].exam[0] : '中学读完了', regionOf(s) ? REGION_TEXT[regionOf(s)].exam[1] : '接下来的路要自己选。', [option('申请大学', {}, '录取并不容易，还要一笔学费', 'learn', 'apply', s.schoolPlan > 12 ? 4 : 1), option('学一门手艺', {}, '早点有收入', 'hobby', 'trade'), option('直接去工作', {}, '', 'work', 'leave')]);
         return;
     }
     if (s.schoolYears >= s.schoolPlan) {

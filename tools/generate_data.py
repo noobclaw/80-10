@@ -101,7 +101,7 @@ def china(countries):
         else:
             if a['hukou']:a['incU']=round(nat['incomeUrban2024']/nat['income2024'],3);a['incR']=round(nat['incomeRural2024']/nat['income2024'],3)
             fallbacks.setdefault(p['name'],[]).append('income (national urban and rural ratio)')
-        a['flavor']=p['flavor'];a.pop('conf',None)
+        a['flavor']=p['flavor'];a['region']=p.get('region');a.pop('conf',None)
         areas.append(a)
     cities={a['id']:','.join(next(p['cities'] for p in src['provinces'] if p['name']==a['ko'])) for a in areas}
     return areas,cities,{'note':src['note'],'sources':src['sources'],'fallbacks':fallbacks,'notDrawn':skipped}
