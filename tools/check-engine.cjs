@@ -2,7 +2,8 @@
 // It runs on its own three made-up areas (low / middle / high), not on Data.js.
 const path=require('path');
 const tiers=[{le:58,gap:3,u5:95,ppp:2500,gi:.42,urb:30,agr:60,eys:7,ter:6,tfr:5.2,uem:7,imm:62,clab:30,srb:1.03,dncd:38,dcom:52,dinj:10,conf:.35,mig:-3},{le:71,gap:5,u5:28,ppp:11000,gi:.40,urb:55,agr:25,eys:12,ter:32,tfr:2.4,uem:8,imm:88,clab:6,srb:1.05,dncd:74,dcom:14,dinj:12,conf:.03,mig:-1.5},{le:83,gap:5,u5:4,ppp:52000,gi:.31,urb:82,agr:3,eys:17,ter:78,tfr:1.5,uem:5,imm:96,clab:0,srb:1.05,dncd:89,dcom:6,dinj:5,conf:0,mig:2}];
-const D={countries:tiers.map((t,i)=>({id:'TEST'+i,ko:'测试地区'+(i+1),b:1000000,pop:10000,wh:6,...t})),cities:{},dataInfo:{kind:'test'}};
+const cnArea=(n,le,eys,urb)=>({...tiers[1],conf:0,id:'CN-'+n,ko:n,full:n+'省',cn:true,hukou:true,b:500000,pop:5000,le,eys,urb,incU:1.3,incR:.56,flavor:[n+'的特色句子一。',n+'的特色句子二。',n+'的特色句子三。']});
+const D={china:[cnArea('甲',80,15,85),cnArea('乙',76,12,50),{...cnArea('丙',85,15,100),hukou:false}],countries:tiers.map((t,i)=>({id:'TEST'+i,ko:'测试地区'+(i+1),b:1000000,pop:10000,wh:6,...t})),cities:{},dataInfo:{kind:'test'}};
 const Module=require('module'),realLoad=Module._load;Module._load=function(request,...rest){return request==='./Data.js'?D:realLoad.call(this,request,...rest);};
 const E=require(path.join(__dirname,'../assets/scripts/Engine.js'));
 const mem={};E.bindStorage({getItem:k=>(k in mem?mem[k]:null),setItem:(k,v)=>{mem[k]=String(v);}});
@@ -25,6 +26,19 @@ const a=report.areas,ids=Object.keys(a);
 ok(a[ids[0]].meanAge+8<a[ids[2]].meanAge,'life length does not follow the area data');
 ok(a[ids[0]].meanSchoolYears+3<a[ids[2]].meanSchoolYears,'schooling does not follow the area data');
 ok(a[ids[0]].warsPerThousand>100&&a[ids[2]].warsPerThousand===0,'war does not follow the conflict level');ok(a[ids[0]].refugeesPerThousand>20,'nobody became a refugee');ok(a[ids[0]].movedAbroadPerThousand>a[ids[2]].movedAbroadPerThousand&&a[ids[2]].movedAbroadPerThousand===0,'moving abroad does not follow net migration');ok(ids.some(i=>a[i].remarriedPerThousand>10),'nobody found a partner again');
+// ---- China mode ----
+{const cn={n:0,ages:{},hukou:{},left:0,follow:0,rural:0,war:0,zk:0,gaokao:0,vocThenGaokao:0,wedding:0,foreignFlavor:0,flavorSeen:{},noHukouEvents:0};
+for(let i=0;i<4000;i++){const s=live({seed:5000+i*104729,mode:'china'});ok(s.mode==='result','china life '+i+' did not end');cn.n++;const b=s.born||s.country,name=b.slice(3);(cn.ages[b]=cn.ages[b]||[]).push(s.age);cn.hukou[String(s.hukou)]=(cn.hukou[String(s.hukou)]||0)+1;
+ const texts=s.history.map(h=>h.text);if(s.flags.cnKid==='left')cn.left++;if(s.flags.cnKid==='follow')cn.follow++;if(s.hukou==='农村')cn.rural++;if(texts.some(t=>t.startsWith('战火')))cn.war++;
+ if(s.flags.zk)cn.zk++;if(s.decisions.includes('after'))cn.gaokao++;if(s.flags.vocational&&s.decisions.includes('after'))cn.vocThenGaokao++;if(s.decisions.includes('wedding'))cn.wedding++;
+ for(const t of texts){const m=/^(.)的特色句子/.exec(t);if(m){cn.flavorSeen[m[1]]=(cn.flavorSeen[m[1]]||0)+1;if(m[1]!==name)cn.foreignFlavor++;}}
+ if(b==='CN-丙'&&(s.hukou||s.flags.zk||s.flags.cnKid||s.decisions.includes('wedding')||s.decisions.includes('house')))cn.noHukouEvents++;}
+const mean=k=>+(cn.ages[k].reduce((x,y)=>x+y,0)/cn.ages[k].length).toFixed(1);
+report.china={lives:cn.n,meanAge:{甲:mean('CN-甲'),乙:mean('CN-乙'),丙:mean('CN-丙')},hukou:cn.hukou,leftBehindOfRural:+(cn.left/cn.rural).toFixed(3),followedOfRural:+(cn.follow/cn.rural).toFixed(3),zhongkao:cn.zk,gaokao:cn.gaokao,wedding:cn.wedding,flavorSeen:cn.flavorSeen};
+ok(Math.abs(mean('CN-甲')-80)<=4&&Math.abs(mean('CN-乙')-76)<=4&&Math.abs(mean('CN-丙')-85)<=4,'china: life length does not follow the province data');
+ok(cn.war===0,'china: war happened');ok(cn.vocThenGaokao===0,'china: vocational students sat the gaokao');ok(cn.foreignFlavor===0,'china: a province line appeared in another province');
+ok(Object.keys(cn.flavorSeen).length===3,'china: some province never showed its own lines');ok(cn.noHukouEvents===0,'china: hukou-system events fired where there is no hukou');
+ok(cn.left>0&&cn.follow>0&&cn.zk>500&&cn.gaokao>300&&cn.wedding>500,'china: an event family never fired');}
 // same seed, same life
 const one=live({seed:42,country:ids[1]}),two=live({seed:42,country:ids[1]});
 ok(one.age===two.age&&JSON.stringify(one.history.map(h=>h.text))===JSON.stringify(two.history.map(h=>h.text)),'same seed gave a different life');

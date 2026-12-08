@@ -24,15 +24,19 @@ function poisson(s, mean) { const L = Math.exp(-Math.max(0, mean)); let k = 0, p
 function weighted(s, weights) { const total = weights.reduce((n, w) => n + w, 0); let r = random(s) * total; for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r <= 0) return i; } return weights.length - 1; }
 
 // ---------- 数据 ----------
-const area = s => Data.countries.find(c => c.id === s.country) || Data.countries[0];
+const CHINA = Array.isArray(Data.china) ? Data.china : [];
+const area = s => byId(s.country);
 exports.area = area;
 const birthArea = s => byId(s.born || s.country);
 exports.birthArea = birthArea;
-const byId = id => Data.countries.find(c => c.id === id) || Data.countries[0];
+const byId = id => Data.countries.find(c => c.id === id) || CHINA.find(c => c.id === id) || Data.countries[0];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
 exports.sourceLabel = sourceLabel;
 const fact = text => `（${text}；${sourceLabel()}）`;
+// 中国模式里用到的全国性事实，出处单独写。
+const cnFact = (text, source) => `（${text}；${source}）`;
+const CENSUS = '第七次全国人口普查';
 
 // ---------- 统计工具 ----------
 function normCdf(x) { const t = 1 / (1 + .2316419 * Math.abs(x)), d = .3989423 * Math.exp(-x * x / 2); const p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
@@ -83,14 +87,16 @@ const fullNames = {
     KOR: { 男: ['이민준'], 女: ['김서연', '박지우'] }, BRA: { 男: ['Lucas Silva', 'Gabriel Santos'], 女: ['Ana Costa'] }
 };
 const anyNames = { 男: ['Alex Morgan', 'Samir Ali', 'Daniel Silva', 'Tomas Novak'], 女: ['Mira Santos', 'Lina Martin', 'Amara Diallo', 'Noor Rahman'] };
-const nameFor = (s, id, sex) => pick(s, (fullNames[id] || anyNames)[sex]);
+const SURNAMES = '王李张刘陈杨黄赵吴周徐孙马朱胡郭何林高罗郑梁谢宋唐许邓冯韩曹曾彭萧蔡潘田董袁于余叶蒋杜苏魏程吕丁沈任姚卢'.split('');
+const GIVEN = { 男: ['浩然', '子轩', '宇航', '俊杰', '明哲', '嘉豪', '志强', '建国', '文博', '思远', '一鸣', '天佑', '家乐', '承恩', '柏翰', '冠宇'], 女: ['欣怡', '梓涵', '雨桐', '诗琪', '佳宁', '思彤', '晓雯', '丽华', '婉清', '语嫣', '可馨', '静怡', '咏琪', '嘉欣', '雅婷', '怡君'] };
+const nameFor = (s, id, sex) => (String(id).startsWith('CN-') ? pick(s, SURNAMES) + pick(s, GIVEN[sex]) : pick(s, (fullNames[id] || anyNames)[sex]));
 const wealthWords = ['最贫困的五分之一', '偏低收入', '中等收入', '偏高收入', '最富裕的五分之一'];
 const TEMPERS = { warm: '重感情', driven: '有冲劲', curious: '爱琢磨', lively: '坐不住' };
 const TEMPER_LIKES = { warm: { family: 2.2, rest: 1.2 }, driven: { work: 2.2, learn: 1.3 }, curious: { learn: 2.2, hobby: 1.4 }, lively: { health: 1.8, hobby: 1.6 } };
 const JOBS = {
     // 办公室职员 .55、技术人员 .7、手工艺师 .4 和退休后收入四成是 0.1.0 的原值；其余几种是新增的。
     farm: { n: '务农', pay: .25 }, manual: { n: '体力劳动者', pay: .35 }, service: { n: '服务业员工', pay: .45 }, craft: { n: '手工艺师', pay: .4 },
-    clerk: { n: '办公室职员', pay: .55 }, tech: { n: '技术人员', pay: .7 }, pro: { n: '专业人士', pay: 1 }
+    clerk: { n: '办公室职员', pay: .55 }, tech: { n: '技术人员', pay: .7 }, pro: { n: '专业人士', pay: 1 }, civil: { n: '公务员', pay: .65 }, factory: { n: '工厂工人', pay: .5 }
 };
 const DAILY = {
     child: ['你认得了回家的每一条小路。', '你和别的孩子比谁跑得快，输了也不服气。', '夜里停电，一家人挤在一起说话。', '你偷偷尝了大人的饭菜，被辣得直流眼泪。', '你捡到一样小东西，当成宝贝藏了起来。', '有人教你写自己的名字，你写了满满一页。', '你学会了骑车，膝盖上多了一块疤。', '下雨天，你和邻居家的孩子在屋檐下玩了一下午。', '你第一次自己去买东西，把找回的零钱攥得很紧。', '家里来了客人，你躲在门后偷偷看。', '你养的小动物走丢了，难过了好几天。', '你把一件旧玩具修好了，高兴了很久。'],
@@ -185,11 +191,12 @@ function migrate(s) {
 // ---------- 出生 ----------
 function newPerson(options = {}) {
     const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
-    const field = options.draw === 'pop' ? 'pop' : 'b';
-    let roll = random(s) * Data.countries.reduce((n, c) => n + c[field], 0), c = Data.countries[Data.countries.length - 1];
-    for (const entry of Data.countries) { roll -= entry[field]; if (roll <= 0) { c = entry; break; } }
+    const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : Data.countries;
+    let roll = random(s) * list.reduce((n, c) => n + c[field], 0), c = list[list.length - 1];
+    for (const entry of list) { roll -= entry[field]; if (roll <= 0) { c = entry; break; } }
     if (options.country) c = byId(options.country);
     s.country = c.id;
+    s.cn = !!c.cn; s.game = s.cn ? 'china' : 'world';
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
     s.urban = random(s) * 100 < num(c.urb, 50);
@@ -197,6 +204,8 @@ function newPerson(options = {}) {
     s.name = nameFor(s, c.id, s.sex);
     s.temper = pick(s, Object.keys(TEMPERS));
     s.wealth = quintileShare(c.gi)[s.quintile - 1];
+    // 中国模式：户口随出生地的城乡；收入水平按该省城镇或农村居民人均可支配收入相对全国的倍数。香港、澳门、台湾没有户口这套制度。
+    if (s.cn) { s.hukou = c.hukou ? (s.urban ? '城镇' : '农村') : null; s.inc = s.urban ? num(c.incU, 1) : num(c.incR, 1); }
     // 家人：父母各自按同一地区的死亡率走完一生；兄弟姐妹人数围绕总和生育率。
     s.mother = 24 + Math.floor(random(s) * 15);
     s.father = s.mother + Math.floor(random(s) * 7);
@@ -208,9 +217,9 @@ function newPerson(options = {}) {
     s.schoolPlan = Math.round(clamp(num(c.eys, 12) + (s.quintile - 3) * 1.1 * clamp(num(c.gi, .35) / .35, .6, 1.7) + (s.urban ? .6 : -.9) + gauss(s) * 1.6, 0, 17));
     s.health = 74 + Math.round(random(s) * 18);
     s.happiness = 45 + Math.round(random(s) * 20);
-    s.peers = Array.from({ length: 4 }, () => { const p = pick(s, Data.countries), sex = chance(s, .51) ? '男' : '女'; return { name: nameFor(s, p.id, sex), country: p.ko, cid: p.id, sex, quintile: 1 + Math.floor(random(s) * 5), longevity: drawDeathAge(s, p, sex), note: '刚出生' }; });
+    s.peers = Array.from({ length: 4 }, () => { const p = pick(s, s.cn ? CHINA : Data.countries), sex = chance(s, .51) ? '男' : '女'; return { name: nameFor(s, p.id, sex), country: p.ko, cid: p.id, sex, quintile: 1 + Math.floor(random(s) * 5), longevity: drawDeathAge(s, p, sex), note: '刚出生' }; });
     s.yearSec = s.duration * 60 / expectedLife(c, s.sex);
-    log(s, `${s.year}年，你出生在${c.ko}${s.city === '乡村' ? '的乡村' : s.city}，家里属于当地${wealthWords[s.quintile - 1]}，是个${s.sex === '女' ? '女孩' : '男孩'}。${s.siblings ? `上面有${s.siblings}个兄弟姐妹。` : '你是家里第一个孩子。'}`);
+    log(s, `${s.year}年，你出生在${c.ko}${s.city === '乡村' ? '的乡村' : s.city}，家里属于当地${wealthWords[s.quintile - 1]}，是个${s.sex === '女' ? '女孩' : '男孩'}。${s.siblings ? `上面有${s.siblings}个兄弟姐妹。` : '你是家里第一个孩子。'}${s.hukou ? `户口本上写的是${s.hukou}户口。` : ''}`);
     return s;
 }
 exports.newPerson = newPerson;
@@ -257,7 +266,7 @@ function choose(s, index) {
 exports.choose = choose;
 function tidy(s) { for (const key of ['health', 'happiness', 'knowledge', 'relations']) s[key] = clamp(s[key]); }
 const ppp = s => num(area(s).ppp, 12000);
-const pay = (s, kind) => Math.round(ppp(s) * JOBS[kind].pay * (.75 + .25 * s.wealth) * (.85 + s.knowledge / 300));
+const pay = (s, kind) => Math.round(ppp(s) * JOBS[kind].pay * (.75 + .25 * s.wealth) * (.85 + s.knowledge / 300) * (s.cn && !s.abroad ? num(s.inc, 1) : 1));
 const jobText = kind => (kind === 'farm' ? '开始务农' : '成为' + JOBS[kind].n);
 function startJob(s, kind) { s.jobKind = kind; s.job = JOBS[kind].n; s.income = pay(s, kind); s.inSchool = false; }
 function firstJob(s) {
@@ -274,17 +283,29 @@ const ACTS = {
     goHome(s) { s.refugee = null; s.city = s.flags.homeCity || s.city; s.happiness = clamp(s.happiness + 5); log(s, '你回到了原来住的地方，很多东西已经不在了。', true); },
     abroad(s) { moveTo(s, byId(s.flags.dest), '你搬到了'); },
     stayHome(s) { s.flags.noAbroad = true; },
+    vocational(s) { s.flags.prep = true; s.flags.vocational = true; s.schoolPlan = s.schoolYears + 3; s.job = '职校学生'; },
+    gradWork(s) { leaveSchool(s, '毕业后你开始找工作'); },
+    gradExam(s) { if (chance(s, clamp(CN.grad + (s.knowledge - 60) / 200, .08, .7))) { s.schoolPlan = s.schoolYears + 3; s.job = '研究生'; s.flags.master = true; log(s, '你考上了研究生。'); } else { log(s, '考研没有考上。'); leaveSchool(s, '你开始找工作'); } },
+    civilExam(s) { if (chance(s, clamp(CN.civil + (s.knowledge - 60) / 400, .01, .2))) { s.inSchool = false; s.education = 3; startJob(s, 'civil'); s.flags.stable = true; log(s, '你考上了公务员。'); } else { log(s, '笔试没有过线。'); leaveSchool(s, '你开始找工作'); } },
+    buyHouse(s) { s.flags.house = true; s.flags.mortgage = 20; s.assets -= Math.round(Math.max(s.assets * .8, s.income * 2)); s.owns = Object.assign({}, s.owns, { house: true }); },
+    rentOn(s) { s.flags.rent = true; },
+    careHome(s) { s.income = Math.round(s.income * .9); },
+    carePay(s) { s.assets -= Math.round(ppp(s) * .15); },
+    wedBig(s) { s.assets -= Math.round(Math.max(0, s.assets) * .5 + s.income * .5); },
+    wedSmall(s) { },
+    factoryOut(s) { s.flags.migrant = true; s.urban = true; s.city = '外省的工业区'; startJob(s, 'factory'); s.income = Math.round(s.income * 1.3); log(s, '你坐了很久的车，进了外省的一家工厂。'); },
+    stayLocal(s) { leaveSchool(s, '你留在了本地'); },
     stay(s) { s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 3); s.assets -= Math.round(ppp(s) * .08); },
     leave(s) { leaveSchool(s, '你离开了学校'); },
     apply(s) {
         const c = area(s), p = clamp(num(c.ter, 35) / 100 * (.45 + s.knowledge / 90) * (.7 + s.quintile * .1), .03, .95);
         if (chance(s, p)) { s.education = 3; s.inSchool = true; s.job = '大学生'; s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 4); s.assets -= 800; s.knowledge = clamp(s.knowledge + 8); log(s, '你被录取了。' + fact(`该地区高等教育毛入学率约${Math.round(num(c.ter, 35))}%`)); }
-        else if (!s.flags.retook) offer(s, 'retake', '没有被录取', '名单上没有你的名字。', [option('再准备一年', { happiness: -3, knowledge: 3 }, '明年再试一次', 'learn', 'retake'), option('去找工作', {}, '', 'work', 'leave')]);
+        else if (!s.flags.retook) offer(s, 'retake', '没有被录取', cnMainland(s) ? '分数线划出来，你差了一些。' : '名单上没有你的名字。', [option(cnMainland(s) ? '复读一年' : '再准备一年', { happiness: -3, knowledge: 3 }, '明年再试一次', 'learn', 'retake'), option('去找工作', {}, '', 'work', 'leave')]);
         else { log(s, '这一次还是没有被录取。'); leaveSchool(s, '你决定开始工作'); }
     },
     retake(s) { s.flags.retook = true; s.flags.retakeAt = s.age + 1; s.inSchool = false; s.job = '备考'; },
     trade(s) { s.knowledge = clamp(s.knowledge + 3); s.flags.prep = true; leaveSchool(s, '你去学了一门手艺'); },
-    partner(s) { if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
+    partner(s) { if (cnMainland(s) && !s.flags.hadPartner) offer(s, 'wedding', '两家坐下来商量婚事', '彩礼、房子、酒席，一样一样地谈。', [option('办得体面些', { relations: 4 }, '要花掉不少积蓄', 'family', 'wedBig'), option('一切从简', { happiness: 1 }, '', 'rest', 'wedSmall')]); if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
     child(s) { addChild(s); },
     city(s) { s.urban = true; s.city = cityOf(s, area(s)); if (s.jobKind === 'farm') startJob(s, chance(s, .6) ? 'manual' : 'service'); else s.income = Math.round(s.income * 1.2); },
     treat(s) { s.assets -= 500; const ill = s.ills[s.ills.length - 1]; if (ill) ill.treated = true; },
@@ -296,6 +317,7 @@ const ACTS = {
     workOn(s) { s.flags.lateRetire = s.age + 5; }
 };
 function leaveSchool(s, text) {
+    if (cnMainland(s) && s.hukou === '农村' && !s.urban && s.age >= 15 && s.age <= 24 && s.education < 3 && !s.flags.outAsked && text !== '你留在了本地') { s.flags.outAsked = true; s.inSchool = false; s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0; log(s, `${text}，上了${s.schoolYears}年学。`); offer(s, 'goout', '老乡叫你一起出去', '外省的厂里在招人，包吃住。', [option('跟着去', { relations: -4 }, '挣得多，离家远', 'work', 'factoryOut'), option('留在本地', { relations: 2 }, '', 'family', 'stayLocal')]); return; }
     if (s.education < 3) s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0;
     s.inSchool = false;
     if (s.age < 15) { s.job = '在家帮忙'; log(s, `${text}，上了${s.schoolYears}年学。` + fact(`该地区预期受教育年限约${num(area(s).eys, 12)}年`)); return; }
@@ -310,7 +332,45 @@ function addChild(s) {
     log(s, s.kids.length === 1 ? '你的第一个孩子出生了。' : `你的第${s.kids.length}个孩子出生了。`);
     if (chance(s, clamp(num(c.u5, 30) / 1000 * WEALTH_RISK[s.quintile - 1], 0, .6))) kid.dies = s.age + (chance(s, .7) ? 0 : 1 + Math.floor(random(s) * 4));
 }
-function doRetire(s) { s.retired = true; s.income = Math.round(s.income * .4); s.jobKind = null; s.job = '退休'; }
+function doRetire(s) { s.retired = true; const farmPension = cnMainland(s) && s.hukou === '农村' && (s.jobKind === 'farm' || s.flags.migrant && s.jobKind === 'factory'); if (farmPension) log(s, '你领的是城乡居民养老金，每个月不多。'); s.income = Math.round(s.income * (farmPension ? .15 : .4)); s.jobKind = null; s.job = '退休'; }
+
+// ---------- 中国模式 ----------
+// 文字全国通用：同一件事在每个省用同一套句子，各省只有数据不同。地方特色只写地方（吃的、天气、风景、节日），不写人。
+// 没有分省出处的概率是游戏规则里声明的统一默认值，全国同值，句末不标统计出处。
+const CN = { leftBehind: .3, follow: .25, highSchool: .5, grad: .25, civil: .03, house: .5 };
+const CN_DAILY = {
+    child: ['过年，你穿着新衣服挨家挨户拜年，口袋里塞满了糖。', '暑假的午后，你守着电视等动画片。', '学校开运动会，你在看台上喊哑了嗓子。', '你得了一张奖状，家里把它贴在了墙上。', '中秋的晚上，一家人分了一个月饼。', '清明那天，你跟着大人去上坟，回来路上摘了一把野花。'],
+    teen: ['晚自习下课，你和同学在校门口买了一份炒饭。', '月考成绩贴出来，你在名单里找了很久。', '你把喜欢的歌抄在了本子的最后一页。', '体育课上测八百米，你跑完在操场边坐了很久。', '班里换座位，你的新同桌话很多。', '春节联欢晚会开着，你在低头回消息。'],
+    adult: ['春运的车站里，你拖着箱子挤上了回家的车。', '年夜饭的桌上，亲戚们挨个问起了你的近况。', '你在老家和工作的城市之间，来回了很多趟。', '双十一那天，你守到零点抢了一样东西。', '同学群里有人发了结婚请帖，你算了算该随多少礼。', '你给家里换了一台新电视。', '加班到很晚，你在楼下吃了一碗面。', '国庆长假，你堵在了高速上。'],
+    elder: ['广场上的音乐一响，你就知道该下楼了。', '你学会了用手机视频，天天和孙辈说几句话。', '早上去公园，你有一个固定的位置。', '过年孩子们都回来了，家里住不下，你很高兴。', '你把攒下的钱分成几份，写了个条子收好。', '老同事聚了一次，来的人比上回又少了。']
+};
+function cnMainland(s) { const b = birthArea(s); return s.cn && !s.abroad && !!b.hukou; }
+function cnChildhood(s) {
+    const a = s.age;
+    if (!cnMainland(s) || s.hukou !== '农村' || s.flags.cnKid || a < 1 || a > 12 || s.urban) return;
+    if (chance(s, CN.leftBehind / 8)) { s.flags.cnKid = 'left'; s.relations = clamp(s.relations - 6); s.happiness = clamp(s.happiness - 5); log(s, '爸妈去外地打工了，你留在老家，跟着爷爷奶奶过。过年的时候他们才回来。', true); }
+    else if (chance(s, CN.follow / 8)) { s.flags.cnKid = 'follow'; s.urban = true; s.city = cityOf(s, area(s)); s.inc = num(area(s).incU, 1); s.knowledge = clamp(s.knowledge + 3); s.relations = clamp(s.relations - 3); log(s, `爸妈带你去了${s.city}，你在城里上学。户口还在老家。`, true); }
+}
+function cnAfterNine(s) {
+    // 初中毕业：普通高中，还是职业学校
+    const p = clamp(CN.highSchool + (s.knowledge - 55) / 120 + (s.quintile - 3) * .04 + (s.urban ? .06 : -.06), .12, .95);
+    if (chance(s, p)) { s.schoolPlan = Math.max(s.schoolPlan, 12); log(s, '中考成绩出来了，你考上了普通高中。'); return; }
+    offer(s, 'zhongkao', '中考没过普高线', '分数差了一些。接下来有两条路。', [option('去读职业学校', { knowledge: 2 }, '三年后带着一门技术出来', 'learn', 'vocational'), option('出去打工', {}, '', 'work', 'leave')]);
+}
+function cnAfterUni(s) {
+    offer(s, 'aftergrad', '毕业这一年', '宿舍里的人各有各的打算。', [option('直接找工作', {}, '', 'work', 'gradWork'), option('考研', { happiness: -2, knowledge: 3 }, '再备考一年，不一定考得上', 'learn', 'gradExam'), option('考公务员', { happiness: -2 }, '很多人报名，录取的很少', 'rest', 'civilExam')]);
+}
+function cnAdult(s) {
+    const a = s.age;
+    if (!cnMainland(s)) return;
+    if (s.jobKind && !s.flags.house && !s.flags.rent && a >= 27 && a <= 42 && chance(s, .12)) offer(s, 'house', '要不要买房', '首付要掏空家里的积蓄，之后每个月还贷。', [option('贷款买房', { happiness: 3 }, '背上很多年的房贷', 'family', 'buyHouse'), option('继续租房', { happiness: -1 }, '', 'work', 'rentOn')]);
+    if (s.flags.mortgage > 0) { s.flags.mortgage--; s.assets -= Math.round(s.income * .25); if (!s.flags.mortgage) { s.happiness = clamp(s.happiness + 6); log(s, '最后一笔房贷还完了。'); } }
+    for (const [who, age, key] of [['母亲', s.mother + a, 'm'], ['父亲', s.father + a, 'f']]) if (!s.flags['lost' + key] && !s.flags['care' + key] && age >= 66 && a >= 25 && chance(s, .05)) {
+        s.flags['care' + key] = true;
+        offer(s, 'care' + key, `${who}住院了`, s.hukou === '农村' ? '医保能报一部分，剩下的要家里自己凑。' : '医保能报一部分，剩下的自己付。', [option('请假回去照顾', { relations: 5, happiness: -2 }, '这一年工作会受影响', 'family', 'careHome'), option('出钱请人照顾', { relations: 1 }, '要一笔钱', 'work', 'carePay')]);
+    }
+}
+function cnDailyPool(s, key) { const b = birthArea(s), local = !s.abroad && Array.isArray(b.flavor) && s.age < 20 ? b.flavor : []; return (cnMainland(s) || s.cn ? CN_DAILY[key] : []).concat(key === 'child' || key === 'teen' ? local : []); }
 
 // ---------- 每年发生的事 ----------
 function schooling(s) {
@@ -323,9 +383,12 @@ function schooling(s) {
     if (!s.inSchool) return;
     s.schoolYears++;
     if (s.education < 3 && s.schoolYears === 6) { s.job = '中学生'; s.education = 2; log(s, '你升入了中学。'); }
-    if (s.education === 3) { if (s.schoolYears >= s.schoolPlan) { log(s, '你从大学毕业了。'); leaveSchool(s, '毕业后你开始找工作'); } return; }
+    if (cnMainland(s) && s.education < 3 && s.schoolYears === 9 && !s.decisions.includes('zhongkao') && !s.flags.zk) { s.flags.zk = true; cnAfterNine(s); if (s.pending || !s.inSchool) return; }
+    if (s.flags.vocational && s.schoolYears >= s.schoolPlan) { leaveSchool(s, '你从职业学校毕业了'); return; }
+    if (s.education === 3) { if (s.schoolYears >= s.schoolPlan) { if (s.flags.master) { log(s, '你研究生毕业了。'); s.knowledge = clamp(s.knowledge + 5); leaveSchool(s, '毕业后你开始找工作'); } else if (cnMainland(s)) { log(s, '你从大学毕业了。'); cnAfterUni(s); } else { log(s, '你从大学毕业了。'); leaveSchool(s, '毕业后你开始找工作'); } } return; }
     if (s.schoolYears >= 12) {
-        offer(s, 'after', '中学读完了', '接下来的路要自己选。', [option('申请大学', {}, '录取并不容易，还要一笔学费', 'learn', 'apply', s.schoolPlan > 12 ? 4 : 1), option('学一门手艺', {}, '早点有收入', 'hobby', 'trade'), option('直接去工作', {}, '', 'work', 'leave')]);
+        if (cnMainland(s)) offer(s, 'after', '高考', '六月，考了两天。教室外面站满了等着的家长。', [option('填志愿，上大学', {}, '能不能录取要看分数', 'learn', 'apply', s.schoolPlan > 12 ? 4 : 2), option('学一门手艺', {}, '早点有收入', 'hobby', 'trade'), option('直接去工作', {}, '', 'work', 'leave')]);
+        else offer(s, 'after', '中学读完了', '接下来的路要自己选。', [option('申请大学', {}, '录取并不容易，还要一笔学费', 'learn', 'apply', s.schoolPlan > 12 ? 4 : 1), option('学一门手艺', {}, '早点有收入', 'hobby', 'trade'), option('直接去工作', {}, '', 'work', 'leave')]);
         return;
     }
     if (s.schoolYears >= s.schoolPlan) {
@@ -393,7 +456,7 @@ function autoFocus(s) {
 }
 // 日常片段：同一句用过就不再出现，整组用完才重新开始。
 function daily(s) {
-    const key = s.age < 13 ? 'child' : s.age < 20 ? 'teen' : s.age < 65 ? 'adult' : 'elder', pool = DAILY[key], used = s.flags['d' + key] || (s.flags['d' + key] = []);
+    const key = s.age < 13 ? 'child' : s.age < 20 ? 'teen' : s.age < 65 ? 'adult' : 'elder', pool = s.cn && !s.abroad ? cnDailyPool(s, key).concat(DAILY[key].slice(0, 6)) : DAILY[key], used = s.flags['d' + key] || (s.flags['d' + key] = []);
     if (used.length >= pool.length) used.length = 0;
     const left = pool.map((_, i) => i).filter(i => !used.includes(i)), i = pick(s, left);
     used.push(i); log(s, pool[i]);
@@ -406,6 +469,7 @@ function completeYear(s) {
     if (s.age >= 18 && s.income > 0) { const gain = s.income * (s.focus === 'work' ? 1.06 : 1.02); s.income = Math.round(gain); s.assets = Math.round(s.assets + gain * .18 - (s.children ? gain * .04 : 0)); }
     if (random(s) < yearlyRisk(s) * (s.war ? 1.6 : 1) || s.age >= 115) { if (s.war && chance(s, .4)) s.flags.warDeath = true; endLife(s); return; }
     if (s.age < 15) childhood(s);
+    if (s.cn) { cnChildhood(s); cnAdult(s); }
     schooling(s);
     work(s);
     family(s);
@@ -435,7 +499,8 @@ exports.nextDecision = nextDecision;
 function endLife(s) {
     s.mode = 'result'; s.alive = false; s.pending = null; s.queue = [];
     s.cause = causeOfDeath(s);
-    log(s, `你在${s.age}岁时因${s.cause}离开了这个世界。` + fact(`该地区出生时预期寿命约${num(area(s).le, 72)}岁`));
+    const here = area(s);
+    log(s, `你在${s.age}岁时因${s.cause}离开了这个世界。` + (here.cn ? cnFact(`${here.ko}出生时预期寿命约${num(here.le, 72)}岁`, here.hukou ? CENSUS : '当地统计部门') : fact(`该地区出生时预期寿命约${num(here.le, 72)}岁`)));
     const records = loadArchive();
     if (!records.some(p => p.id === s.id)) { records.unshift(JSON.parse(JSON.stringify(s))); try { storage.setItem(exports.archiveKey, JSON.stringify(records.slice(0, 50))); } catch { /* 存储已满时只保留当前这一生 */ } }
     save(s);
@@ -451,7 +516,7 @@ function save(s) {
 }
 exports.save = save;
 function load() {
-    try { const s = JSON.parse(storage.getItem(exports.liveKey)); return s && s.version === VERSION && Data.countries.some(c => c.id === s.country) && Array.isArray(s.history) && s.health >= 0 ? s : null; }
+    try { const s = JSON.parse(storage.getItem(exports.liveKey)); return s && s.version === VERSION && (Data.countries.some(c => c.id === s.country) || CHINA.some(c => c.id === s.country)) && Array.isArray(s.history) && s.health >= 0 ? s : null; }
     catch { return null; }
 }
 exports.load = load;

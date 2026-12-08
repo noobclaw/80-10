@@ -14,7 +14,7 @@ export class OneLifeApp extends Component {
     private width=720;private height=1280;private mobile=true;private s:any=null;private screen='home';
     private clock=0;private births!:Label;private deaths!:Label;private ageLabel:Label|null=null;
     private worldPoints:number[][]=[];private dark=false;private effects!:AudioSource;private musicSource!:AudioSource;private tapClip:AudioClip|null=null;private musicOn=true;private musicStarted=false;
-    private options={world:'now',year:2026,draw:'birth',duration:60,origin:'CHN'};
+    private options={world:'now',year:2026,draw:'birth',duration:60,origin:'CHN',mode:'world'};
     private tapTargets:{name:string,x:number,y:number,w:number,h:number}[]=[];
     start():void{
         profiler.hideStats();bindStorage(sys.localStorage);this.s=load();
@@ -97,7 +97,7 @@ export class OneLifeApp extends Component {
         this.world(mapX,mapY,mapW,mapH);this.shares(mapX,mapY+mapH+(m?18:3),mapW);
         const sceneY=m?1160:825;this.pixelScene(x,sceneY,m?660:620,m?130:124,0,true);
         const sy=m?2380:1040;this.text('出生的世界',x,sy,600,55,32,palette.ink,this.body,true);
-        this.text('在今天的世界度过一生。现在的统计会一直延续到最后。',x,sy+60,660,70,20,palette.muted);
+        ([['world','世界 · 80亿人之一'],['china','中国 · 14亿人之一']] as string[][]).forEach((o,i)=>this.button(o[1],x+i*335,sy+62,320,60,()=>{this.options.mode=o[0];this.home();},this.options.mode===o[0]));
         this.text('一段人生的长度',x,sy+130,600,40,23);
         [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*210,sy+180,196,64,()=>{this.options.duration=d;this.home();},this.options.duration===d));
         this.button(this.s?.mode==='life'?'继续这一生':'出生',x,sy+300,660,80,()=>this.beginBirth(),true);
@@ -122,7 +122,7 @@ export class OneLifeApp extends Component {
         this.text('177个国家与地区，每个人都有属于自己的故事。',x,1410,w,80,24);
         this.pixelScene(x,1520,w,150,0,true);this.shares(x,1740,w);
         this.text('出生的世界',x,2480,w,60,40,palette.ink,this.body,true);
-        this.text('在今天的世界度过一生。现在的统计会一直延续到最后。',x,2570,w,110,26,palette.muted);
+        ([['world','世界 · 80亿人之一'],['china','中国 · 14亿人之一']] as string[][]).forEach((o,i)=>this.button(o[1],x+i*335,2580,320,80,()=>{this.options.mode=o[0];this.mobileHome();},this.options.mode===o[0]));
         this.text('一段人生的长度',x,2730,w,50,28);
         [30,60,90].forEach((d,i)=>this.button('约'+(d===60?'1小时':d+'分钟'),x+i*220,2800,200,70,()=>{this.options.duration=d;this.mobileHome();},this.options.duration===d));
         this.button('♪ 轻柔的音乐',x,2930,w,75,()=>{this.musicOn=!this.musicOn;sys.localStorage.setItem('one-life.music',this.musicOn?'on':'off');if(!this.musicOn){this.musicSource.stop();this.musicStarted=false;}this.info('音乐',this.musicOn?'背景音乐已开启。':'背景音乐已关闭。');});

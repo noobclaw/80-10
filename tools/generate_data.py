@@ -68,12 +68,51 @@ def worldbank(cache):
     info={'kind':'worldbank','attribution':'World Bank WDI · 各指标采用最近非空年度','sources':[meta_url,source_url],'retrieved':datetime.datetime.now(datetime.timezone.utc).isoformat(),'indicatorYears':{c['id']:years[c['id']] for c in countries},'assumptions':{'missingIndicators':assumptions,'eysDefault':12,'wh':6,'optionalSeries':OPTIONAL,'conflictFreshYears':FRESH_YEARS,'untranslatedNames':[c['id'] for c in countries if c['id'] not in PLACES['names']],'optionalFailed':optional_missing},'license':'World Bank data terms / CC BY 4.0 where applicable; review each indicator metadata'}
     return countries,cities,info
 
+def china(countries):
+    # One area per provincial-level region. A field the province file does not have yet falls back to the
+    # national row of the country list (and is listed in chinaInfo.fallbacks), never to a made-up number.
+    src=json.loads((ROOT/'data/china/provinces.json').read_text());nat=src['national']
+    base=next((c for c in countries if c['id']=='CHN'),countries[0])
+    known=[p for p in src['provinces'] if p.get('births2024_wan')]
+    mainland_unknown=[p for p in src['provinces'] if not p.get('births2024_wan') and not p.get('kind')]
+    rest=max(0,nat['births2024_wan']-sum(p['births2024_wan'] for p in known if not p.get('kind')))
+    areas=[];fallbacks={};skipped=[]
+    for p in src['provinces']:
+        births=p.get('births2024_wan')
+        if not births:
+            if p.get('kind'):skipped.append(p['name']);continue
+            births=rest/len(mainland_unknown);fallbacks.setdefault(p['name'],[]).append('births (equal share of the unassigned national total, placeholder)')
+        a=dict(base);a.update(id='CN-'+p['name'],ko=p['name'],full=p['full'],cn=True,b=round(births*10000),pop=round((p.get('pop2024_wan') or births*150)))
+        a['hukou']=not p.get('kind')
+        le=p.get('le2024') or p.get('le2020')
+        if p.get('leMale2024') and p.get('leFemale2024'):
+            le=le or round((p['leMale2024']+p['leFemale2024'])/2,2);a['gap']=round(p['leFemale2024']-p['leMale2024'],2)
+        if le:a['le']=le
+        else:fallbacks.setdefault(p['name'],[]).append('le')
+        if p.get('eduYears2020') and p.get('eduYears2020')>0:
+            # The census figure is the mean for everyone aged 15+, old people included; a child born today is expected to
+            # stay longer. Keep the national expected years and shift it by the province's distance from the national mean.
+            a['eys']=round(base.get('eys',12)+(p['eduYears2020']-nat['eduYears2020']),1);a['eduYears']=p['eduYears2020']
+        else:fallbacks.setdefault(p['name'],[]).append('eys')
+        for key,field in (('urb','urbanRate2024'),('u5','u5')):
+            if p.get(field) is not None:a[key]=p[field]
+            else:fallbacks.setdefault(p['name'],[]).append(key)
+        if p.get('incomeUrban2024') and p.get('incomeRural2024'):a['incU']=round(p['incomeUrban2024']/nat['income2024'],3);a['incR']=round(p['incomeRural2024']/nat['income2024'],3)
+        else:
+            if a['hukou']:a['incU']=round(nat['incomeUrban2024']/nat['income2024'],3);a['incR']=round(nat['incomeRural2024']/nat['income2024'],3)
+            fallbacks.setdefault(p['name'],[]).append('income (national urban and rural ratio)')
+        a['flavor']=p['flavor'];a.pop('conf',None)
+        areas.append(a)
+    cities={a['id']:','.join(next(p['cities'] for p in src['provinces'] if p['name']==a['ko'])) for a in areas}
+    return areas,cities,{'note':src['note'],'sources':src['sources'],'fallbacks':fallbacks,'notDrawn':skipped}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--demo',action='store_true');mode.add_argument('--worldbank',action='store_true');args=p.parse_args()
     values=demo() if args.demo else worldbank(ROOT/'data-cache')
     countries,cities,info=values
+    cn_areas,cn_cities,cn_info=china(countries);cities=dict(cities,**cn_cities)
     assert countries and all(math.isfinite(c['le']) and c['b']>0 and c['ppp']>0 for c in countries)
-    text='"use strict";\nmodule.exports = '+json.dumps({'countries':countries,'cities':cities,'dataInfo':info},ensure_ascii=False,separators=(',',':'))+';\n'
+    text='"use strict";\nmodule.exports = '+json.dumps({'countries':countries,'china':cn_areas,'chinaInfo':cn_info,'cities':cities,'dataInfo':info},ensure_ascii=False,separators=(',',':'))+';\n'
     target=ROOT/'assets/scripts/Data.js';target.write_text(text)
     print('Generated',target,'with',len(countries),'countries; mode:',info['kind'])
 if __name__=='__main__':main()
