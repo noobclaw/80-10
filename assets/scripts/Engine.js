@@ -28,9 +28,12 @@ function weighted(s, weights) { const total = weights.reduce((n, w) => n + w, 0)
 
 // ---------- 数据 ----------
 const CHINA = Array.isArray(Data.china) ? Data.china : [];
-const area = s => byId(s.country);
+// 别的年代：Data.eras = { '1960': { CHN: { le, u5, ppp, b, pop, … } } }。有这份数据时，那个年代出生的人用当年的数字。
+const ERAS = Data.eras || {}, eraCache = new Map();
+function inEra(c, era) { const patch = era && ERAS[era] && ERAS[era][c.id]; if (!patch) return c; const k = c.id + '@' + era; if (!eraCache.has(k)) eraCache.set(k, Object.assign({}, c, patch, { key: k })); return eraCache.get(k); }
+const area = s => inEra(byId(s.country), s.era);
 exports.area = area;
-const birthArea = s => byId(s.born || s.country);
+const birthArea = s => inEra(byId(s.born || s.country), s.era);
 exports.birthArea = birthArea;
 const byId = id => Data.countries.find(c => c.id === id) || CHINA.find(c => c.id === id) || Data.countries[0];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
@@ -66,7 +69,7 @@ function hazardCurve(u5, level) { const q = clamp(u5, .5, 400) / 1000, h = []; f
 function lifeFromCurve(h) { let alive = 1, years = 0; for (let a = 0; a < h.length; a++) { years += alive * (1 - h[a] / 2); alive *= 1 - h[a]; } return years; }
 const curveCache = new Map();
 function curveFor(c, sex) {
-    const key = c.id + sex;
+    const key = (c.key || c.id) + sex;
     if (!curveCache.has(key)) {
         const target = clamp(num(c.le, 72) + (sex === '女' ? 1 : -1) * num(c.gap, 4) / 2, 35, 95);
         let lo = 1e-7, hi = .05;
@@ -195,14 +198,16 @@ function migrate(s) {
 
 // ---------- 出生 ----------
 function newPerson(options = {}) {
-    const opt = { seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', gentle: !!options.gentle, theme: Number.isInteger(options.theme) && THEMES[options.theme] ? options.theme : null, year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
+    const era = options.mode !== 'china' && options.era && ERAS[options.era] ? String(options.era) : null;
+    if (era) options = Object.assign({}, options, { year: Number(era) });
+    const opt = { era: era ? Number(era) : null, seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', gentle: !!options.gentle, theme: Number.isInteger(options.theme) && THEMES[options.theme] ? options.theme : null, year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
     const s = { version: VERSION, seed: (options.seed >>> 0) || Math.floor(Math.random() * 4294967295) || 1, mode: 'birth', age: 0, part: 0, speed: 1, paused: false, auto: !!options.auto, focus: 'balance', health: 80, happiness: 52, knowledge: 50, relations: 50, assets: 0, income: 0, education: 0, schoolYears: 0, inSchool: false, job: '学龄前', jobKind: null, partner: null, partnerAge: 0, children: 0, kids: [], grandchildren: 0, ills: [], war: null, refugee: null, born: null, abroad: null, history: [], decisions: [], queue: [], pending: null, halt: false, trail: { p: [], f: [], a: [] }, year: options.year || 2026, duration: options.duration || 60, id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), world: options.world || 'now', origin: options.origin || 'CHN', retired: false, alive: true, flags: {} };
     s.seed0 = s.seed;
-    const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : Data.countries;
+    const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : era ? Data.countries.map(x => inEra(x, era)) : Data.countries;
     let roll = random(s) * list.reduce((n, c) => n + c[field], 0), c = list[list.length - 1];
     for (const entry of list) { roll -= entry[field]; if (roll <= 0) { c = entry; break; } }
     if (options.country) c = byId(options.country);
-    opt.seed = s.seed0; s.opt = opt;
+    opt.seed = s.seed0; s.opt = opt; s.era = era; c = inEra(c, era);
     s.country = c.id;
     s.cn = !!c.cn; s.game = s.cn ? 'china' : 'world';
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
@@ -518,9 +523,9 @@ exports.biography = biography;
 const b64 = { enc: t => (typeof Buffer !== 'undefined' ? Buffer.from(t, 'utf8').toString('base64') : btoa(unescape(encodeURIComponent(t)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), dec: t => { const x = t.replace(/-/g, '+').replace(/_/g, '/'); return typeof Buffer !== 'undefined' ? Buffer.from(x, 'base64').toString('utf8') : decodeURIComponent(escape(atob(x))); } };
 // 数据指纹：规则版本相同但统计数据不同，重演也会不同，所以码里两样都带。
 let TAG = null;
-function dataTag() { if (TAG) return TAG; const t = JSON.stringify([Data.countries, CHINA]); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (TAG = RULES + '.' + (h >>> 0).toString(36)); }
+function dataTag() { if (TAG) return TAG; const t = JSON.stringify(Object.keys(ERAS).length ? [Data.countries, CHINA, ERAS] : [Data.countries, CHINA]); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (TAG = RULES + '.' + (h >>> 0).toString(36)); }
 exports.dataTag = dataTag;
-function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a, o.gentle ? 1 : 0, o.theme == null ? -1 : o.theme])); }
+function lifeCode(s) { const o = s.opt || {}; return b64.enc(JSON.stringify([dataTag(), o.seed, o.mode === 'china' ? 1 : 0, o.draw === 'pop' ? 1 : 0, o.year, o.country, o.quintile, s.age, s.trail.p.map(x => x[0] * 2 + x[1]), s.trail.f, s.trail.a, o.gentle ? 1 : 0, o.theme == null ? -1 : o.theme, o.era || 0])); }
 exports.lifeCode = lifeCode;
 // 重演。成功返回走完（或走到分享时那个年龄）的状态；规则版本不同、数据不同或码被改过时返回 null。
 function replay(code) {
@@ -530,7 +535,7 @@ function replay(code) {
     const keep = storage, noStore = { getItem: () => null, setItem: () => { } };
     storage = noStore;
     try {
-        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined, gentle: v[11] === 1, theme: v[12] >= 0 ? v[12] : undefined });
+        const s = newPerson({ seed: v[1], mode: v[2] ? 'china' : 'world', draw: v[3] ? 'pop' : 'b', year: v[4], country: v[5] || undefined, quintile: v[6] || undefined, gentle: v[11] === 1, theme: v[12] >= 0 ? v[12] : undefined, era: v[13] || undefined });
         if (v[5] && s.country !== v[5]) return null;
         s.mode = 'life'; s.auto = false;
         s.replaying = { p: v[8].map(n => [n >> 1, n & 1]), f: v[9].slice(), a: v[10].slice(), bad: false };
@@ -672,6 +677,7 @@ const THEMES = [
     { name: '种树', age: 9, stat: 'happiness', line: '你亲手种下一棵小树，隔几天就去看它长高了没有。' }
 ];
 exports.themes = THEMES.map(t => t.name);
+exports.eras = () => Object.keys(ERAS).sort();
 exports.themeOfDay = (date = new Date()) => Math.floor(date.getTime() / 864e5 + 8 / 24) % THEMES.length;   // 按北京时间换日
 function completeYear(s) {
     (s.years || (s.years = [])).push(Math.round(s.happiness));   // 每年的幸福，人生馆里画成一排小柱子；不参与任何随机
