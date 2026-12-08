@@ -1,0 +1,905 @@
+{
+ "note": "范围：大陆31个省、自治区、直辖市（国家统计局口径），未包括香港、澳门特别行政区和台湾省。null 表示还没有核对过出处的数值，不得用估计值填。",
+ "sources": {
+  "le": "《中国人口和就业统计年鉴2024》第七次人口普查各地区人均预期寿命（2020年），经腾讯新闻/网易 2025-02-26 转载表核对",
+  "edu": "国家统计局《第七次全国人口普查公报（第六号）》表6-2，15岁及以上人口平均受教育年限（2020年）",
+  "uni": "同上，表6-1，每10万人口中拥有大学（大专及以上）文化程度人数（2020年）",
+  "births": "《中国统计年鉴2025》2024年出生人口，经第一财经 2025-10 报道核对；仅四省"
+ },
+ "national": {
+  "births2024_wan": 954,
+  "birthRate2024": 6.77,
+  "income2024": 41314,
+  "incomeUrban2024": 54188,
+  "incomeRural2024": 23119,
+  "le2020": 77.93,
+  "eduYears2020": 9.91,
+  "source": "国家统计局《2024年居民收入和消费支出情况》、《中国统计年鉴2025》、第七次人口普查"
+ },
+ "provinces": [
+  {
+   "name": "北京",
+   "full": "北京市",
+   "le2020": 82.49,
+   "eduYears2020": 12.64,
+   "uniPer100k2020": 41980,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "东城",
+    "西城",
+    "朝阳",
+    "海淀",
+    "丰台",
+    "通州",
+    "昌平",
+    "顺义"
+   ],
+   "flavor": [
+    "冬天的早晨，你捧着一个烤红薯走在胡同里。",
+    "秋天，满街的银杏叶黄了，你捡了几片夹在书里。",
+    "周末，家里人带你去爬了一次长城。"
+   ]
+  },
+  {
+   "name": "天津",
+   "full": "天津市",
+   "le2020": 81.3,
+   "eduYears2020": 11.29,
+   "uniPer100k2020": 26940,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "和平",
+    "河西",
+    "南开",
+    "河北",
+    "滨海新区",
+    "武清",
+    "宝坻"
+   ],
+   "flavor": [
+    "早点摊上，你学会了自己点一套煎饼果子。",
+    "夏天的傍晚，你在海河边看大人钓鱼。",
+    "茶馆里的相声，你听不太懂，但跟着笑了。"
+   ]
+  },
+  {
+   "name": "河北",
+   "full": "河北省",
+   "le2020": 77.75,
+   "eduYears2020": 9.84,
+   "uniPer100k2020": 12418,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "石家庄",
+    "唐山",
+    "保定",
+    "邯郸",
+    "沧州",
+    "廊坊",
+    "张家口",
+    "承德",
+    "秦皇岛"
+   ],
+   "flavor": [
+    "麦收的时候，田里从早到晚都有人。",
+    "你第一次看见海，是在秦皇岛的夏天。",
+    "冬天屋里烧着暖气，窗外是光秃秃的大平原。"
+   ]
+  },
+  {
+   "name": "山西",
+   "full": "山西省",
+   "le2020": 77.91,
+   "eduYears2020": 10.45,
+   "uniPer100k2020": 17358,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "太原",
+    "大同",
+    "运城",
+    "临汾",
+    "长治",
+    "晋中",
+    "吕梁"
+   ],
+   "flavor": [
+    "家里的醋坛子，从来没有空过。",
+    "你数过，一个月里吃了十几种不一样的面。",
+    "过年时，街上的社火热闹了好几天。"
+   ]
+  },
+  {
+   "name": "内蒙古",
+   "full": "内蒙古自治区",
+   "le2020": 77.56,
+   "eduYears2020": 10.08,
+   "uniPer100k2020": 18688,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "呼和浩特",
+    "包头",
+    "赤峰",
+    "鄂尔多斯",
+    "通辽",
+    "呼伦贝尔",
+    "锡林郭勒"
+   ],
+   "flavor": [
+    "夏天的草原上，那达慕大会开了三天。",
+    "早上一碗热奶茶，是你一天的开始。",
+    "冬天的风很硬，你学会了把围巾裹到眼睛下面。"
+   ]
+  },
+  {
+   "name": "辽宁",
+   "full": "辽宁省",
+   "le2020": 78.68,
+   "eduYears2020": 10.34,
+   "uniPer100k2020": 18216,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "沈阳",
+    "大连",
+    "鞍山",
+    "抚顺",
+    "锦州",
+    "丹东",
+    "营口"
+   ],
+   "flavor": [
+    "入冬前，家里腌了一大缸酸菜。",
+    "你在大连的海边捡了一口袋贝壳。",
+    "澡堂子里泡完，你的脸红得像苹果。"
+   ]
+  },
+  {
+   "name": "吉林",
+   "full": "吉林省",
+   "le2020": 78.41,
+   "eduYears2020": 10.17,
+   "uniPer100k2020": 16738,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "长春",
+    "吉林",
+    "四平",
+    "延边",
+    "通化",
+    "松原",
+    "白城"
+   ],
+   "flavor": [
+    "松花江边的雾凇，你起了个大早去看。",
+    "冬天的第一场雪后，你在楼下堆了个雪人。",
+    "延边的冷面，你一口气吃了一大碗。"
+   ]
+  },
+  {
+   "name": "黑龙江",
+   "full": "黑龙江省",
+   "le2020": 78.25,
+   "eduYears2020": 9.93,
+   "uniPer100k2020": 14793,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "哈尔滨",
+    "齐齐哈尔",
+    "大庆",
+    "牡丹江",
+    "佳木斯",
+    "绥化",
+    "黑河"
+   ],
+   "flavor": [
+    "冰雪大世界的冰滑梯，你排了很久的队。",
+    "外面零下二十多度，屋里热得只穿一件单衣。",
+    "秋天，一望无际的稻田变成了金色。"
+   ]
+  },
+  {
+   "name": "上海",
+   "full": "上海市",
+   "le2020": 82.55,
+   "eduYears2020": 11.81,
+   "uniPer100k2020": 33872,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "黄浦",
+    "徐汇",
+    "静安",
+    "浦东新区",
+    "闵行",
+    "杨浦",
+    "宝山",
+    "嘉定",
+    "松江"
+   ],
+   "flavor": [
+    "弄堂口的生煎，是你上学路上的早饭。",
+    "梅雨天，衣服怎么也晾不干。",
+    "你趴在外滩的栏杆上，看了很久的船。"
+   ]
+  },
+  {
+   "name": "江苏",
+   "full": "江苏省",
+   "le2020": 79.32,
+   "eduYears2020": 10.21,
+   "uniPer100k2020": 18663,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "南京",
+    "苏州",
+    "无锡",
+    "常州",
+    "南通",
+    "徐州",
+    "扬州",
+    "盐城",
+    "淮安"
+   ],
+   "flavor": [
+    "春天，你跟着家里人去看了梧桐絮飘满的街。",
+    "早茶桌上的一笼汤包，你小心地先咬了一个小口。",
+    "园林里的假山，你钻进去就不想出来。"
+   ]
+  },
+  {
+   "name": "浙江",
+   "full": "浙江省",
+   "le2020": 80.19,
+   "eduYears2020": 9.79,
+   "uniPer100k2020": 16990,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "杭州",
+    "宁波",
+    "温州",
+    "绍兴",
+    "金华",
+    "嘉兴",
+    "台州",
+    "湖州",
+    "义乌"
+   ],
+   "flavor": [
+    "清明前后，山上的茶园里都是采茶的人。",
+    "你在西湖边走了一下午，脚都走酸了。",
+    "家门口的小河上，还有人摇着船。"
+   ]
+  },
+  {
+   "name": "安徽",
+   "full": "安徽省",
+   "le2020": 77.96,
+   "eduYears2020": 9.35,
+   "uniPer100k2020": 13280,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "合肥",
+    "芜湖",
+    "蚌埠",
+    "阜阳",
+    "安庆",
+    "黄山",
+    "六安",
+    "亳州"
+   ],
+   "flavor": [
+    "你爬了一次黄山，在山顶等到了日出。",
+    "老街上白墙黑瓦，雨天特别好看。",
+    "家里炖了一锅臭鳜鱼，你一开始不敢下筷子。"
+   ]
+  },
+  {
+   "name": "福建",
+   "full": "福建省",
+   "le2020": 78.49,
+   "eduYears2020": 9.66,
+   "uniPer100k2020": 14148,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "福州",
+    "厦门",
+    "泉州",
+    "漳州",
+    "莆田",
+    "龙岩",
+    "三明",
+    "宁德"
+   ],
+   "flavor": [
+    "饭后一泡功夫茶，大人能聊到很晚。",
+    "台风要来的前一天，家里把窗户都贴上了胶带。",
+    "你在鼓浪屿的小巷里迷了路，却一点也不着急。"
+   ]
+  },
+  {
+   "name": "江西",
+   "full": "江西省",
+   "le2020": 77.64,
+   "eduYears2020": 9.7,
+   "uniPer100k2020": 11897,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "南昌",
+    "赣州",
+    "九江",
+    "上饶",
+    "吉安",
+    "宜春",
+    "景德镇"
+   ],
+   "flavor": [
+    "你在景德镇捏了一个歪歪扭扭的小碗。",
+    "家里的菜，没有一个是不辣的。",
+    "春天，婺源的油菜花开满了山坡。"
+   ]
+  },
+  {
+   "name": "山东",
+   "full": "山东省",
+   "le2020": 79.18,
+   "eduYears2020": 9.75,
+   "uniPer100k2020": 14384,
+   "births2024_wan": 64.9,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "济南",
+    "青岛",
+    "烟台",
+    "潍坊",
+    "临沂",
+    "济宁",
+    "淄博",
+    "威海"
+   ],
+   "flavor": [
+    "春天，潍坊的天上飘满了风筝。",
+    "一张煎饼卷大葱，你吃得满头是汗。",
+    "你在青岛的海边，第一次踩进了海水里。"
+   ]
+  },
+  {
+   "name": "河南",
+   "full": "河南省",
+   "le2020": 77.6,
+   "eduYears2020": 9.79,
+   "uniPer100k2020": 11744,
+   "births2024_wan": 76.2,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "郑州",
+    "洛阳",
+    "南阳",
+    "新乡",
+    "商丘",
+    "周口",
+    "信阳",
+    "开封",
+    "安阳"
+   ],
+   "flavor": [
+    "早上一碗胡辣汤，喝得你直冒汗。",
+    "四月，你去洛阳看了牡丹。",
+    "麦子熟了，整个平原都是黄的。"
+   ]
+  },
+  {
+   "name": "湖北",
+   "full": "湖北省",
+   "le2020": 78.0,
+   "eduYears2020": 10.02,
+   "uniPer100k2020": 15502,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "武汉",
+    "宜昌",
+    "襄阳",
+    "荆州",
+    "黄冈",
+    "十堰",
+    "孝感"
+   ],
+   "flavor": [
+    "过早的摊子上，你端着一碗热干面边走边吃。",
+    "夏天热得像蒸笼，晚上大家都搬竹床到外面乘凉。",
+    "你站在长江大桥上，看江水往东流。"
+   ]
+  },
+  {
+   "name": "湖南",
+   "full": "湖南省",
+   "le2020": 77.88,
+   "eduYears2020": 9.88,
+   "uniPer100k2020": 12239,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "长沙",
+    "衡阳",
+    "株洲",
+    "岳阳",
+    "常德",
+    "邵阳",
+    "湘潭",
+    "张家界"
+   ],
+   "flavor": [
+    "你第一次吃剁椒鱼头，辣得直喝水。",
+    "橘子洲头的烟花，你仰着头看完了一整场。",
+    "冬天没有暖气，一家人围着火盆烤火。"
+   ]
+  },
+  {
+   "name": "广东",
+   "full": "广东省",
+   "le2020": 79.31,
+   "eduYears2020": 10.38,
+   "uniPer100k2020": 15699,
+   "births2024_wan": 113.3,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "广州",
+    "深圳",
+    "东莞",
+    "佛山",
+    "汕头",
+    "惠州",
+    "中山",
+    "湛江",
+    "珠海"
+   ],
+   "flavor": [
+    "周末的早茶，一家人能坐上一个上午。",
+    "回南天，墙上地上都是水珠。",
+    "过年逛花市，你抱回家一盆金桔。"
+   ]
+  },
+  {
+   "name": "广西",
+   "full": "广西壮族自治区",
+   "le2020": 78.06,
+   "eduYears2020": 9.54,
+   "uniPer100k2020": 10806,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "南宁",
+    "桂林",
+    "柳州",
+    "玉林",
+    "梧州",
+    "北海",
+    "百色"
+   ],
+   "flavor": [
+    "三月三那天，街上到处是歌声。",
+    "一碗螺蛳粉，你吃到最后把汤也喝了。",
+    "坐着竹筏漂在漓江上，两边都是山。"
+   ]
+  },
+  {
+   "name": "海南",
+   "full": "海南省",
+   "le2020": 79.05,
+   "eduYears2020": 10.1,
+   "uniPer100k2020": 13919,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "海口",
+    "三亚",
+    "儋州",
+    "琼海",
+    "文昌",
+    "万宁"
+   ],
+   "flavor": [
+    "椰子从树上砍下来，插根吸管就能喝。",
+    "冬天你还穿着短袖，在海边踩浪。",
+    "午后的老爸茶，大人一坐就是半天。"
+   ]
+  },
+  {
+   "name": "重庆",
+   "full": "重庆市",
+   "le2020": 78.56,
+   "eduYears2020": 9.8,
+   "uniPer100k2020": 15412,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "渝中",
+    "江北",
+    "沙坪坝",
+    "九龙坡",
+    "南岸",
+    "渝北",
+    "万州",
+    "涪陵"
+   ],
+   "flavor": [
+    "出门不是上坡就是下坎，你的腿练得很有劲。",
+    "火锅店里热气腾腾，你被辣得直吸气。",
+    "雾很大的早晨，对面的楼只能看见一半。"
+   ]
+  },
+  {
+   "name": "四川",
+   "full": "四川省",
+   "le2020": 77.79,
+   "eduYears2020": 9.24,
+   "uniPer100k2020": 13267,
+   "births2024_wan": 53.6,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "成都",
+    "绵阳",
+    "南充",
+    "宜宾",
+    "泸州",
+    "达州",
+    "乐山",
+    "德阳"
+   ],
+   "flavor": [
+    "茶馆的竹椅上，大人打牌，你在旁边嗑瓜子。",
+    "你第一次看见大熊猫，它正抱着竹子啃。",
+    "冬天难得出太阳，街上的人都出来晒。"
+   ]
+  },
+  {
+   "name": "贵州",
+   "full": "贵州省",
+   "le2020": 75.2,
+   "eduYears2020": 8.75,
+   "uniPer100k2020": 10952,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "贵阳",
+    "遵义",
+    "毕节",
+    "安顺",
+    "六盘水",
+    "黔东南",
+    "铜仁"
+   ],
+   "flavor": [
+    "酸汤鱼端上桌，你闻着就流口水。",
+    "天无三日晴，你的书包里总放着一把伞。",
+    "山路绕了一圈又一圈，你在车上睡着了。"
+   ]
+  },
+  {
+   "name": "云南",
+   "full": "云南省",
+   "le2020": 74.02,
+   "eduYears2020": 8.82,
+   "uniPer100k2020": 11601,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "昆明",
+    "曲靖",
+    "大理",
+    "丽江",
+    "红河",
+    "昭通",
+    "玉溪",
+    "西双版纳"
+   ],
+   "flavor": [
+    "雨季的菌子上市了，家里炒了一大盘。",
+    "一年四季，街上都有卖花的。",
+    "泼水节那天，你从头湿到脚，笑了一整天。"
+   ]
+  },
+  {
+   "name": "西藏",
+   "full": "西藏自治区",
+   "le2020": 72.19,
+   "eduYears2020": 6.75,
+   "uniPer100k2020": 11019,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "拉萨",
+    "日喀则",
+    "林芝",
+    "昌都",
+    "山南",
+    "那曲"
+   ],
+   "flavor": [
+    "天很蓝，云好像伸手就能摸到。",
+    "一碗热酥油茶，喝下去全身都暖了。",
+    "雪顿节那天，一家人去林卡里过了一整天。"
+   ]
+  },
+  {
+   "name": "陕西",
+   "full": "陕西省",
+   "le2020": 77.8,
+   "eduYears2020": 10.26,
+   "uniPer100k2020": 18397,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "西安",
+    "咸阳",
+    "宝鸡",
+    "渭南",
+    "汉中",
+    "榆林",
+    "延安"
+   ],
+   "flavor": [
+    "一碗羊肉泡馍，你自己把馍掰得很碎。",
+    "城墙上，你租了一辆自行车骑了一圈。",
+    "过年时，院子里的锣鼓敲得震天响。"
+   ]
+  },
+  {
+   "name": "甘肃",
+   "full": "甘肃省",
+   "le2020": 75.64,
+   "eduYears2020": 9.13,
+   "uniPer100k2020": 14506,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "兰州",
+    "天水",
+    "酒泉",
+    "张掖",
+    "武威",
+    "庆阳",
+    "敦煌"
+   ],
+   "flavor": [
+    "清早一碗牛肉面，面条的粗细你有自己的讲究。",
+    "黄河从城中间穿过，你在河边扔了很久的石子。",
+    "你去看了沙漠里的月牙泉，沙子烫脚。"
+   ]
+  },
+  {
+   "name": "青海",
+   "full": "青海省",
+   "le2020": 73.96,
+   "eduYears2020": 8.85,
+   "uniPer100k2020": 14880,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "西宁",
+    "海东",
+    "海西",
+    "海南州",
+    "玉树",
+    "格尔木"
+   ],
+   "flavor": [
+    "七月，湖边的油菜花开成了一片金黄。",
+    "你第一次看见那么大的湖，以为是海。",
+    "手抓羊肉端上来，你学着大人的样子用手拿着吃。"
+   ]
+  },
+  {
+   "name": "宁夏",
+   "full": "宁夏回族自治区",
+   "le2020": 76.58,
+   "eduYears2020": 9.81,
+   "uniPer100k2020": 17340,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "银川",
+    "吴忠",
+    "石嘴山",
+    "固原",
+    "中卫"
+   ],
+   "flavor": [
+    "你在沙坡头，从沙丘顶上一路滑下来。",
+    "一碗手抓饭，一盘羊肉，是家里待客的饭。",
+    "秋天，晒枸杞的场院红成一片。"
+   ]
+  },
+  {
+   "name": "新疆",
+   "full": "新疆维吾尔自治区",
+   "le2020": 75.65,
+   "eduYears2020": 10.11,
+   "uniPer100k2020": 16536,
+   "births2024_wan": null,
+   "birthRate2024": null,
+   "pop2024_wan": null,
+   "urbanRate2024": null,
+   "incomeUrban2024": null,
+   "incomeRural2024": null,
+   "u5": null,
+   "cities": [
+    "乌鲁木齐",
+    "喀什",
+    "伊犁",
+    "阿克苏",
+    "昌吉",
+    "库尔勒",
+    "和田",
+    "吐鲁番"
+   ],
+   "flavor": [
+    "夏天晚上十点，天还亮着。",
+    "大巴扎里，你吃了刚出炉的馕。",
+    "葡萄架下面，一家人吃着瓜聊到很晚。"
+   ]
+  }
+ ]
+}
