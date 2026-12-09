@@ -19,7 +19,8 @@ class Node { constructor(name = '') { this.name = name; this.children = []; this
     addChild(c) { c.parent = this; this.children.push(c); } setPosition(x, y) { this.x = x; this.y = y || 0; } get position() { return { x: this.x, y: this.y }; }
     addComponent(C) { const c = loose(new C(this)); this.comps.push(c); return c; } getComponent(C) { return this.comps.find(c => c instanceof C) || null; }
     on(ev, fn, target) { (this.handlers[ev] = this.handlers[ev] || []).push(fn.bind(target)); } off() { }
-    destroy() { this.isValid = false; if (this.parent) { const i = this.parent.children.indexOf(this); if (i >= 0) this.parent.children.splice(i, 1); } } removeFromParent() { this.destroy(); } }
+    setScale(x, y) { this.sx = x; this.sy = y == null ? x : y; }
+    destroy() { const kill = n => { n.isValid = false; n.children.forEach(kill); }; kill(this); if (this.parent) { const i = this.parent.children.indexOf(this); if (i >= 0) this.parent.children.splice(i, 1); } } removeFromParent() { this.destroy(); } }
 Node.EventType = { TOUCH_END: 'touch-end', TOUCH_START: 'touch-start', TOUCH_MOVE: 'touch-move', TOUCH_CANCEL: 'touch-cancel' };
 class Component { constructor() { this.node = new Node('App'); } schedule() { } unschedule() { } scheduleOnce() { } }
 const store = new Map(), frame = { width: 390, height: 844 };

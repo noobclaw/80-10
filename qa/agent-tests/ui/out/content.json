@@ -1,0 +1,198 @@
+[
+ {
+  "id": "C1",
+  "size": "m",
+  "what": "memorial wall: cards online",
+  "verdict": "PASS",
+  "note": "2 cards"
+ },
+ {
+  "id": "C2",
+  "size": "m",
+  "what": "people table: 6 rows with simulated and real numbers",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C3",
+  "size": "m",
+  "what": "birth shares: 9 places with a percentage",
+  "verdict": "PASS",
+  "note": "17.5% 7.1% 5.8% 5.2% 3.5% 3.4% 3.2% 2.7% 2.6%"
+ },
+ {
+  "id": "C4",
+  "size": "m",
+  "what": "online line and daily theme",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C5",
+  "size": "m",
+  "what": "country list: button says \"查看全部177个国家与地区的统计\"",
+  "verdict": "FAIL",
+  "note": "dialog \"177个国家与地区\" lists 12 places (\"按出生人数展示前12位；完整基础统计已接入。\"); there is no paging and no way to see the other 165"
+ },
+ {
+  "id": "C6",
+  "size": "m",
+  "what": "top button \"80亿分之一  重看 ›\" (rewatch)",
+  "verdict": "FAIL",
+  "note": "opens a text dialog only: \"同一秒里的十段人生 / 这十段是本机随机生成的人生。\" — nothing is replayed and no \"ten lives\" sequence exists anywhere in this build"
+ },
+ {
+  "id": "C7",
+  "size": "m",
+  "what": "update notes match the data",
+  "verdict": "PASS",
+  "note": "notes say \"世界 177 个地区、中国 34 个省级地区的真实统计\"; data has 177 / 34; notes version V1.0.1, package.json 1.0.0"
+ },
+ {
+  "id": "C8",
+  "size": "m",
+  "what": "help dialog has the hotline numbers",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C9",
+  "size": "m",
+  "what": "music toggle stores its state and says so",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C10",
+  "size": "m",
+  "what": "offline home: wall, table and online line degrade to text",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C11",
+  "size": "m",
+  "what": "offline 别人的人生 dialog",
+  "verdict": "PASS",
+  "note": "the 随机遇见一段 button is still shown offline; pressing it uses up a free view and does nothing"
+ },
+ {
+  "id": "C12",
+  "size": "m",
+  "what": "empty server: wall and table say so",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C13",
+  "size": "m",
+  "what": "people table with long names and missing real values",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C14",
+  "size": "m",
+  "what": "memorial card with a long name, long headline, 5-digit flowers",
+  "verdict": "FAIL",
+  "note": "overlap: \"Oluwaseun Chukwuemeka-Adeyem  ×  ✿ 12345\" page@(46,1724 288x44) × page@(240,1728 94x30) label/label share 89% of the smaller one"
+ },
+ {
+  "id": "C1",
+  "size": "d",
+  "what": "memorial wall: cards online",
+  "verdict": "PASS",
+  "note": "4 cards"
+ },
+ {
+  "id": "C2",
+  "size": "d",
+  "what": "people table: 6 rows with simulated and real numbers",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C3",
+  "size": "d",
+  "what": "birth shares: 9 places with a percentage",
+  "verdict": "PASS",
+  "note": "17.5% 7.1% 5.8% 5.2% 3.5% 3.4% 3.2% 2.7% 2.6%"
+ },
+ {
+  "id": "C4",
+  "size": "d",
+  "what": "online line and daily theme",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C5",
+  "size": "d",
+  "what": "country list: button says \"查看全部177个国家与地区的统计\"",
+  "verdict": "FAIL",
+  "note": "dialog \"177个国家与地区\" lists 12 places (\"按出生人数展示前12位；完整基础统计已接入。\"); there is no paging and no way to see the other 165"
+ },
+ {
+  "id": "C6",
+  "size": "d",
+  "what": "top button \"80亿分之一  重看 ›\" (rewatch)",
+  "verdict": "FAIL",
+  "note": "opens a text dialog only: \"同一秒里的十段人生 / 不同的出生地，生活从同一刻开始。这十段是本机随机生成的人生。\" — nothing is replayed and no \"ten lives\" sequence exists anywhere in this build"
+ },
+ {
+  "id": "C7",
+  "size": "d",
+  "what": "update notes match the data",
+  "verdict": "PASS",
+  "note": "notes say \"世界 177 个地区、中国 34 个省级地区的真实统计\"; data has 177 / 34; notes version V1.0.1, package.json 1.0.0"
+ },
+ {
+  "id": "C8",
+  "size": "d",
+  "what": "help dialog has the hotline numbers",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C9",
+  "size": "d",
+  "what": "music toggle stores its state and says so",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C10",
+  "size": "d",
+  "what": "offline home: wall, table and online line degrade to text",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C11",
+  "size": "d",
+  "what": "offline 别人的人生 dialog",
+  "verdict": "PASS",
+  "note": "the 随机遇见一段 button is still shown offline; pressing it uses up a free view and does nothing"
+ },
+ {
+  "id": "C12",
+  "size": "d",
+  "what": "empty server: wall and table say so",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C13",
+  "size": "d",
+  "what": "people table with long names and missing real values",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "id": "C14",
+  "size": "d",
+  "what": "memorial card with a long name, long headline, 5-digit flowers",
+  "verdict": "FAIL",
+  "note": "overlap: \"Oluwaseun Chukwuemeka-Adeyem  ×  ✿ 12345\" page@(96,987 273x32) × page@(275,990 94x22) label/label share 66% of the smaller one"
+ }
+]

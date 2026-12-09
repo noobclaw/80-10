@@ -1,0 +1,265 @@
+[
+ {
+  "id": "S1a",
+  "size": "d",
+  "what": "own life in progress → open a memorial card (guest) → home → continue",
+  "verdict": "PASS",
+  "notes": []
+ },
+ {
+  "id": "S1b",
+  "size": "d",
+  "what": "guest via 众生 list and via 随机遇见一段, from a finished own life",
+  "verdict": "PASS",
+  "notes": []
+ },
+ {
+  "id": "S2a",
+  "size": "d",
+  "what": "life in progress → home → 珍藏 → open an old life → 回到首页: can the running life still be continued?",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: home no longer offers \"继续这一生\" — the main button reads \"出生\"; app.s is now the archived life (Diya Singh, mode result)",
+   "storage still holds the running life at this moment: true",
+   "FAIL: after pressing 出生 and choosing a mode the stored life is a new birth (Diya Singh); the running life (age 30) is gone from storage and is not in the archive (false)"
+  ]
+ },
+ {
+  "id": "S2b",
+  "size": "d",
+  "what": "same as S2a, then the app goes to the background (direct call app.hide()) instead of pressing 出生",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: after hide() the stored \"current life\" is Diya Singh (mode result) — the running life was overwritten by the archived one",
+   "FAIL: after a restart the home page does not offer to continue"
+  ]
+ },
+ {
+  "id": "S2c",
+  "size": "d",
+  "what": "archive holds more than 4 lives: are all of them reachable?",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: archive stores 6 lives, the dialog lists 4 and has no paging button"
+  ]
+ },
+ {
+  "id": "S3a",
+  "size": "d",
+  "what": "take-back (悔一步) three times, then a fourth",
+  "verdict": "PASS",
+  "notes": []
+ },
+ {
+  "id": "S3b",
+  "size": "d",
+  "what": "take-back button right after a take-back (same decision again)",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: the restored decision still shows the take-back button; pressing it plays an ad, burns a second use (used=2 of 3) and changes nothing"
+  ]
+ },
+ {
+  "id": "S3c",
+  "size": "d",
+  "what": "take-back from the result page (回到最后一个抉择)",
+  "verdict": "PASS",
+  "notes": [
+   "while the life is running again the archive still lists it as finished at 87 (珍藏 shows it as over)",
+   "ended at 87 first, 87 second; Net.submit called 2 times for the one life (server gets both endings)"
+  ]
+ },
+ {
+  "id": "S3d",
+  "size": "d",
+  "what": "take-back when the ad is refused / closed early",
+  "verdict": "PASS",
+  "notes": [
+   "no message is shown when the ad does not finish; the dialog just stays"
+  ]
+ },
+ {
+  "id": "S4",
+  "size": "d",
+  "what": "reroll birth with an ad; and without one",
+  "verdict": "PASS",
+  "notes": [
+   "返回 → 出生 → mode gives another new birth (true) with 0 extra ads: the paid reroll can be had for free in three taps"
+  ]
+ },
+ {
+  "id": "S5",
+  "size": "d",
+  "what": "relive the same birth (同样的出生再活一次), world and China",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: world: the first life was set to 30 minutes (1 year ≈ 24 s); the relived one runs at 60 minutes (1 year ≈ 49 s) — the chosen length is not carried over",
+   "world: Diya Singh lived to 93, relived to 75",
+   "FAIL: china: the first life was set to 30 minutes (1 year ≈ 23 s); the relived one runs at 60 minutes (1 year ≈ 47 s) — the chosen length is not carried over",
+   "china: 冯柏翰 lived to 89, relived to 87"
+  ]
+ },
+ {
+  "id": "S6a",
+  "size": "d",
+  "what": "viewPass: 3 free per day, 4th asks for an ad and grants 5, ads on",
+  "verdict": "PASS",
+  "notes": [
+   "the day is taken from new Date().toISOString(), i.e. UTC: for a player in China the three free views come back at 08:00, not at midnight (read from code, not run)"
+  ]
+ },
+ {
+  "id": "S6b",
+  "size": "d",
+  "what": "viewPass with ads off: unlimited",
+  "verdict": "PASS",
+  "notes": [
+   "stored counter runs negative: left=-9"
+  ]
+ },
+ {
+  "id": "S6c",
+  "size": "d",
+  "what": "viewPass when the life cannot be fetched, and when the ad is refused",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: three failed fetches used up the three free views (left=0) and showed no message",
+   "refused ad: the tap does nothing and says nothing"
+  ]
+ },
+ {
+  "id": "S7a",
+  "size": "d",
+  "what": "language button while the Traditional table is incomplete (as shipped)",
+  "verdict": "PASS",
+  "notes": [
+   "the button is always drawn (mobile 290x86 at the very top) although the source comment says the switch should not appear before the table is ready",
+   "with one-life.lang=hant stored and an incomplete table the button reads 繁體中文 while all text stays Simplified; pressing it only shows the \"not ready\" dialog, so the label can never be switched back"
+  ]
+ },
+ {
+  "id": "S7b",
+  "size": "d",
+  "what": "language toggle with a table forced complete (harness-only change to the compiled copy)",
+  "verdict": "PASS",
+  "notes": []
+ },
+ {
+  "id": "S8",
+  "size": "d",
+  "what": "compare-birthplace picker: page to the last page, pick, reopen",
+  "verdict": "PASS",
+  "notes": [
+   "reopening always starts on page 1; the chosen place (密克罗尼西亚联邦) is on page 23, 22 taps away, and there is no search or jump"
+  ]
+ },
+ {
+  "id": "S9",
+  "size": "d",
+  "what": "replay film: next to the end, past the end, close, stale timers (timers fired by hand)",
+  "verdict": "PASS",
+  "notes": [
+   "direct call film(s, 12) — an index past the end, which no button can produce — throws TypeError: Cannot read properties of undefined (reading 'age')",
+   "direct call film(s, 9) (one past the end) draws the last scene with the counter \"10 / 9　·　这一生走到了这里\" and a close button: true"
+  ]
+ },
+ {
+  "id": "S10",
+  "size": "d",
+  "what": "share button (发给好友) visibility: platform × network × page",
+  "verdict": "PASS",
+  "notes": [
+   "none/online: own=false guest=false; none/offline: own=false guest=null; wx/online: own=true guest=true; wx/offline: own=false guest=null; tap-no-template/online: own=false guest=false; tap-no-template/offline: own=false guest=null; tap+template/online: own=true guest=true; tap+template/offline: own=false guest=null"
+  ]
+ },
+ {
+  "id": "S10b",
+  "size": "d",
+  "what": "own result page re-renders when the upload answers late (share platform present) while a dialog is open",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: the film dialog the player had open was destroyed by the late re-render of the result page (and the page jumps back to the top)"
+  ]
+ },
+ {
+  "id": "S11",
+  "size": "d",
+  "what": "ad buttons (▶ 看一段视频…) appear only when Ads.ready()",
+  "verdict": "PASS",
+  "notes": []
+ },
+ {
+  "id": "S12",
+  "size": "d",
+  "what": "memorial card tapped, answer arrives after the player has started living",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: the late answer pulled the player off the life page onto the guest result page"
+  ]
+ },
+ {
+  "id": "S13",
+  "size": "d",
+  "what": "settings: length, draw method, no-war, currency — applied to the next life, kept after restart?",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: after a restart the settings are back to defaults (duration 60, draw birth, no-war false, currency USD); only the compare-birthplace, language and music are stored"
+  ]
+ },
+ {
+  "id": "S14",
+  "size": "d",
+  "what": "pause, speed, auto-decide, focus, save: state and storage",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: the desktop life page has no 自动抉择 switch at all (mobile has it in the ⋯ menu)"
+  ]
+ },
+ {
+  "id": "S15",
+  "size": "d",
+  "what": "pauses at 5 / 15 / 30 / 50 / 70 when time runs by itself (update loop, 16×)",
+  "verdict": "PASS",
+  "notes": [
+   "6 lives; pauses shown: {\"5\":6,\"15\":6,\"30\":5,\"50\":3,\"70\":2}"
+  ]
+ },
+ {
+  "id": "S16",
+  "size": "d",
+  "what": "flower on a guest page; offline flower",
+  "verdict": "PASS",
+  "notes": [
+   "5 taps sent 5 flower requests — nothing on the client limits repeated flowers for one life",
+   "offline: the tap changes nothing and gives no message"
+  ]
+ },
+ {
+  "id": "S17",
+  "size": "d",
+  "what": "restart with a life in every phase (birth page, mid-life with a decision open, finished)",
+  "verdict": "PASS",
+  "notes": [
+   "a birth that was shown but not started is dropped on restart (home says 出生 again)",
+   "take-back history is memory only: after a restart the previous decision can no longer be taken back, and the three-per-life count starts again at 0"
+  ]
+ },
+ {
+  "id": "S18",
+  "size": "d",
+  "what": "launched from a share link (?life=…) while an own life is in progress",
+  "verdict": "PASS",
+  "notes": [
+   "an unknown or unreachable shared life simply opens the home page, with no message"
+  ]
+ },
+ {
+  "id": "S19",
+  "size": "d",
+  "what": "home settings tap: is the scroll position kept? (stub only records scrollToOffset calls)",
+  "verdict": "FAIL",
+  "notes": [
+   "FAIL: the page was rebuilt with a new scroll view and no scrollToOffset call (offset now 0); the life page does restore its offset, the home page does not — on a real device the player is probably thrown back to the top after every settings tap (settings sit at y≈1650–2300 of a 2420 px page). Needs a check in the engine."
+  ]
+ }
+]

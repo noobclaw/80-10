@@ -14,7 +14,7 @@ exports.archiveKey = 'one-life.rebuild.archive.v2';
 exports.liveKey = 'one-life.rebuild.current.v2';
 const VERSION = 2;
 // 规则版本：规则或文字一改就要加一。分享码只在同一规则版本、同一份数据下才能原样重演。
-const RULES = '0.3.2';
+const RULES = '0.3.3';
 exports.RULES = RULES;
 
 // ---------- 随机 ----------
@@ -35,6 +35,7 @@ const area = s => inEra(byId(s.country), s.era);
 exports.area = area;
 const birthArea = s => inEra(byId(s.born || s.country), s.era);
 exports.birthArea = birthArea;
+const known = id => Data.countries.some(c => c.id === id) || CHINA.some(c => c.id === id);
 const byId = id => Data.countries.find(c => c.id === id) || CHINA.find(c => c.id === id) || Data.countries[0];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
@@ -139,7 +140,7 @@ function illness(s) {
     const base = clamp((a - 20) / 420 + (75 - s.health) / 500, .004, .2) * (s.war ? 1.5 : 1);
     if (!chance(s, base)) return;
     const young = a < 35, kind = ['ncd', 'com', 'inj'][weighted(s, [mix.ncd * (young ? .35 : 1), mix.com * (young ? 1.6 : 1), mix.inj * (young ? 1.8 : 1)])];
-    const pool = ILLS.filter(i => i[2] === kind && a >= i[3] && (!i[7] || i[7] === s.sex) && !s.ills.some(x => x.id === i[0]));
+    const pool = ILLS.filter(i => i[2] === kind && a >= i[3] && (!i[7] || i[7] === s.sex) && !s.ills.some(x => x.id === i[0]) && (i[0] !== 'malaria' || mix.com > .2));
     if (!pool.length) return;
     const [id, name, , , hit, drain] = pick(s, pool);
     s.health = clamp(s.health - hit);
@@ -152,7 +153,7 @@ function illness(s) {
 function causeOfDeath(s) {
     if (s.age <= 5) return '幼年疾病';
     if (s.flags.warDeath) return '战乱';
-    const deadly = s.ills.filter(i => (ILLS.find(x => x[0] === i.id) || [])[6]);
+    const deadly = s.ills.filter(i => (ILLS.find(x => x[0] === i.id) || [])[6] && (i.kind !== 'com' || s.age - i.since <= 3));
     if (deadly.length && chance(s, .8)) { const i = deadly[weighted(s, deadly.map(x => (x.treated ? 1 : 2.5) * (x.kind === 'inj' ? .1 : 1)))]; return i.kind === 'inj' ? '旧伤的并发症' : i.name; }
     if (s.age >= 88) return '年老体衰';
     const mix = causeMix(area(s));
@@ -198,6 +199,10 @@ function migrate(s) {
 
 // ---------- 出生 ----------
 function newPerson(options = {}) {
+    options = Object.assign({}, options);
+    if (!(Number.isInteger(options.quintile) && options.quintile >= 1 && options.quintile <= 5)) delete options.quintile;
+    if (!(Number.isInteger(options.year) && options.year >= 1900 && options.year <= 2100)) delete options.year;
+    if (!(typeof options.country === 'string' && known(options.country))) delete options.country;
     const era = options.mode !== 'china' && options.era && ERAS[options.era] ? String(options.era) : null;
     if (era) options = Object.assign({}, options, { year: Number(era) });
     const opt = { era: era ? Number(era) : null, seed: 0, mode: options.mode === 'china' ? 'china' : 'world', draw: options.draw === 'pop' ? 'pop' : 'b', gentle: !!options.gentle, theme: Number.isInteger(options.theme) && THEMES[options.theme] ? options.theme : null, year: options.year || 2026, country: options.country || null, quintile: options.quintile || null };
@@ -212,7 +217,7 @@ function newPerson(options = {}) {
     s.cn = !!c.cn; s.game = s.cn ? 'china' : 'world';
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
-    s.urban = random(s) * 100 < num(c.urb, 50);
+    s.urban = random(s) * 100 < num(c.urb, 50) || c.region === 'hk' || c.region === 'mo';
     s.city = s.urban ? cityOf(s, c) : '乡村';
     s.name = nameFor(s, c.id, s.sex);
     s.temper = pick(s, Object.keys(TEMPERS));
@@ -300,7 +305,7 @@ const pay = (s, kind) => Math.round(ppp(s) * JOBS[kind].pay * (.75 + .25 * s.wea
 const jobText = kind => (kind === 'farm' ? '开始务农' : '成为' + JOBS[kind].n);
 function startJob(s, kind) { s.jobKind = kind; s.job = JOBS[kind].n; s.income = pay(s, kind); s.inSchool = false; }
 function firstJob(s) {
-    const c = area(s), farmShare = clamp(num(c.agr, 20) / 100 * (s.urban ? .25 : 1.9), 0, .95);
+    const c = area(s), farmShare = c.region === 'hk' || c.region === 'mo' ? 0 : clamp(num(c.agr, 20) / 100 * (s.urban ? .25 : 1.9), 0, .95);   // 香港、澳门是城市，不安排务农
     if (chance(s, farmShare) && s.education < 3) return 'farm';
     if (s.education >= 3) return chance(s, .35 + s.knowledge / 250) ? 'pro' : chance(s, .6) ? 'tech' : 'clerk';
     if (s.education === 2) return chance(s, .25 + (s.flags.prep ? .2 : 0)) ? 'clerk' : chance(s, .45) ? 'craft' : 'service';
@@ -335,7 +340,7 @@ const ACTS = {
     },
     retake(s) { s.flags.retook = true; s.flags.retakeAt = s.age + 1; s.inSchool = false; s.job = '备考'; },
     trade(s) { s.knowledge = clamp(s.knowledge + 3); s.flags.prep = true; leaveSchool(s, '你去学了一门手艺'); },
-    partner(s) { if (cnMainland(s) && !s.flags.hadPartner) offer(s, 'wedding', '两家坐下来商量婚事', '彩礼、房子、酒席，一样一样地谈。', [option('办得体面些', { relations: 4 }, '要花掉不少积蓄', 'family', 'wedBig'), option('一切从简', { happiness: 1 }, '', 'rest', 'wedSmall')]); if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.partnerSince = s.age; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = s.age + Math.round(gauss(s) * 3); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
+    partner(s) { if (cnMainland(s) && !s.flags.hadPartner) offer(s, 'wedding', '两家坐下来商量婚事', '彩礼、房子、酒席，一样一样地谈。', [option('办得体面些', { relations: 4 }, '要花掉不少积蓄', 'family', 'wedBig'), option('一切从简', { happiness: 1 }, '', 'rest', 'wedSmall')]); if (s.flags.hadPartner) s.flags.remarried = true; s.flags.hadPartner = true; s.partner = '伴侣'; s.flags.partnerSince = s.age; s.flags.kidWait = Math.max(s.flags.kidWait || 0, s.age + 1); s.partnerAge = Math.max(18, s.age + Math.round(clamp(gauss(s), -2, 2) * 3)); s.partnerDies = Math.max(s.age + 1, drawDeathAge(s, area(s), s.sex === '女' ? '男' : '女', Math.max(16, s.partnerAge)) - (s.partnerAge - s.age)); },
     child(s) { addChild(s); },
     city(s) { s.urban = true; s.city = cityOf(s, area(s)); if (s.jobKind === 'farm') startJob(s, chance(s, .6) ? 'manual' : 'service'); else s.income = Math.round(s.income * 1.2); },
     treat(s) { s.assets -= 500; const ill = s.ills[s.ills.length - 1]; if (ill) ill.treated = true; },
@@ -347,7 +352,7 @@ const ACTS = {
     workOn(s) { s.flags.lateRetire = s.age + 5; }
 };
 function leaveSchool(s, text) {
-    if (cnMainland(s) && s.hukou === '农村' && !s.urban && s.age >= 15 && s.age <= 24 && s.education < 3 && !s.flags.outAsked && text !== '你留在了本地') { s.flags.outAsked = true; s.inSchool = false; s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0; log(s, `${text}，上了${s.schoolYears}年学。`); offer(s, 'goout', '老乡叫你一起出去', '外省的厂里在招人，包吃住。', [option('跟着去', { relations: -4 }, '挣得多，离家远', 'work', 'factoryOut'), option('留在本地', { relations: 2 }, '', 'family', 'stayLocal')]); return; }
+    if (cnMainland(s) && s.hukou === '农村' && !s.urban && s.age >= 16 && s.age <= 24 && s.education < 3 && !s.flags.outAsked && text !== '你留在了本地') { s.flags.outAsked = true; s.inSchool = false; s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0; log(s, `${text}，上了${s.schoolYears}年学。`); offer(s, 'goout', '老乡叫你一起出去', '外省的厂里在招人，包吃住。', [option('跟着去', { relations: -4 }, '挣得多，离家远', 'work', 'factoryOut'), option('留在本地', { relations: 2 }, '', 'family', 'stayLocal')]); return; }
     if (s.education < 3) s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0;
     s.inSchool = false;
     if (s.age < 15) { s.job = '在家帮忙'; log(s, `${text}，上了${s.schoolYears}年学。` + eduFact(s)); return; }
@@ -379,13 +384,13 @@ function cnChildhood(s) {
     const a = s.age;
     if (!cnMainland(s) || s.hukou !== '农村' || s.flags.cnKid || a < 1 || a > 12 || s.urban) return;
     if (chance(s, CN.leftBehind / 8)) { s.flags.cnKid = 'left'; s.relations = clamp(s.relations - 6); s.happiness = clamp(s.happiness - 5); log(s, '爸妈去外地打工了，你留在老家，跟着爷爷奶奶过。过年的时候他们才回来。', true); }
-    else if (chance(s, CN.follow / 8)) { s.flags.cnKid = 'follow'; s.urban = true; s.city = cityOf(s, area(s)); s.inc = num(area(s).incU, 1); s.knowledge = clamp(s.knowledge + 3); s.relations = clamp(s.relations - 3); log(s, `爸妈带你去了${s.city}，你在城里上学。户口还在老家。`, true); }
+    else if (chance(s, CN.follow / 8)) { s.flags.cnKid = 'follow'; s.urban = true; s.city = cityOf(s, area(s)); s.inc = num(area(s).incU, 1); s.knowledge = clamp(s.knowledge + 3); s.relations = clamp(s.relations - 3); log(s, a < 6 ? `爸妈带你去了${s.city}，你在城里长大。户口还在老家。` : `爸妈带你去了${s.city}，你在城里上学。户口还在老家。`, true); }
 }
 function cnAfterNine(s) {
     // 初中毕业：普通高中，还是职业学校
     const p = clamp(CN.highSchool + (s.knowledge - 55) / 120 + (s.quintile - 3) * .04 + (s.urban ? .06 : -.06), .12, .95);
     if (chance(s, p)) { s.schoolPlan = Math.max(s.schoolPlan, 12); log(s, '中考成绩出来了，你考上了普通高中。'); return; }
-    offer(s, 'zhongkao', '中考没过普高线', '分数差了一些。接下来有两条路。', [option('去读职业学校', { knowledge: 2 }, '三年后带着一门技术出来', 'learn', 'vocational'), option('出去打工', {}, '', 'work', 'leave')]);
+    offer(s, 'zhongkao', '中考没过普高线', '分数差了一些。接下来有两条路。', [option('去读职业学校', { knowledge: 2 }, '三年后带着一门技术出来', 'learn', 'vocational'), option(s.age < 16 ? '不读了，先在家帮忙' : '出去打工', {}, s.age < 16 ? '到十六岁才能出去找活' : '', 'work', 'leave')]);
 }
 function cnAfterUni(s) {
     offer(s, 'aftergrad', '毕业这一年', '宿舍里的人各有各的打算。', [option('直接找工作', {}, '', 'work', 'gradWork'), option('考研', { happiness: -2, knowledge: 3 }, '再备考一年，不一定考得上', 'learn', 'gradExam'), option('考公务员', { happiness: -2 }, '很多人报名，录取的很少', 'rest', 'civilExam')]);
@@ -443,8 +448,9 @@ function headline(s, jobs, edu) {
     if (s.abroad != null) return `离开故乡，在${area(s).ko}度过后半生的人生`;
     if (s.history.some(h => h.text.includes('难民营'))) return '在战火里逃过难的人生';
     if (jobs.length >= 3) return `做过${jobs.length}种工作，最后是${last}的人生`;
-    if (last && kids >= 3) return `一边当${last}，一边养大${kids}个孩子的人生`;
-    if (last) return `做了大半辈子${last}的人生`;
+    const farm = last === '务农', did = farm ? '种地' : `当${last}`;
+    if (last && kids >= 3) return `一边${did}，一边养大${kids}个孩子的人生`;
+    if (last) return s.age >= 50 ? (farm ? '种了大半辈子地的人生' : `做了大半辈子${last}的人生`) : (farm ? '种过地的人生' : `做过${last}的人生`);
     if (kids) return `养育了${kids}个孩子的人生`;
     return s.age >= 60 ? '平平常常走到老的人生' : '走得有些早的人生';
 }
@@ -531,7 +537,14 @@ exports.lifeCode = lifeCode;
 function replay(code) {
     let v;
     try { v = JSON.parse(b64.dec(String(code))); } catch { return null; }
-    if (!Array.isArray(v) || v[0] !== dataTag() || !Array.isArray(v[8]) || v[8].length > 400 || !Array.isArray(v[9]) || !Array.isArray(v[10]) || !(v[7] >= 0 && v[7] <= 116)) return null;
+    // 码里每一格都只能是规定的类型和范围：别人提交的码会被服务器公开，不能让任何自由文字混进来。
+    const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi, bit = x => x === 0 || x === 1;
+    if (!Array.isArray(v) || v.length !== 14 || v[0] !== dataTag()) return null;
+    if (!int(v[1], 1, 4294967295) || !bit(v[2]) || !bit(v[3]) || !int(v[4], 1900, 2100) || !(v[5] === null || (typeof v[5] === 'string' && known(v[5]))) || !(v[6] === null || int(v[6], 1, 5)) || !int(v[7], 0, 116)) return null;
+    if (!Array.isArray(v[8]) || v[8].length > 400 || !v[8].every(n => int(n, 0, 63))) return null;
+    if (!Array.isArray(v[9]) || v[9].length > 130 || !v[9].every(e => Array.isArray(e) && e.length === 2 && int(e[0], 0, 116) && typeof e[1] === 'string' && Object.prototype.hasOwnProperty.call(FOCUS_FX, e[1]))) return null;
+    if (!Array.isArray(v[10]) || v[10].length > 130 || !v[10].every(e => Array.isArray(e) && e.length === 2 && int(e[0], 0, 116) && bit(e[1]))) return null;
+    if (!bit(v[11]) || !int(v[12], -1, THEMES.length - 1) || !(v[13] === 0 || (int(v[13], 1, 3000) && ERAS[v[13]]))) return null;
     const keep = storage, noStore = { getItem: () => null, setItem: () => { } };
     storage = noStore;
     try {
@@ -550,6 +563,7 @@ function replay(code) {
         }
         const ok = !s.replaying.bad && s.age === v[7] && !s.replaying.p.length;
         delete s.replaying;
+        s.trail = { p: v[8].map(n => [n >> 1, n & 1]), f: v[9].map(e => [e[0], e[1]]), a: v[10].map(e => [e[0], e[1]]) };   // 重演出来的人生带着同一份足迹，再生成的码和原来的一样
         return ok ? s : null;
     } catch { return null; } finally { storage = keep; }
 }
@@ -596,6 +610,7 @@ function schooling(s) {
         return;
     }
     if (s.schoolYears >= s.schoolPlan) {
+        if (cnMainland(s) && s.schoolYears < 9) { s.schoolPlan = 9; return; }   // 九年义务教育
         if (s.quintile === 1 && chance(s, .6)) { leaveSchool(s, '家里供不起了，你离开了学校'); return; }
         offer(s, 'stay' + s.schoolYears, '家里希望你回来帮忙', `你已经上了${s.schoolYears}年学。继续读下去，家里要多撑几年。`, [option('想办法继续读', { happiness: -2, relations: -2 }, '家里会更紧', 'learn', 'stay'), option('回家帮忙', { relations: 3 }, '', 'family', 'leave')], true);
     }
@@ -609,7 +624,7 @@ function childhood(s) {
 }
 function work(s) {
     const c = area(s), a = s.age;
-    if (s.retired || s.inSchool || a < 15 || s.refugee) return;
+    if (s.retired || s.inSchool || a < (s.cn ? 16 : 15) || s.refugee) return;
     if (!s.jobKind && a >= 65) { s.retired = true; s.job = '退休'; return; }
     if (!s.jobKind) {
         if (s.job === '备考') return;
@@ -626,11 +641,11 @@ function work(s) {
 function family(s) {
     const a = s.age, c = area(s);
     for (const [who, at, key] of [['母亲', s.motherDies, 'm'], ['父亲', s.fatherDies, 'f']]) if (a === at && !s.flags['lost' + key]) {
-        s.flags['lost' + key] = true; s[key === 'm' ? 'motherGone' : 'fatherGone'] = a; s.happiness = clamp(s.happiness - (a < 18 ? 14 : 8)); if (a < 18) s.schoolPlan = Math.min(s.schoolPlan, s.schoolYears + 2);
+        s.flags['lost' + key] = true; s[key === 'm' ? 'motherGone' : 'fatherGone'] = a; s.happiness = clamp(s.happiness - (a < 18 ? 14 : 8)); if (a < 18) s.schoolPlan = Math.max(cnMainland(s) ? 9 : 0, Math.min(s.schoolPlan, s.schoolYears + 2));
         log(s, `你的${who}去世了。`, true);
         if (s.flags.lostm && s.flags.lostf && a >= 18) { const left = Math.round(ppp(s) * s.wealth * .5); s.assets += left; if (left > 0) log(s, '父母留下的东西分到了你手里。'); }
     }
-    if (!s.partner && !s.refugee && a >= 18 && a <= (s.flags.hadPartner ? 72 : 48) && a >= (s.flags.meetWait || 0) && chance(s, clamp(.09 + s.relations / 450, .06, .3) * (s.flags.hadPartner ? .45 : 1))) offer(s, 'meet' + a, s.flags.hadPartner ? '又遇见一个人' : '遇见一个人', s.flags.hadPartner ? '你没想过还会再有这样的心情。' : '和这个人待在一起，时间过得很快。', [option('走近一些', { relations: 8, happiness: 7 }, '', 'family', 'partner', 2), option('先顾好自己', { knowledge: 3 }, '', 'work', 'solo')], true);
+    if (!s.partner && !s.refugee && a >= (cnMainland(s) ? (s.sex === '男' ? 22 : 20) : 18) && a <= (s.flags.hadPartner ? 72 : 48) && a >= (s.flags.meetWait || 0) && chance(s, clamp(.09 + s.relations / 450, .06, .3) * (s.flags.hadPartner ? .45 : 1))) offer(s, 'meet' + a, s.flags.hadPartner ? '又遇见一个人' : '遇见一个人', s.flags.hadPartner ? '你没想过还会再有这样的心情。' : '和这个人待在一起，时间过得很快。', [option('走近一些', { relations: 8, happiness: 7 }, '', 'family', 'partner', 2), option('先顾好自己', { knowledge: 3 }, '', 'work', 'solo')], true);
     if (s.partner && a === s.partnerDies) { s.partner = null; s.flags.meetWait = a + 3; s.happiness = clamp(s.happiness - 12); s.relations = clamp(s.relations - 6); log(s, '你的伴侣去世了。', true); }
     if (s.partner && a < 55 && s.relations < 28 && chance(s, .06)) { s.partner = null; s.flags.meetWait = a + 2; s.happiness = clamp(s.happiness - 6); log(s, '你和伴侣分开了。', true); }
     if (s.partner && a >= 18 && a <= 42 && s.kids.length < s.wantKids && a >= (s.flags.kidWait || 0) && chance(s, .42)) { if (!s.kids.length) offer(s, 'child', '要不要孩子', '你们开始认真谈这件事。', [option('要一个孩子', {}, '', 'family', 'child', 2), option('再等等', { relations: 3 }, '', 'work', 'wait')], true); else addChild(s); }
@@ -659,10 +674,23 @@ function autoFocus(s) {
     s.focus = s.health < 40 && fs.includes('health') ? 'health' : fs[weighted(s, fs.map(f => likes[FOCUS_KIND[f]] || 1))];
 }
 // 日常片段：同一句用过就不再出现，整组用完才重新开始。
+// 一句日常要和这个人的处境对得上：没有孩子就不出现「孩子们回来看你」，伴侣不在了就不出现「老伴」，没在上学就不写课堂。
+function fits(s, line) {
+    const a = s.age;
+    if (/孙/.test(line) && !s.grandchildren) return false;
+    if (a >= 20 && /孩子|晚辈/.test(line) && !s.kids.some(k => k.alive)) return false;
+    if (/老伴|伴侣|爱人|两口子/.test(line) && !s.partner) return false;
+    if (/爸妈|父母|给家里打|家里人/.test(line) && s.motherGone && s.fatherGone) return false;
+    if (a >= 20 && /加班|同事|工作上|搭档|顶了一次班|单位|下班|工资/.test(line) && !s.jobKind) return false;
+    if (/体育课|考试|卷子|老师|班里|同桌|放学|作业|课/.test(line) && !s.inSchool) return false;
+    return true;
+}
 function daily(s) {
-    const key = s.age < 13 ? 'child' : s.age < 20 ? 'teen' : s.age < 65 ? 'adult' : 'elder', pool = s.cn && !s.abroad ? cnDailyPool(s, key).concat(DAILY[key].slice(0, 6)) : DAILY[key], used = s.flags['d' + key] || (s.flags['d' + key] = []);
+    const key = s.age < 13 ? 'child' : s.age < 20 ? 'teen' : s.age < 65 ? 'adult' : 'elder', pool = cnMainland(s) ? cnDailyPool(s, key).concat(DAILY[key].slice(0, 6)) : s.cn && !s.abroad ? localLines(s, key).concat(DAILY[key]) : DAILY[key], used = s.flags['d' + key] || (s.flags['d' + key] = []);
     if (used.length >= pool.length) used.length = 0;
-    const left = pool.map((_, i) => i).filter(i => !used.includes(i)), i = pick(s, left);
+    const left = pool.map((_, i) => i).filter(i => !used.includes(i) && fits(s, pool[i]));
+    if (!left.length) return;
+    const i = pick(s, left);
     used.push(i); log(s, pool[i]);
 }
 const ALBUM_AGES = [0, 6, 12, 18, 25, 35, 50, 65, 80, 95];
@@ -686,7 +714,8 @@ function completeYear(s) {
     if (th && s.age === th.age) { s[th.stat] = clamp(s[th.stat] + 4); log(s, th.line, true); }
     FACT_CN = !!area(s).cn;
     // 记下这一年结束时的重心和是否自动：重演一生时照着走。
-    if (s.replaying) { const f = s.replaying.f, a = s.replaying.a; if (f.length && f[0][0] === s.age) s.focus = f.shift()[1]; if (a.length && a[0][0] === s.age) s.auto = !!a.shift()[1]; }
+    // 重演时每年开头都把重心和自动摆回当时的样子（不只在变化的那一年），这样中途被抉择改过又被玩家点回来的情况也对得上。
+    if (s.replaying) { const r = s.replaying; if (r.f.length && r.f[0][0] === s.age) r.focus = r.f.shift()[1]; if (r.a.length && r.a[0][0] === s.age) r.auto = !!r.a.shift()[1]; if (r.focus != null) s.focus = r.focus; if (r.auto != null) s.auto = r.auto; }
     else { const t = s.trail; if (!t.f.length || t.f[t.f.length - 1][1] !== s.focus) t.f.push([s.age, s.focus]); if (!t.a.length || !!t.a[t.a.length - 1][1] !== !!s.auto) t.a.push([s.age, s.auto ? 1 : 0]); }
     s.age++; s.part = 0;
     const fx = FOCUS_FX[s.focus] || FOCUS_FX.balance;
@@ -741,13 +770,22 @@ function save(s) {
     catch { return false; }
 }
 exports.save = save;
+// 存档要过这一关才用：缺字段、类型不对、数字坏掉的一律当作没有存档，免得走到一半出错。
+function sound(s) {
+    const n = x => typeof x === 'number' && Number.isFinite(x), arr = Array.isArray;
+    return !!s && typeof s === 'object' && s.version === VERSION && typeof s.country === 'string' && known(s.country) && (s.born == null || known(s.born))
+        && ['birth', 'life', 'result'].includes(s.mode) && Number.isInteger(s.age) && s.age >= 0 && s.age <= 130 && ['health', 'happiness', 'knowledge', 'relations', 'assets', 'income', 'seed', 'year', 'part', 'speed'].every(k => n(s[k]))
+        && Number.isInteger(s.quintile) && s.quintile >= 1 && s.quintile <= 5 && typeof s.name === 'string' && typeof s.sex === 'string' && typeof s.focus === 'string' && Object.prototype.hasOwnProperty.call(FOCUS_FX, s.focus)
+        && arr(s.history) && s.history.every(h => h && typeof h.text === 'string' && n(h.age)) && arr(s.kids) && arr(s.peers) && arr(s.queue || []) && s.flags && typeof s.flags === 'object' && !arr(s.flags)
+        && s.trail && arr(s.trail.p) && arr(s.trail.f) && arr(s.trail.a) && s.opt && typeof s.opt === 'object' && (s.pending == null || (typeof s.pending === 'object' && arr(s.pending.choices) && s.pending.choices.length > 0));
+}
 function load() {
-    try { const s = JSON.parse(storage.getItem(exports.liveKey)); return s && s.version === VERSION && (Data.countries.some(c => c.id === s.country) || CHINA.some(c => c.id === s.country)) && Array.isArray(s.history) && s.health >= 0 ? s : null; }
+    try { const s = JSON.parse(storage.getItem(exports.liveKey)); return sound(s) ? s : null; }
     catch { return null; }
 }
 exports.load = load;
 function loadArchive() {
-    try { const x = JSON.parse(storage.getItem(exports.archiveKey) || '[]'); return Array.isArray(x) ? x : []; }
+    try { const x = JSON.parse(storage.getItem(exports.archiveKey) || '[]'); return Array.isArray(x) ? x.filter(sound) : []; }
     catch { return []; }
 }
 exports.loadArchive = loadArchive;

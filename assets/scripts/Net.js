@@ -3,7 +3,11 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 let BASE = 'https://mgbtc.com/life-api';
 function setBase(url) { BASE = String(url).replace(/\/+$/, ''); }
+// 玩家同意隐私说明之前，一个请求都不发。
+let enabled = false;
+function setEnabled(on) { enabled = !!on; }
 function request(method, path, body) {
+    if (!enabled) return Promise.resolve(null);
     return new Promise(resolve => {
         const url = BASE + path, done = v => resolve(v == null ? null : v);
         try {
@@ -30,5 +34,5 @@ const random = tag => request('GET', '/lives/random' + (tag ? '?tag=' + encodeUR
 const stats = game => request('GET', '/stats' + (game ? '?game=' + encodeURIComponent(game) : ''));
 // 报个到（顺便说一声刚在哪里出生），拿回此刻在线人数和最近的动态。
 const now = (id, born) => request('POST', '/now', { id, born: born || undefined });
-exports.setBase = setBase; exports.submit = submit; exports.list = list; exports.get = get; exports.flower = flower; exports.stats = stats; exports.random = random; exports.now = now;
-exports.default = { setBase, submit, list, get, flower, stats, random, now };
+exports.setBase = setBase; exports.setEnabled = setEnabled; exports.submit = submit; exports.list = list; exports.get = get; exports.flower = flower; exports.stats = stats; exports.random = random; exports.now = now;
+exports.default = { setBase, setEnabled, submit, list, get, flower, stats, random, now };

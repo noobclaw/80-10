@@ -1,0 +1,1021 @@
+{
+ "tag": "d_china_ads-off_offline",
+ "states": [
+  {
+   "sig": "home/idle",
+   "start": "fresh",
+   "path": [],
+   "buttons": 20
+  },
+  {
+   "sig": "home/living",
+   "start": "livingHome",
+   "path": [],
+   "buttons": 20
+  },
+  {
+   "sig": "life/china/grown/run/manual/ + decision",
+   "start": "lifeUndo",
+   "path": [],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/undo",
+   "start": "ownResult",
+   "path": [],
+   "buttons": 5
+  },
+  {
+   "sig": "home/idle + info:同一秒里的十段人生",
+   "start": "fresh",
+   "path": [
+    "80亿分之一  重看 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + archive:empty",
+   "start": "fresh",
+   "path": [
+    "珍藏 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + others:none",
+   "start": "fresh",
+   "path": [
+    "众生 ›"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/idle + info:画面与语言",
+   "start": "fresh",
+   "path": [
+    "◐  简体中文"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + chooser",
+   "start": "fresh",
+   "path": [
+    "出生"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "home/idle + info:音乐",
+   "start": "fresh",
+   "path": [
+    "♪ 轻柔的音乐"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + countries",
+   "start": "fresh",
+   "path": [
+    "查看全部177个国家与地区的统计"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + origin:first",
+   "start": "fresh",
+   "path": [
+    "拿来对比的出生地：中国 ›"
+   ],
+   "buttons": 10
+  },
+  {
+   "sig": "home/idle + info:这是怎么运作的？",
+   "start": "fresh",
+   "path": [
+    "这是怎么运作的？ ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + info:如果你正难受",
+   "start": "fresh",
+   "path": [
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + info:提供意见",
+   "start": "fresh",
+   "path": [
+    "提供意见"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + info:更新说明",
+   "start": "fresh",
+   "path": [
+    "更新说明"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + info:同一秒里的十段人生",
+   "start": "livingHome",
+   "path": [
+    "80亿分之一  重看 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + archive:list",
+   "start": "livingHome",
+   "path": [
+    "珍藏 ›"
+   ],
+   "buttons": 5
+  },
+  {
+   "sig": "home/living + others:none",
+   "start": "livingHome",
+   "path": [
+    "众生 ›"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/living + info:画面与语言",
+   "start": "livingHome",
+   "path": [
+    "◐  简体中文"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/grown/paused/manual/",
+   "start": "livingHome",
+   "path": [
+    "继续这一生"
+   ],
+   "buttons": 14
+  },
+  {
+   "sig": "home/living + info:音乐",
+   "start": "livingHome",
+   "path": [
+    "♪ 轻柔的音乐"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + countries",
+   "start": "livingHome",
+   "path": [
+    "查看全部177个国家与地区的统计"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + origin:first",
+   "start": "livingHome",
+   "path": [
+    "拿来对比的出生地：中国 ›"
+   ],
+   "buttons": 10
+  },
+  {
+   "sig": "home/living + info:这是怎么运作的？",
+   "start": "livingHome",
+   "path": [
+    "这是怎么运作的？ ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + info:如果你正难受",
+   "start": "livingHome",
+   "path": [
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + info:提供意见",
+   "start": "livingHome",
+   "path": [
+    "提供意见"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + info:更新说明",
+   "start": "livingHome",
+   "path": [
+    "更新说明"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/grown/run/manual/",
+   "start": "lifeUndo",
+   "path": [
+    "要一个孩子"
+   ],
+   "buttons": 14
+  },
+  {
+   "sig": "result/own/ + chooser",
+   "start": "ownResult",
+   "path": [
+    "再出生一次"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "result/own/undo + others:none",
+   "start": "ownResult",
+   "path": [
+    "看看别人的人生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/undo + archive:list",
+   "start": "ownResult",
+   "path": [
+    "追思馆"
+   ],
+   "buttons": 5
+  },
+  {
+   "sig": "result/own/undo + film:first",
+   "start": "ownResult",
+   "path": [
+    "▷ 回放这一生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "birth/world",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "世界 · 80亿人之一"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "birth/china",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "中国 · 14亿人之一"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/idle + origin:mid",
+   "start": "fresh",
+   "path": [
+    "拿来对比的出生地：中国 ›",
+    "下一页 ›"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "result/own/",
+   "start": "livingHome",
+   "path": [
+    "珍藏 ›",
+    "任语嫣 · 98岁 · 江苏"
+   ],
+   "buttons": 5
+  },
+  {
+   "sig": "home/living + origin:mid",
+   "start": "livingHome",
+   "path": [
+    "拿来对比的出生地：中国 ›",
+    "下一页 ›"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "result/own/undo + film:mid",
+   "start": "ownResult",
+   "path": [
+    "▷ 回放这一生",
+    "下一幕 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/world/baby/run/manual/",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "世界 · 80亿人之一",
+    "开始这一生"
+   ],
+   "buttons": 8
+  },
+  {
+   "sig": "life/china/baby/run/manual/",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "中国 · 14亿人之一",
+    "开始这一生"
+   ],
+   "buttons": 8
+  },
+  {
+   "sig": "result/own/ + others:none",
+   "start": "livingHome",
+   "path": [
+    "珍藏 ›",
+    "任语嫣 · 98岁 · 江苏",
+    "看看别人的人生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/ + archive:list",
+   "start": "livingHome",
+   "path": [
+    "珍藏 ›",
+    "任语嫣 · 98岁 · 江苏",
+    "追思馆"
+   ],
+   "buttons": 5
+  },
+  {
+   "sig": "result/own/ + film:first",
+   "start": "livingHome",
+   "path": [
+    "珍藏 ›",
+    "任语嫣 · 98岁 · 江苏",
+    "▷ 回放这一生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "life/world/baby/paused/manual/",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "❚❚ 暂停"
+   ],
+   "buttons": 8
+  },
+  {
+   "sig": "life/china/baby/paused/manual/",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "❚❚ 暂停"
+   ],
+   "buttons": 8
+  },
+  {
+   "sig": "life/china/baby/run/manual/ + decision",
+   "start": "fresh",
+   "path": [
+    "出生",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "下一个抉择 »"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "result/own/ + film:mid",
+   "start": "livingHome",
+   "path": [
+    "珍藏 ›",
+    "任语嫣 · 98岁 · 江苏",
+    "▷ 回放这一生",
+    "下一幕 ›"
+   ],
+   "buttons": 3
+  }
+ ],
+ "exceptions": [],
+ "stuck": [],
+ "drift": [],
+ "unclosable": [],
+ "layout": {
+  "life/china/grown/run/manual/ + decision": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   },
+   {
+    "check": "below-page",
+    "text": "26岁",
+    "where": "page@(440,1585 65x35)",
+    "detail": "bottom 1620 > page height 1580",
+    "score": 40
+   },
+   {
+    "check": "below-page",
+    "text": "新工作不如预想，收入反而少了一些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   }
+  ],
+  "result/own/undo": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3136",
+    "detail": "content ends at 2646, page is 3136 tall: 490 px of empty scroll",
+    "score": 490.03999999999996
+   }
+  ],
+  "life/china/grown/paused/manual/": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   },
+   {
+    "check": "below-page",
+    "text": "18岁",
+    "where": "page@(440,1585 65x35)",
+    "detail": "bottom 1620 > page height 1580",
+    "score": 40
+   },
+   {
+    "check": "below-page",
+    "text": "遇见一个人：先顾好自己。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   }
+  ],
+  "life/china/grown/run/manual/": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   },
+   {
+    "check": "below-page",
+    "text": "26岁",
+    "where": "page@(440,1585 65x35)",
+    "detail": "bottom 1620 > page height 1580",
+    "score": 40
+   },
+   {
+    "check": "below-page",
+    "text": "两家坐下来商量婚事：一切从简。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   }
+  ],
+  "result/own/ + chooser": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3136",
+    "detail": "content ends at 2646, page is 3136 tall: 490 px of empty scroll",
+    "score": 490.03999999999996
+   }
+  ],
+  "result/own/undo + others:none": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3136",
+    "detail": "content ends at 2646, page is 3136 tall: 490 px of empty scroll",
+    "score": 490.03999999999996
+   }
+  ],
+  "result/own/undo + archive:list": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3136",
+    "detail": "content ends at 2646, page is 3136 tall: 490 px of empty scroll",
+    "score": 490.03999999999996
+   }
+  ],
+  "result/own/undo + film:first": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3136",
+    "detail": "content ends at 2646, page is 3136 tall: 490 px of empty scroll",
+    "score": 490.03999999999996
+   }
+  ],
+  "result/own/": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3142, page is 3650 tall: 508 px of empty scroll",
+    "score": 507.72000000000025
+   }
+  ],
+  "result/own/undo + film:mid": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3136",
+    "detail": "content ends at 2646, page is 3136 tall: 490 px of empty scroll",
+    "score": 490.03999999999996
+   }
+  ],
+  "life/world/baby/run/manual/": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   }
+  ],
+  "life/china/baby/run/manual/": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   }
+  ],
+  "result/own/ + others:none": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3142, page is 3650 tall: 508 px of empty scroll",
+    "score": 507.72000000000025
+   }
+  ],
+  "result/own/ + archive:list": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3142, page is 3650 tall: 508 px of empty scroll",
+    "score": 507.72000000000025
+   }
+  ],
+  "result/own/ + film:first": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3142, page is 3650 tall: 508 px of empty scroll",
+    "score": 507.72000000000025
+   }
+  ],
+  "life/world/baby/paused/manual/": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   }
+  ],
+  "life/china/baby/paused/manual/": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   }
+  ],
+  "life/china/baby/run/manual/ + decision": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   }
+  ],
+  "result/own/ + film:mid": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3142, page is 3650 tall: 508 px of empty scroll",
+    "score": 507.72000000000025
+   }
+  ]
+ },
+ "badText": {},
+ "labelsBySig": {
+  "home/idle": [
+   "80亿分之一  重看 ›",
+   "珍藏 ›",
+   "众生 ›",
+   "◐  简体中文",
+   "出生",
+   "♪ 轻柔的音乐",
+   "查看全部 ›",
+   "查看全部177个国家与地区的统计",
+   "约30分钟",
+   "约1小时",
+   "约90分钟",
+   "此刻出生的婴儿",
+   "现在活着的人",
+   "这一生不出现战乱",
+   "拿来对比的出生地：中国 ›",
+   "金额显示：美元",
+   "这是怎么运作的？ ›",
+   "如果你正难受",
+   "提供意见",
+   "更新说明"
+  ],
+  "home/living": [
+   "80亿分之一  重看 ›",
+   "珍藏 ›",
+   "众生 ›",
+   "◐  简体中文",
+   "继续这一生",
+   "♪ 轻柔的音乐",
+   "查看全部 ›",
+   "查看全部177个国家与地区的统计",
+   "约30分钟",
+   "约1小时",
+   "约90分钟",
+   "此刻出生的婴儿",
+   "现在活着的人",
+   "这一生不出现战乱",
+   "拿来对比的出生地：中国 ›",
+   "金额显示：美元",
+   "这是怎么运作的？ ›",
+   "如果你正难受",
+   "提供意见",
+   "更新说明"
+  ],
+  "life/china/grown/run/manual/ + decision": [
+   "要一个孩子",
+   "再等等"
+  ],
+  "result/own/undo": [
+   "再出生一次",
+   "看看别人的人生",
+   "追思馆",
+   "▷ 回放这一生",
+   "回到首页"
+  ],
+  "home/idle + info:同一秒里的十段人生": [
+   "知道了"
+  ],
+  "home/idle + archive:empty": [
+   "返回"
+  ],
+  "home/idle + others:none": [
+   "返回",
+   "随机遇见一段"
+  ],
+  "home/idle + info:画面与语言": [
+   "知道了"
+  ],
+  "home/idle + chooser": [
+   "世界 · 80亿人之一",
+   "中国 · 14亿人之一",
+   "再想想"
+  ],
+  "home/idle + info:音乐": [
+   "知道了"
+  ],
+  "home/idle + countries": [
+   "返回"
+  ],
+  "home/idle + origin:first": [
+   "印度",
+   "中国",
+   "美国",
+   "印度尼西亚",
+   "巴基斯坦",
+   "尼日利亚",
+   "巴西",
+   "孟加拉国",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/idle + info:这是怎么运作的？": [
+   "知道了"
+  ],
+  "home/idle + info:如果你正难受": [
+   "知道了"
+  ],
+  "home/idle + info:提供意见": [
+   "知道了"
+  ],
+  "home/idle + info:更新说明": [
+   "知道了"
+  ],
+  "home/living + info:同一秒里的十段人生": [
+   "知道了"
+  ],
+  "home/living + archive:list": [
+   "任语嫣 · 98岁 · 江苏",
+   "张一鸣 · 78岁 · 山西",
+   "蔡一鸣 · 64岁 · 湖南",
+   "罗佳宁 · 97岁 · 广西",
+   "返回"
+  ],
+  "home/living + others:none": [
+   "返回",
+   "随机遇见一段"
+  ],
+  "home/living + info:画面与语言": [
+   "知道了"
+  ],
+  "life/china/grown/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "努力工作",
+   "平衡生活",
+   "陪伴家人",
+   "照顾健康",
+   "持续学习",
+   "兴趣爱好"
+  ],
+  "home/living + info:音乐": [
+   "知道了"
+  ],
+  "home/living + countries": [
+   "返回"
+  ],
+  "home/living + origin:first": [
+   "印度",
+   "中国",
+   "美国",
+   "印度尼西亚",
+   "巴基斯坦",
+   "尼日利亚",
+   "巴西",
+   "孟加拉国",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/living + info:这是怎么运作的？": [
+   "知道了"
+  ],
+  "home/living + info:如果你正难受": [
+   "知道了"
+  ],
+  "home/living + info:提供意见": [
+   "知道了"
+  ],
+  "home/living + info:更新说明": [
+   "知道了"
+  ],
+  "life/china/grown/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "努力工作",
+   "平衡生活",
+   "陪伴家人",
+   "照顾健康",
+   "持续学习",
+   "兴趣爱好"
+  ],
+  "result/own/ + chooser": [
+   "世界 · 80亿人之一",
+   "中国 · 14亿人之一",
+   "再想想"
+  ],
+  "result/own/undo + others:none": [
+   "返回",
+   "随机遇见一段"
+  ],
+  "result/own/undo + archive:list": [
+   "袁嘉豪 · 94岁 · 广西",
+   "任语嫣 · 98岁 · 江苏",
+   "张一鸣 · 78岁 · 山西",
+   "蔡一鸣 · 64岁 · 湖南",
+   "返回"
+  ],
+  "result/own/undo + film:first": [
+   "下一幕 ›",
+   "关闭"
+  ],
+  "birth/world": [
+   "返回",
+   "开始这一生"
+  ],
+  "birth/china": [
+   "返回",
+   "开始这一生"
+  ],
+  "home/idle + origin:mid": [
+   "俄罗斯",
+   "埃塞俄比亚",
+   "墨西哥",
+   "日本",
+   "埃及",
+   "菲律宾",
+   "刚果（金）",
+   "越南",
+   "‹ 上一页",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/own/": [
+   "再出生一次",
+   "看看别人的人生",
+   "追思馆",
+   "▷ 回放这一生",
+   "回到首页"
+  ],
+  "home/living + origin:mid": [
+   "俄罗斯",
+   "埃塞俄比亚",
+   "墨西哥",
+   "日本",
+   "埃及",
+   "菲律宾",
+   "刚果（金）",
+   "越南",
+   "‹ 上一页",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/own/undo + film:mid": [
+   "‹ 上一幕",
+   "下一幕 ›",
+   "关闭"
+  ],
+  "life/world/baby/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开"
+  ],
+  "life/china/baby/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开"
+  ],
+  "result/own/ + others:none": [
+   "返回",
+   "随机遇见一段"
+  ],
+  "result/own/ + archive:list": [
+   "任语嫣 · 98岁 · 江苏",
+   "张一鸣 · 78岁 · 山西",
+   "蔡一鸣 · 64岁 · 湖南",
+   "罗佳宁 · 97岁 · 广西",
+   "返回"
+  ],
+  "result/own/ + film:first": [
+   "下一幕 ›",
+   "关闭"
+  ],
+  "life/world/baby/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开"
+  ],
+  "life/china/baby/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开"
+  ],
+  "life/china/baby/run/manual/ + decision": [
+   "家里人的怀抱",
+   "院子外面的世界",
+   "能跑能跳的身体"
+  ],
+  "result/own/ + film:mid": [
+   "‹ 上一幕",
+   "下一幕 ›",
+   "关闭"
+  ]
+ },
+ "noEffect": [
+  {
+   "sig": "home/idle",
+   "button": "约1小时",
+   "path": "fresh: → 约1小时",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "home/idle",
+   "button": "此刻出生的婴儿",
+   "path": "fresh: → 此刻出生的婴儿",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "home/living",
+   "button": "约1小时",
+   "path": "livingHome: → 约1小时",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "home/living",
+   "button": "此刻出生的婴儿",
+   "path": "livingHome: → 此刻出生的婴儿",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "life/china/grown/paused/manual/",
+   "button": "1×",
+   "path": "livingHome: 继续这一生 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/paused/manual/",
+   "button": "平衡生活",
+   "path": "livingHome: 继续这一生 → 平衡生活",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/run/manual/",
+   "button": "1×",
+   "path": "lifeUndo: 要一个孩子 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/run/manual/",
+   "button": "平衡生活",
+   "path": "lifeUndo: 要一个孩子 → 平衡生活",
+   "net": ""
+  },
+  {
+   "sig": "life/world/baby/run/manual/",
+   "button": "1×",
+   "path": "fresh: 出生 世界 · 80亿人之一 开始这一生 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/baby/run/manual/",
+   "button": "1×",
+   "path": "fresh: 出生 中国 · 14亿人之一 开始这一生 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/baby/paused/manual/",
+   "button": "1×",
+   "path": "fresh: 出生 世界 · 80亿人之一 开始这一生 ❚❚ 暂停 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/baby/paused/manual/",
+   "button": "1×",
+   "path": "fresh: 出生 中国 · 14亿人之一 开始这一生 ❚❚ 暂停 → 1×",
+   "net": ""
+  }
+ ],
+ "taps": 217,
+ "unexpanded": [],
+ "ms": 35251
+}

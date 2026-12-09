@@ -1,0 +1,2063 @@
+{
+ "tag": "d_china_ads-on_offline_s12",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "life/baby": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   }
+  ],
+  "life + decision": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   },
+   {
+    "check": "below-page",
+    "text": "9岁",
+    "where": "page@(440,1585 65x35)",
+    "detail": "bottom 1620 > page height 1580",
+    "score": 40
+   },
+   {
+    "check": "below-page",
+    "text": "你亲手种下一棵小树，隔几天就去看它长高了没有。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你升入了中学。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "中考成绩出来了，你考上了普通高中。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "晚自习下课，你和同学在校门口买了一份炒饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "高考：直接去工作。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把欠了很久的一笔钱还清了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你加了很久的班，回家时街上已经没什么人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "遇见一个人：走近一些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "两家坐下来商量婚事：办得体面些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "春运的车站里，你拖着箱子挤上了回家的车。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "父亲住院了：请假回去照顾。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "加班到很晚，你在楼下吃了一碗面。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "50岁，停一停：自己的身体。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "15岁，停一停：有人懂我。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "春节联欢晚会开着，你在低头回消息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "高考：学一门手艺。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "年夜饭的桌上，亲戚们挨个问起了你的近况。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你给家里打了个电话，说了些不要紧的话。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要孩子：再等等。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你坐船过了一次三峡。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "新工作不如预想，收入反而少了一些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你的母亲去世了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "双十一那天，你守到零点抢了一样东西。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你得了一张奖状，家里把它贴在了墙上。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你写了很长的一段话，最后没有给任何人看。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "朋友搬走了，你们说好要常联系。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "遇见一个人：先顾好自己。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你带着家人去看了龙门石窟。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "母亲住院了：出钱请人照顾。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "5岁，停一停：家里人的怀抱。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "第一天上学：先找个伴。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "15岁，停一停：我和别人不一样。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你帮同事顶了一次班，对方请你吃了顿饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你回到地里，开始务农。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "冬天，你带着家人去阿勒泰滑了一次雪。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "第一天上学：坐到前排去。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "家里供不起了，你离开了学校，上了6年学。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把饭里不爱吃的东西悄悄挑给了别人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在庙口的小吃摊，吃了一碗卤肉饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "清明那天，你跟着大人去上坟，回来路上摘了一把野花。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你第一次看见海报上的远方，问了大人很多问题。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你给家里换了一台新电视。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "父亲住院了：出钱请人照顾。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你失业了。（全国失业率约4.6%；世界银行 WDI）",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为办公室职员。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "国庆长假，你堵在了高速上。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你的父亲去世了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "同学群里有人发了结婚请帖，你算了算该随多少礼。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "该不该停下来：退休，多陪家人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "广场上的音乐一响，你就知道该下楼了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了肺癌：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "2026年，你出生在河南安阳，家里属于当地最贫困的五分之",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "5岁，停一停：能跑能跳的身体。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你和家里顶了嘴，摔门出去走了很久。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要买房：贷款买房。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为手工艺师。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "体检的单子上多了一项要注意的。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把喜欢的歌抄在了本子的最后一页。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "冬至那天，家里做了一桌菜，比过年还认真。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在城中村的楼下，吃了一碗深夜的肠粉。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你换了工作，成为技术人员。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要孩子：要一个孩子。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "50岁，停一停：身边的人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "该不该停下来：退休，培养新的兴趣。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你的老花镜又换了一副。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你掉了一颗牙，把它小心收了起来。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为体力劳动者。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你个子窜得很快，衣服一年就短了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "老朋友结婚，你坐了很久的车去喝喜酒。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要买房：继续租房。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "另一份工作找上门：去试试。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你换了工作，成为手工艺师。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了肝癌：先改善作息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "高考：填志愿，上大学。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你被录取了。（全国高等教育毛入学率约77%；世界银行 W",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在老家和工作的城市之间，来回了很多趟。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你没能按时打上疫苗。（全国一岁儿童百白破疫苗接种率约97",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "城墙上，你租了一辆自行车骑了一圈。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "中考没过普高线：出去打工。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为服务业员工。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你发现自己擅长一件事，偷偷高兴。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你爬了一次华山，手一直抓着铁链。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "30岁，停一停：一直没放下的人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "父母留下的东西分到了你手里。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "50岁，停一停：还没做完的事。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "第一天上学：盯着窗外的操场。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "早上一碗胡辣汤，喝得你直冒汗。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "麦子熟了，整个平原都是黄的。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "体育课上测八百米，你跑完在操场边坐了很久。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你离开了学校，上了12年学。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你的第一个孩子出生了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把攒下的钱分成几份，写了个条子收好。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "70岁，停一停：够了，我很知足。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "早上去公园，你有一个固定的位置。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在墙上量身高，比去年高了一截。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "母亲住院了：请假回去照顾。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "火锅店里热气腾腾，你被辣得直吸气。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你带朋友坐了一次长江索道。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "另一份工作找上门：留在原处。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "30岁，停一停：咬牙撑过去的那几年。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "过年孩子们都回来了，家里住不下，你很高兴。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你当上了祖辈。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "月考成绩贴出来，你在名单里找了很久。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你第一次自己挣到了钱。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了抑郁症：先改善作息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "班里换座位，你的新同桌话很多。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去了一趟曲阜，在老柏树下走了很久。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "最后一笔房贷还完了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "夏天，你在海边的大排档吃了一盆蛤蜊。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你记不清一位老朋友的名字，想了一下午。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你每天按时去同一个地方走一圈。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "2026年，你出生在湖南的乡村，家里属于当地最富裕的五分",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你学会了一首歌，一路唱着回去。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "有人叫你一起进城：进城。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你的第2个孩子出生了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "这一年你还是没找到稳定的工作。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去张家界，在山顶上看了云海。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "天冷了，你早早把厚衣服翻了出来。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你学会了用手机视频，天天和孙辈说几句话。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你换了工作，成为体力劳动者。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "学校开运动会，你在看台上喊哑了嗓子。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了糖尿病：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去了一趟滕王阁，看了江上的落日。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你从大学毕业了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "考研没有考上。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把一样用了很多年的东西送给了晚辈。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你离开了学校，上了9年学。（广东15岁及以上人口平均受教",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了乳腺癌：先改善作息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "5岁，停一停：院子外面的世界。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "过年，你穿着新衣服挨家挨户拜年，口袋里塞满了糖。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了关节炎：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "早茶桌上的一笼汤包，你小心地先咬了一个小口。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "秋天，你买了几只螃蟹，蒸了一锅。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "30岁，停一停：学到手的本事。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "周末的早茶，一家人能坐上一个上午。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "中考没过普高线：去读职业学校。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "两家坐下来商量婚事：一切从简。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了抑郁症：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了心脏病：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "孩子们回来看你，屋子里热闹了几天。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "暑假的午后，你守着电视等动画片。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "毕业这一年：直接找工作。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "毕业后你开始找工作，成为专业人士。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了肺癌：先改善作息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "该不该停下来：再干几年。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "又遇见一个人：先顾好自己。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "爸妈去外地打工了，你留在老家，跟着爷爷奶奶过。过年的时候",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你从职业学校毕业了，上了12年学。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "老乡叫你一起出去：跟着去。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你坐了很久的车，进了外省的一家工厂。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "15岁，停一停：我能靠自己。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去学了一门手艺，成为手工艺师。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去北海，在银滩上走了很远。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了高血压：先改善作息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你坐在榕树下，听人对了一下午山歌。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "家里希望你回来帮忙：想办法继续读。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为技术人员。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "2026年，你出生在浙江台州，家里属于当地最富裕的五分之",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你离开了学校，上了9年学。（浙江15岁及以上人口平均受教",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "梅雨过后，你把被子全抱出去晒了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "70岁，停一停：还有想弄明白的事。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你泡了一杯新茶，在廊下坐了一上午。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去了土楼，在圆圆的大院子里转了好几圈。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你研究生毕业了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "该不该停下来：退休，认真照顾健康。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "老乡叫你一起出去：留在本地。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了胃癌：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去了一趟少林寺，看了一场武术表演。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "夏天的傍晚，你在外面玩到天黑才回家。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "插秧的时候，你腿上叮了好几只蚂蟥。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "毕业这一年：考公务员。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "笔试没有过线。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你开始找工作，成为技术人员。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "有人叫你一起进城：留在村里。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "夜宵摊上，你点了一盘口味虾。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了糖尿病：先改善作息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你离开了学校，成为手工艺师。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "毕业这一年：考研。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   }
+  ],
+  "life/grown": [
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(420,860 580x850)",
+    "detail": "bottom 1710 > page height 1580",
+    "score": 130
+   },
+   {
+    "check": "below-page",
+    "text": "26岁",
+    "where": "page@(440,1585 65x35)",
+    "detail": "bottom 1620 > page height 1580",
+    "score": 40
+   },
+   {
+    "check": "below-page",
+    "text": "要不要孩子：再等等。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "5岁，停一停：能跑能跳的身体。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "体育课上测八百米，你跑完在操场边坐了很久。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "30岁，停一停：咬牙撑过去的那几年。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "另一份工作找上门：去试试。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "老朋友结婚，你坐了很久的车去喝喜酒。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你失业了。（全国失业率约4.6%；世界银行 WDI）",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "国庆长假，你堵在了高速上。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你加了很久的班，回家时街上已经没什么人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要买房：继续租房。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "5岁，停一停：院子外面的世界。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把饭里不爱吃的东西悄悄挑给了别人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在庙口的小吃摊，吃了一碗卤肉饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "回南天，墙上地上都是水珠。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "体检的单子上多了一项要注意的。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要孩子：要一个孩子。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你给家里换了一台新电视。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你学会了用手机视频，天天和孙辈说几句话。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "晚自习下课，你和同学在校门口买了一份炒饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在老家和工作的城市之间，来回了很多趟。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "双十一那天，你守到零点抢了一样东西。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你没能按时打上疫苗。（全国一岁儿童百白破疫苗接种率约97",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "朋友搬走了，你们说好要常联系。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你帮同事顶了一次班，对方请你吃了顿饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "同学群里有人发了结婚请帖，你算了算该随多少礼。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "加班到很晚，你在楼下吃了一碗面。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你的第一个孩子出生了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把一样用了很多年的东西送给了晚辈。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "火锅店里热气腾腾，你被辣得直吸气。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你带朋友坐了一次长江索道。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "夜里，你站在南山上看了一次满城的灯。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "新工作不如预想，收入反而少了一些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "最后一笔房贷还完了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "孩子们回来看你，屋子里热闹了几天。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "老乡叫你一起出去：跟着去。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "摔伤：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "第一天上学：先找个伴。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为体力劳动者。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "父母留下的东西分到了你手里。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在堂屋里烤着火，剥了一下午橘子。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "遇见一个人：先顾好自己。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去北海，在银滩上走了很远。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "遇见一个人：走近一些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你得了一张奖状，家里把它贴在了墙上。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你找到了工作，成为服务业员工。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "早上一碗拌粉，一碗瓦罐汤，是你最习惯的早饭。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "要不要买房：贷款买房。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "70岁，停一停：还有想弄明白的事。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "30岁，停一停：一直没放下的人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "第一天上学：盯着窗外的操场。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你把欠了很久的一笔钱还清了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "查出了乳腺癌：花钱好好治。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你带着家人去周庄坐了一次船。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "第一天上学：坐到前排去。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你帮家里摘了一天枸杞，手指都染红了。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去贺兰山，看了岩石上的画。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "70岁，停一停：还有想见的人。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "月考成绩贴出来，你在名单里找了很久。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "有人叫你一起进城：进城。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "爸妈去外地打工了，你留在老家，跟着爷爷奶奶过。过年的时候",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "春节联欢晚会开着，你在低头回消息。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你第一次自己挣到了钱。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "年夜饭的桌上，亲戚们挨个问起了你的近况。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "两家坐下来商量婚事：办得体面些。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你升入了中学。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "春运的车站里，你拖着箱子挤上了回家的车。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你在墙上量身高，比去年高了一截。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你发现自己擅长一件事，偷偷高兴。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "过年孩子们都回来了，家里住不下，你很高兴。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "笔试没有过线。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你亲手种下一棵小树，隔几天就去看它长高了没有。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你去九寨沟，看见了蓝得不像真的水。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "你开始找工作，成为专业人士。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   },
+   {
+    "check": "below-page",
+    "text": "父亲住院了：出钱请人照顾。",
+    "where": "page@(515,1585 465x90)",
+    "detail": "bottom 1675 > page height 1580",
+    "score": 95
+   }
+  ],
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,986 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3680",
+    "detail": "content ends at 3300, page is 3680 tall: 380 px of empty scroll",
+    "score": 380.03999999999996
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,986 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是暖橙：大半时候是高兴的。　那天的主题是「",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3252, page is 3650 tall: 398 px of empty scroll",
+    "score": 397.72000000000025
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3228",
+    "detail": "content ends at 2848, page is 3228 tall: 380 px of empty scroll",
+    "score": 380.03999999999996
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3592",
+    "detail": "content ends at 3212, page is 3592 tall: 380 px of empty scroll",
+    "score": 380.03999999999996
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,986 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,986 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是暖橙：大半时候是高兴的。　那天的主题是「",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3252, page is 3650 tall: 398 px of empty scroll",
+    "score": 397.72000000000025
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,986 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3680",
+    "detail": "content ends at 3300, page is 3680 tall: 380 px of empty scroll",
+    "score": 380.03999999999996
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,986 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是暖橙：大半时候是高兴的。　那天的主题是「",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3650",
+    "detail": "content ends at 3252, page is 3650 tall: 398 px of empty scroll",
+    "score": 397.72000000000025
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3228",
+    "detail": "content ends at 2848, page is 3228 tall: 380 px of empty scroll",
+    "score": 380.03999999999996
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,876 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3592",
+    "detail": "content ends at 3212, page is 3592 tall: 380 px of empty scroll",
+    "score": 380.03999999999996
+   }
+  ]
+ },
+ "badText": {
+  "birth": [
+   "邓天佑 · 山西\n韩文博 · 云南\n王建国 · 内蒙古\n刘怡君 · 香港",
+   "韩丽华",
+   "韩思彤",
+   "冯承恩 · 河南\n孙宇航 · 香港\n苏思彤 · 浙江\n韩家乐 · 江苏",
+   "田婉清 · 陕西\n韩佳宁 · 澳门\n周文博 · 黑龙江\n赵诗琪 · 山东",
+   "韩婉清 · 澳门\n潘佳宁 · 山东\n郑天佑 · 湖北\n余静怡 · 河南",
+   "王丽华 · 内蒙古\n林子轩 · 内蒙古\n韩天佑 · 河南\n吕俊杰 · 内蒙古"
+  ],
+  "life/baby": [
+   "2026年 · 韩思彤",
+   "韩思彤",
+   "韩家乐",
+   "韩佳宁",
+   "韩婉清",
+   "韩天佑"
+  ],
+  "life + decision": [
+   "2031年 · 韩思彤",
+   "韩思彤",
+   "韩家乐",
+   "2032年 · 韩思彤",
+   "2040年 · 韩思彤",
+   "2041年 · 韩思彤",
+   "2046年 · 韩思彤",
+   "2047年 · 韩思彤",
+   "2051年 · 韩思彤",
+   "2053年 · 韩思彤",
+   "2054年 · 韩思彤",
+   "2056年 · 韩思彤",
+   "2073年 · 韩思彤",
+   "2076年 · 韩思彤",
+   "2087年 · 韩思彤",
+   "2088年 · 韩思彤",
+   "2096年 · 韩思彤",
+   "2099年 · 韩思彤",
+   "韩佳宁",
+   "韩婉清",
+   "韩天佑"
+  ],
+  "life/grown": [
+   "2040年 · 韩思彤",
+   "韩思彤",
+   "韩家乐",
+   "2053年 · 韩思彤",
+   "2064年 · 韩思彤",
+   "2078年 · 韩思彤",
+   "2094年 · 韩思彤",
+   "2110年 · 韩思彤",
+   "韩佳宁",
+   "韩婉清",
+   "韩天佑"
+  ],
+  "result/own": [
+   "韩思彤"
+  ],
+  "home + chooser": [
+   "韩思彤"
+  ]
+ },
+ "stats": {
+  "decisions": 737,
+  "takeBacks": 40,
+  "rerolls": 8,
+  "films": 10,
+  "filmFrames": 81,
+  "updateTicks": 15074,
+  "nextTaps": 550,
+  "focusTaps": 95,
+  "pauseTaps": 131,
+  "autoLives": 0,
+  "maxChoices": 4,
+  "reflectSeen": {
+   "5": 44,
+   "15": 46,
+   "30": 47,
+   "50": 44,
+   "70": 34
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 37,
+   "max": 100,
+   "mean": 80.8
+  }
+ },
+ "ms": 21685
+}

@@ -1,0 +1,21 @@
+'use strict';
+// T6 mobile vs desktop: which buttons and which fixed texts exist on one layout and not on the other.
+// Buttons come from the crawler output (all states of a screen merged); texts from one scripted life per layout with the same seed.
+const L = require('./lib.cjs'), fs = require('fs'), path = require('path'), dir = path.join(__dirname, 'out');
+const norm = s => s.replace(/^\[card\].*/, '[memorial card]').replace(/^母亲（.*/, '母亲（…） 还有N人 ›').replace(/^拿来对比的出生地：.*/, '拿来对比的出生地：… ›').replace(/^金额显示：.*/, '金额显示：…').replace(/^✓ /, '').replace(/自动抉择：./, '自动抉择：开/关').replace(/^(▶|❚❚)( 继续| 暂停)?$/, '暂停/继续').replace(/^下一个(抉择)? »$/, '下一个(抉择) »').replace(/^继续(这一生)?$/, '继续(这一生)').replace(/^现在活着的(80亿|14亿)?人$/, '现在活着的…人');
+const screenOf = sig => { const [scr, dlg] = sig.split(' + '); const base = scr.split('/')[0] + (scr.startsWith('result') ? '/' + scr.split('/')[1] : ''); if (!dlg) return base; if (/^(decision|origin|film|others|archive|info:(家人与生活|身份纪录))/.test(dlg)) return null; return base + ' + ' + dlg.split(':')[0] + (dlg.startsWith('info') ? ':' + dlg.split(':')[1] : ''); };
+const sets = { m: {}, d: {} };
+for (const f of fs.readdirSync(dir).filter(f => f.startsWith('crawl_'))) { const o = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), size = o.tag[0]; for (const [sig, labels] of Object.entries(o.labelsBySig)) { const k = screenOf(sig); if (!k) continue; const set = sets[size][k] = sets[size][k] || new Set(); for (const l of labels) { if (/^(home|birth|life|result)/.test(k) && !k.includes('+')) { const n = norm(l); if (!Object.values(L.E.focusLabels).includes(n)) set.add(n); else set.add('[focus buttons]'); } } } }
+console.log('BUTTONS (page level, dialogs excluded; ads on and off, online and offline merged)');
+for (const k of [...new Set([...Object.keys(sets.m), ...Object.keys(sets.d)])].filter(k => !k.includes('+')).sort()) { const m = sets.m[k] || new Set(), d = sets.d[k] || new Set(); console.log(`\n[${k}]`); console.log('  mobile only : ' + ([...m].filter(x => !d.has(x)).join(' | ') || '—')); console.log('  desktop only: ' + ([...d].filter(x => !m.has(x)).join(' | ') || '—')); }
+const reach = { m: new Set(), d: new Set() }; for (const size of ['m', 'd']) for (const f of fs.readdirSync(dir).filter(f => f.startsWith('crawl_' + size))) for (const s of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).states) { const dlg = s.sig.split(' + ')[1]; if (dlg) reach[size].add(s.sig.split('/')[0] + ' + ' + dlg.replace(/:(first|mid|last|list|empty|older.*|none)$/, '')); }
+console.log('\nDIALOGS reachable on one layout only'); console.log('  mobile only : ' + ([...reach.m].filter(x => !reach.d.has(x)).join(' | ') || '—')); console.log('  desktop only: ' + ([...reach.d].filter(x => !reach.m.has(x)).join(' | ') || '—'));
+(async () => {
+    L.Ads.setTest(true); L.fakeNet('online'); const txt = { m: {}, d: {} }, strip = s => s.replace(/[0-9０-９]+(\.[0-9]+)?/g, '#');
+    for (const size of ['m', 'd']) { L.setSeed(77); const rand = L.rng(3), app = L.boot(...L.SIZES[size]); await L.settle(); const grab = k => { txt[size][k] = new Set(L.collect(app).items.filter(i => i.kind === 'label' && i.layer !== 'modal').map(i => strip(i.text))); };
+        grab('home'); L.tap(app, '出生', true); L.tap(app, '中国 · 14亿人之一', true); await L.settle(); grab('birth'); L.tap(app, '开始这一生', true);
+        for (let i = 0; i < 3000 && app.screen === 'life'; i++) { if (app.s.pending) { const c = L.tappables(app).filter(t => !/看一段视频/.test(t.text)); L.tapItem(c[Math.floor(rand() * c.length)]); } else { if (app.s.age >= 30 && !txt[size].life) grab('life'); L.tap(app, '下一个'); } } await L.settle(); grab('result'); }
+    console.log('\nFIXED TEXTS (same seed, China life; numbers masked; history lines differ by design and are skipped)');
+    for (const k of ['home', 'birth', 'life', 'result']) { const m = txt.m[k] || new Set(), d = txt.d[k] || new Set(), f = s => s.length <= 40 && !/岁时|。$/.test(s); console.log(`\n[${k}]`); console.log('  mobile only : ' + [...m].filter(x => !d.has(x) && f(x)).map(s => s.replace(/\n/g, '⏎')).join(' | ')); console.log('  desktop only: ' + [...d].filter(x => !m.has(x) && f(x)).map(s => s.replace(/\n/g, '⏎')).join(' | ')); }
+    process.exit(0);
+})();

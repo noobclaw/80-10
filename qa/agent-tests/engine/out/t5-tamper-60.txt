@@ -1,0 +1,68 @@
+codes 240 cases 23295
+truncate               n 2880 null 2880 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+truncate-1             n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+truncate-6             n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+drop-first             n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+flip-char              n 6000 null 4812 same 1129 otherLife 59 GARBAGE 0 THREW 0 maxMs 17
+insert-char            n 960 null 960 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+append-junk            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+non-base64             n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+doubled                n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+version:rules          n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+version:datahash       n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+version:number         n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+version:null           n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+seed+1                 n 240 null 223 same 0 otherLife 17 GARBAGE 0 THREW 0 maxMs 14
+seed:string            n 240 null 222 same 0 otherLife 18 GARBAGE 0 THREW 0 maxMs 7
+seed:0                 n 240 null 231 same 0 otherLife 9 GARBAGE 0 THREW 0 maxMs 8
+seed:float             n 240 null 0 same 240 otherLife 0 GARBAGE 0 THREW 0 maxMs 12
+mode-swapped           n 240 null 229 same 0 otherLife 11 GARBAGE 0 THREW 0 maxMs 9
+year:string            n 240 null 0 same 0 otherLife 0 GARBAGE 240 THREW 0 maxMs 17
+year:huge              n 240 null 0 same 0 otherLife 240 GARBAGE 0 THREW 0 maxMs 15
+year:neg               n 240 null 0 same 0 otherLife 240 GARBAGE 0 THREW 0 maxMs 11
+year:float             n 240 null 0 same 0 otherLife 240 GARBAGE 0 THREW 0 maxMs 13
+year:object            n 240 null 0 same 0 otherLife 0 GARBAGE 240 THREW 0 maxMs 10
+country:unknown        n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 5
+country:number         n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+country:proto          n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+quintile:9             n 240 null 197 same 0 otherLife 0 GARBAGE 43 THREW 0 maxMs 9
+quintile:-1            n 240 null 217 same 0 otherLife 0 GARBAGE 23 THREW 0 maxMs 9
+quintile:2.5           n 240 null 192 same 0 otherLife 0 GARBAGE 48 THREW 0 maxMs 11
+quintile:string        n 240 null 198 same 0 otherLife 0 GARBAGE 42 THREW 0 maxMs 12
+age-1                  n 240 null 0 same 0 otherLife 240 GARBAGE 0 THREW 0 maxMs 13
+age+1                  n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 17
+age:116                n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 16
+age:string             n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 7
+age:float              n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 10
+choices:drop-last      n 240 null 235 same 5 otherLife 0 GARBAGE 0 THREW 0 maxMs 10
+choices:extra          n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 13
+choices:one-changed    n 240 null 126 same 0 otherLife 114 GARBAGE 0 THREW 0 maxMs 9
+choices:auto-bit       n 240 null 188 same 0 otherLife 52 GARBAGE 0 THREW 0 maxMs 7
+choices:401            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+choices:strings        n 240 null 0 same 240 otherLife 0 GARBAGE 0 THREW 0 maxMs 9
+choices:neg            n 240 null 235 same 5 otherLife 0 GARBAGE 0 THREW 0 maxMs 4
+choices:huge-index     n 240 null 235 same 5 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+focus:unknown          n 240 null 133 same 90 otherLife 17 GARBAGE 0 THREW 0 maxMs 12
+focus:proto            n 240 null 223 same 0 otherLife 2 GARBAGE 15 THREW 0 maxMs 15
+focus:not-pairs        n 240 null 0 same 240 otherLife 0 GARBAGE 0 THREW 0 maxMs 11
+focus:nulls            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 3
+focus:huge             n 240 null 78 same 144 otherLife 18 GARBAGE 0 THREW 0 maxMs 480
+auto:garbage           n 240 null 237 same 3 otherLife 0 GARBAGE 0 THREW 0 maxMs 5
+theme:99               n 240 null 0 same 240 otherLife 0 GARBAGE 0 THREW 0 maxMs 12
+theme:string           n 240 null 0 same 240 otherLife 0 GARBAGE 0 THREW 0 maxMs 9
+theme:changed          n 240 null 1 same 9 otherLife 230 GARBAGE 0 THREW 0 maxMs 10
+gentle-flipped         n 240 null 66 same 165 otherLife 9 GARBAGE 0 THREW 0 maxMs 11
+era:1960               n 240 null 0 same 240 otherLife 0 GARBAGE 0 THREW 0 maxMs 11
+short-array            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+json:object            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+json:number            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+json:string            n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+json:deep              n 240 null 240 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 0
+junk-input             n 15 null 15 same 0 otherLife 0 GARBAGE 0 THREW 0 maxMs 1
+   GARBAGE state accepted from tampered code [year:string] 240 => year=abc quintile=3 age=84 assets=-5251 income=0 first line: abc年，你出生在阿富汗的乡村，家里属于当地中等收入，是个女孩。上面有2个兄弟姐妹。 | from {"seed":165109531,"mode":"world"}
+   GARBAGE state accepted from tampered code [year:object] 240 => year=[object Object] quintile=3 age=84 assets=-5251 income=0 first line: [object Object]年，你出生在阿富汗的乡村，家里属于当地中等收入，是个女孩。上面有2个兄弟姐妹。 | from {"seed":165109531,"mode":"world"}
+   GARBAGE state accepted from tampered code [quintile:2.5] 48 => year=2026 quintile=2.5 age=84 assets=NaN income=0 first line: 2026年，你出生在阿富汗的乡村，家里属于当地undefined，是个女孩。上面有2个兄弟姐妹。 | from {"seed":165109531,"mode":"world"}
+   GARBAGE state accepted from tampered code [quintile:string] 42 => year=2026 quintile=3 age=84 assets=-5251 income=0 first line: 2026年，你出生在阿富汗的乡村，家里属于当地中等收入，是个女孩。上面有2个兄弟姐妹。 | from {"seed":165109531,"mode":"world"}
+   GARBAGE state accepted from tampered code [quintile:-1] 23 => year=2026 quintile=-1 age=78 assets=NaN income=NaN first line: 2026年，你出生在印度的乡村，家里属于当地undefined，是个女孩。你是家里第一个孩子。 | from {"seed":192611121,"mode":"world"}
+   GARBAGE state accepted from tampered code [quintile:9] 43 => year=2026 quintile=9 age=70 assets=NaN income=NaN first line: 2026年，你出生在河北的乡村，家里属于当地undefined，是个女孩。你是家里第一个孩子。户口本上写的是农村户口。 | from {"seed":195361280,"mode":"china"}
+   GARBAGE state accepted from tampered code [focus:proto] 15 => year=2026 quintile=2 age=1 assets=0 income=0 first line: 2026年，你出生在印度尼西亚万隆，家里属于当地偏低收入，是个男孩。你是家里第一个孩子。 | from {"seed":264115255,"mode":"world"}

@@ -1,0 +1,2485 @@
+{
+ "tag": "m_china_ads-off_offline_s14",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "life/baby": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "77",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "57",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "50",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "50",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "small-touch",
+    "text": "1×",
+    "where": "fixed@(102,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "2×",
+    "where": "fixed@(158,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "4×",
+    "where": "fixed@(214,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "8×",
+    "where": "fixed@(270,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "12×",
+    "where": "fixed@(326,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "16×",
+    "where": "fixed@(382,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(50,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(112,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(174,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(236,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(298,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(360,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(422,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(484,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(546,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(608,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   }
+  ],
+  "life + decision": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "77",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "65",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "49",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "55",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(50,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(112,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(174,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(236,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(298,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(360,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(422,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(484,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(546,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(608,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "14",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ],
+  "life/grown": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "74",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "50",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "small-touch",
+    "text": "1×",
+    "where": "fixed@(102,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "2×",
+    "where": "fixed@(158,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "4×",
+    "where": "fixed@(214,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "8×",
+    "where": "fixed@(270,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "12×",
+    "where": "fixed@(326,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "small-touch",
+    "text": "16×",
+    "where": "fixed@(382,112 50x73)",
+    "detail": "50x73 design px = 27x40 screen px",
+    "score": 10
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(50,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(112,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(174,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(236,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(298,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(360,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(422,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(484,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(546,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(608,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   }
+  ],
+  "life + menu": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "92",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "74",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "51",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(50,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(112,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(174,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(236,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(298,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(360,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(422,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(484,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(546,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(608,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   }
+  ],
+  "result/own": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5192",
+    "detail": "content ends at 4701, page is 5192 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4628",
+    "detail": "content ends at 4152, page is 4628 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4828",
+    "detail": "content ends at 4337, page is 4828 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5012",
+    "detail": "content ends at 4521, page is 5012 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4808",
+    "detail": "content ends at 4332, page is 4808 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(70,1836 620x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 620x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3308",
+    "detail": "content ends at 2786, page is 3308 tall: 522 px of empty scroll",
+    "score": 521.7600000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4916",
+    "detail": "content ends at 4425, page is 4916 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5008",
+    "detail": "content ends at 4517, page is 5008 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4720",
+    "detail": "content ends at 4244, page is 4720 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4248",
+    "detail": "content ends at 3787, page is 4248 tall: 461 px of empty scroll",
+    "score": 461.27999999999975
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4900",
+    "detail": "content ends at 4424, page is 4900 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3684",
+    "detail": "content ends at 3237, page is 3684 tall: 447 px of empty scroll",
+    "score": 446.52
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5104",
+    "detail": "content ends at 4613, page is 5104 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4064",
+    "detail": "content ends at 3603, page is 4064 tall: 461 px of empty scroll",
+    "score": 461.27999999999975
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5192",
+    "detail": "content ends at 4701, page is 5192 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5012",
+    "detail": "content ends at 4521, page is 5012 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5008",
+    "detail": "content ends at 4517, page is 5008 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4920",
+    "detail": "content ends at 4429, page is 4920 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4716",
+    "detail": "content ends at 4240, page is 4716 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4904",
+    "detail": "content ends at 4428, page is 4904 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4064",
+    "detail": "content ends at 3603, page is 4064 tall: 461 px of empty scroll",
+    "score": 461.27999999999975
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5100",
+    "detail": "content ends at 4609, page is 5100 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5192",
+    "detail": "content ends at 4701, page is 5192 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4628",
+    "detail": "content ends at 4152, page is 4628 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4828",
+    "detail": "content ends at 4337, page is 4828 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5012",
+    "detail": "content ends at 4521, page is 5012 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4808",
+    "detail": "content ends at 4332, page is 4808 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(70,1836 620x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 620x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3308",
+    "detail": "content ends at 2786, page is 3308 tall: 522 px of empty scroll",
+    "score": 521.7600000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4916",
+    "detail": "content ends at 4425, page is 4916 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5008",
+    "detail": "content ends at 4517, page is 5008 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4720",
+    "detail": "content ends at 4244, page is 4720 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4248",
+    "detail": "content ends at 3787, page is 4248 tall: 461 px of empty scroll",
+    "score": 461.27999999999975
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4900",
+    "detail": "content ends at 4424, page is 4900 tall: 476 px of empty scroll",
+    "score": 476.03999999999996
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 3684",
+    "detail": "content ends at 3237, page is 3684 tall: 447 px of empty scroll",
+    "score": 446.52
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 5104",
+    "detail": "content ends at 4613, page is 5104 tall: 491 px of empty scroll",
+    "score": 490.8000000000002
+   },
+   {
+    "check": "blank-tail",
+    "text": "",
+    "where": "page 4064",
+    "detail": "content ends at 3603, page is 4064 tall: 461 px of empty scroll",
+    "score": 461.27999999999975
+   }
+  ],
+  "life + info": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "73",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "55",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "60",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,2987 60x60)",
+    "detail": "bottom 3047 > page height 3000",
+    "score": 47
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3049 60x60)",
+    "detail": "bottom 3109 > page height 3000",
+    "score": 109
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3111 60x60)",
+    "detail": "bottom 3171 > page height 3000",
+    "score": 171
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(50,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(112,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(174,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(236,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(298,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(360,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(422,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(484,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(546,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "below-page",
+    "text": "",
+    "where": "page@(608,3173 60x60)",
+    "detail": "bottom 3233 > page height 3000",
+    "score": 233
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "13",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(50,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(112,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(174,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(236,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(298,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(360,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(422,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(484,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(546,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   },
+   {
+    "check": "overlap",
+    "text": "panel × panel",
+    "where": "page@(30,2530 660x430) × page@(608,2925 60x60)",
+    "detail": "panels share 58% of the smaller one",
+    "score": 0.5833333333333334
+   }
+  ]
+ },
+ "badText": {
+  "birth": [
+   "朱晓雯 · 陕西\n任志强 · 山西\n韩冠宇 · 山东\n周怡君 · 台湾",
+   "韩思彤 · 江西\n彭明哲 · 安徽\n萧天佑 · 福建\n马家乐 · 山东"
+  ],
+  "life/baby": [
+   "韩冠宇",
+   "韩思彤"
+  ],
+  "life + decision": [
+   "韩冠宇",
+   "韩思彤"
+  ],
+  "life + menu": [
+   "韩冠宇"
+  ],
+  "life + info": [
+   "韩冠宇"
+  ],
+  "life/grown": [
+   "韩冠宇",
+   "韩思彤"
+  ]
+ },
+ "stats": {
+  "decisions": 516,
+  "takeBacks": 0,
+  "rerolls": 0,
+  "films": 10,
+  "filmFrames": 84,
+  "updateTicks": 11523,
+  "nextTaps": 404,
+  "focusTaps": 87,
+  "pauseTaps": 80,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "reflectSeen": {
+   "5": 32,
+   "15": 32,
+   "30": 31,
+   "50": 30,
+   "70": 23
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 1,
+   "max": 97,
+   "mean": 73.7
+  }
+ },
+ "ms": 12459
+}

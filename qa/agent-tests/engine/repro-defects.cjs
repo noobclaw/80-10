@@ -1,0 +1,51 @@
+// Deterministic reproductions of the defects listed in qa/AGENT-TEST-engine.md.   usage: node repro-defects.cjs
+const { E, D, mem, store, nullStore, rng } = require('./lib.cjs');
+const hist = s => JSON.stringify(s.history.map(h => h.age + h.text));
+const enc = v => Buffer.from(JSON.stringify(v), 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const dec = c => JSON.parse(Buffer.from(c.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+const auto = o => { const s = E.newPerson(Object.assign({ auto: true }, o)); s.mode = 'life'; for (let g = 0; g < 500 && s.mode === 'life'; g++) E.nextDecision(s); return s; };
+const H = t => console.log('\n=== ' + t + ' ===');
+
+H('D1  replay mismatch: answer a decision that sets the focus, then tap the previous focus again');
+for (let seed = 1, shown = 0; seed < 400 && shown < 2; seed++) {
+  const s = E.newPerson({ seed, mode: 'world' }); s.mode = 'life'; const log = [];
+  for (let g = 0; g < 3000 && s.mode === 'life'; g++) { if (s.pending) { const before = s.focus, id = s.pending.id; E.choose(s, 0); if (s.mode === 'life' && s.focus !== before && E.focuses(s).includes(before)) { log.push(`age ${s.age}: decision ${id} set focus to ${s.focus}; player taps ${before} again`); s.focus = before; } } else E.nextDecision(s); }
+  const r = E.replay(E.lifeCode(s));
+  if (log.length && (!r || hist(r) !== hist(s))) { shown++; console.log(`seed ${seed} world manual, always first choice:`); log.slice(0, 3).forEach(l => console.log('   ' + l)); console.log('   original: died', s.age, s.cause, '| replay:', r ? `died ${r.age} ${r.cause}, same history: ${hist(r) === hist(s)}, same final knowledge: ${r.knowledge === s.knowledge}` : 'null (server answers 422 "cannot replay", the life can never be shared)'); }
+}
+H('D1b same root cause with auto mode on: auto-focus changed the focus, player taps the old one back');
+for (let seed = 1, shown = 0; seed < 400 && shown < 1; seed++) {
+  const s = E.newPerson({ seed, mode: 'china', auto: true }); s.mode = 'life'; let did = null;
+  for (let g = 0; g < 300 && s.mode === 'life'; g++) { const before = s.focus; E.advance(s, s.yearSec * 1000 + 1e-6); if (!did && s.mode === 'life' && s.age > 20 && s.focus !== before && E.focuses(s).includes(before) && s.trail.f[s.trail.f.length - 1][1] === before) { did = `age ${s.age}: auto-focus moved ${before} -> ${s.focus}; player taps ${before}`; s.focus = before; } }
+  const r = E.replay(E.lifeCode(s)); if (did && (!r || hist(r) !== hist(s))) { shown++; console.log(`seed ${seed} china auto:true :: ${did} :: original died ${s.age} ${s.cause} | replay: ${r ? 'different life, died ' + r.age + ' ' + r.cause : 'null'}`); }
+}
+
+H('D2  arbitrary text reaches a replayed (shared) life through the unvalidated "year" slot of the code');
+{ const s = auto({ seed: 2024, mode: 'china' }), v = dec(E.lifeCode(s)); v[4] = '这里可以写任何话。'; const code = enc(v), r = E.replay(code);
+  console.log('code is url-safe and', code.length, 'chars (server accepts 20..4000):', /^[A-Za-z0-9_-]{20,4000}$/.test(code)); console.log('replay ->', r ? r.mode : null); if (r) { const b = E.biography(r); console.log('   first history line :', r.history[r.history.length - 1].text); console.log('   biography title    :', b.title); console.log('   biography line 1   :', b.lines[0]); console.log('   summary.year (public list field):', JSON.stringify(E.summary(r).year)); } }
+H('D3  out-of-range quintile in a code / in newPerson gives NaN money and "undefined" text');
+{ const s = auto({ seed: 2024, mode: 'world' }), v = dec(E.lifeCode(s)); for (const q of [9, 2.5]) { let r = null; for (let sd = 1; sd < 60 && !r; sd++) { const s2 = auto({ seed: sd, quintile: q }); r = E.replay(E.lifeCode(s2)); if (r) console.log(`quintile ${q}, seed ${sd}: replay accepted; age ${r.age}, assets ${r.assets}, income ${r.income}, line: ${r.history[r.history.length - 1].text}`); } } }
+
+H('D4  double tap answers the next queued decision');
+{ let shown = 0; for (let seed = 31337; shown < 1; seed += 104729) { const s = E.newPerson({ seed, mode: 'china' }); s.mode = 'life'; for (let g = 0; g < 3000 && s.mode === 'life' && !shown; g++) { if (!s.pending) { E.nextDecision(s); continue; } if (s.queue.length && s.queue[0].choices.length >= 2 && /meet|child|house|after|abroad|flee|retire|ill-/.test(s.queue[0].id)) { const a = s.pending.id, b = s.queue[0], n = s.decisions.length; E.choose(s, 0); E.choose(s, 0); console.log(`seed ${seed} china manual, age ${s.age}: pending "${a}", queued "${b.id}" (${b.title}). choose(s,0) twice -> decisions recorded: ${s.decisions.slice(n).join(', ')}; the player never saw "${b.title}" but answered "${b.choices[0].label}"`); shown++; } else E.choose(s, 0); } } }
+
+H('D5  death throws when the stored archive contains a null entry');
+{ E.bindStorage(store); mem[E.archiveKey] = '[null]'; const s = E.newPerson({ seed: 7, auto: true }); s.mode = 'life'; try { for (let g = 0; g < 500 && s.mode === 'life'; g++) E.nextDecision(s); console.log('no throw'); } catch (e) { console.log('nextDecision threw:', e.message, '| state now: mode', s.mode, 'age', s.age, 'cause', s.cause, '| live save written:', (JSON.parse(mem[E.liveKey] || '{}').mode)); } delete mem[E.archiveKey]; delete mem[E.liveKey]; E.bindStorage(nullStore); }
+H('D6  load() accepts a save with missing fields, then the next year throws');
+{ E.bindStorage(store); for (const k of ['flags', 'kids', 'trail', 'peers']) { const s = E.newPerson({ seed: 8675309, mode: 'china' }); s.mode = 'life'; for (let g = 0; g < 40; g++) { if (s.pending) E.choose(s, 0); else E.advance(s, s.yearSec * 1000 + 1e-6); } E.save(s); const o = JSON.parse(mem[E.liveKey]); delete o[k]; mem[E.liveKey] = JSON.stringify(o); const l = E.load(); try { for (let g = 0; g < 50 && l.mode === 'life'; g++) { if (l.pending) E.choose(l, 0); else E.nextDecision(l); } console.log(k, 'no throw'); } catch (e) { console.log(`save without "${k}": load() returned a state (not null); playing on threw: ${e.message}`); } } E.bindStorage(nullStore); }
+
+H('D7  partner far too young');
+for (let seed = 700001, shown = 0; shown < 3; seed += 7919) { const s = E.newPerson({ seed, mode: 'world', auto: true }); s.mode = 'life'; for (let g = 0; g < 200 && s.mode === 'life'; g++) { const had = !!s.partner; E.advance(s, s.yearSec * 1000 + 1e-6); if (!had && s.partner && s.partnerAge < 13) { const p = E.sceneModel(s).people.find(x => x.role === 'partner'); console.log(`seed ${seed} world auto: at ${s.age} you pair up; partnerAge ${s.partnerAge}; sceneModel partner age ${p && p.age}`); shown++; break; } } }
+H('D8  civil servant missing from summary / biography / memorial');
+for (let seed = 700001, shown = 0; shown < 2; seed += 7919) { const s = auto({ seed, mode: 'china' }); if (s.history.some(h => /考上了公务员/.test(h.text)) && s.job !== '待业') { const m = E.summary(s), b = E.biography(s); if (!m.jobs.includes('公务员')) { console.log(`seed ${seed} china auto: passed the exam at ${s.history.find(h => /考上了公务员/.test(h.text)).age}; jobs=${JSON.stringify(m.jobs)} lastJob=${m.lastJob} headline="${m.headline}" bio2="${b.lines[1]}" things=${E.memorial(s).things.map(t => t.name)}`); shown++; } } }
+H('D9  university student inside a refugee camp (retake year + flight)');
+{ const o = { seed: 1396873, mode: 'world', auto: false, country: 'ISR' }, s = E.newPerson(o), r = rng(o.seed ^ 0x9e3779b9); s.mode = 'life'; for (let g = 0; g < 2000 && s.mode === 'life'; g++) { if (s.pending) { E.choose(s, Math.floor(r() * s.pending.choices.length)); continue; } E.advance(s, s.yearSec * 1000 / s.speed * (1 - s.part) + 1e-6); if (s.inSchool && s.refugee) { console.log(JSON.stringify(o), '(tester choices: rng(seed ^ 0x9e3779b9), see lib.cjs) age', s.age, 'job', s.job, 'city', s.city, 'phase', E.phase(s), 'scene place', E.sceneModel(s).place, 'home', E.sceneModel(s).home); s.history.slice(0, 7).reverse().forEach(h => console.log('   ', h.age, h.text)); break; } } }
+H('D10 malaria where it does not occur, and death from an infection decades old');
+for (const c of ['NOR', 'JPN', 'CN-西藏']) for (let seed = 700001, shown = 0; shown < 1; seed += 7919) { const s = auto({ seed, mode: c.startsWith('CN-') ? 'china' : 'world', country: c }); const m = s.ills.find(i => i.id === 'malaria'); if (m && s.cause === '疟疾' && s.age - m.since > 20) { console.log(`seed ${seed} country ${c} auto: 疟疾 at ${m.since}, died at ${s.age}; last line: ${s.history[0].text}`); shown++; } }
+H('D11 china mode: war and refugee camp after emigrating');
+{ const o = { seed: 311855981, mode: 'china', auto: true, country: 'CN-上海' }, s = auto(o); console.log(JSON.stringify(o)); s.history.slice().reverse().filter(h => /搬到了|战火|难民|安置|仗|入了/.test(h.text)).forEach(h => console.log('   ', h.age, h.text)); }
+H('D12 text that contradicts the state (samples)');
+{ const show = (o, re) => { const s = auto(o); const h = s.history.find(x => re.test(x.text)); console.log(JSON.stringify(o), '->', h ? h.age + ' ' + h.text : 'not found', '| kids', s.kids.length, 'grandchildren', s.grandchildren, 'hadPartner', !!s.flags.hadPartner); };
+  show({ seed: 707920, mode: 'china' }, /孩子们回来看你/); show({ seed: 707920, mode: 'china' }, /和孙辈说几句话/); show({ seed: 739596, mode: 'china' }, /体育课上测八百米/); show({ seed: 985085, mode: 'china' }, /国庆长假|双十一|春运/); show({ seed: 834624, mode: 'world', country: 'NGA' }, /换了一条回家的路/); show({ seed: 1072194, mode: 'china' }, /一时没找到工作/); show({ seed: 1072194, mode: 'china' }, /你找到了工作|回到地里/); show({ seed: 1697795, mode: 'china' }, /离开了这个世界/); console.log('   headline of that last one:', E.summary(auto({ seed: 1697795, mode: 'china' })).headline); }
+H('D13 options: mode/country mismatch, unknown country, facts() of unknown id, themeOfDay before 1970');
+{ const a = E.newPerson({ seed: 1, mode: 'china', country: 'CHN' }); console.log("newPerson({mode:'china',country:'CHN'}) -> game", a.game, 'cn', a.cn, 'hukou', a.hukou, '| first line:', a.history[0].text); console.log("newPerson({country:'ZZZ'}) -> born in", E.area(E.newPerson({ seed: 1, country: 'ZZZ' })).ko); console.log("facts('ZZZ') ->", JSON.stringify(E.facts('ZZZ')), '(same as facts of', D.countries[0].id + ')'); console.log('themeOfDay(1960-01-01) ->', E.themeOfDay(new Date('1960-01-01T00:00:00Z')), '| themeOfDay(Invalid Date) ->', E.themeOfDay(new Date(NaN))); }
