@@ -14,7 +14,7 @@ exports.archiveKey = 'one-life.rebuild.archive.v2';
 exports.liveKey = 'one-life.rebuild.current.v2';
 const VERSION = 2;
 // 规则版本：规则或文字一改就要加一。分享码只在同一规则版本、同一份数据下才能原样重演。
-const RULES = '0.3.5';
+const RULES = '0.3.6';
 exports.RULES = RULES;
 
 // ---------- 随机 ----------
@@ -38,6 +38,7 @@ exports.birthArea = birthArea;
 const known = id => Data.countries.some(c => c.id === id) || CHINA.some(c => c.id === id);
 const byId = id => Data.countries.find(c => c.id === id) || CHINA.find(c => c.id === id) || Data.countries[0];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+const round1 = x => Math.round(x * 10) / 10;   // 给人看的岁数只留一位小数
 const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
 exports.sourceLabel = sourceLabel;
 let FACT_CN = false;   // false：世界模式；'cn'：大陆省份，写「全国」；'region'：香港、澳门、台湾，这几项用的是大陆全国值，所以不写
@@ -125,7 +126,8 @@ const NAME_IDS = {
 const fullNames = {};
 for (const [k, ids] of Object.entries(NAME_IDS)) for (const id of ids.split(' ')) fullNames[id] = NAME_SETS[k];
 const anyNames = NAME_SETS.en;
-const SURNAMES = '王李张刘陈杨黄赵吴周徐孙马朱胡郭何林高罗郑梁谢宋唐许邓冯韩曹曾彭萧蔡潘田董袁于余叶蒋杜苏魏程吕丁沈任姚卢'.split('');
+// 姓氏里不放「于」「余」：转成繁体时会被写成「於」「餘」。
+const SURNAMES = '王李张刘陈杨黄赵吴周徐孙马朱胡郭何林高罗郑梁谢宋唐许邓冯韩曹曾彭萧蔡潘田董袁孟贺叶蒋杜苏魏程吕丁沈任姚卢'.split('');
 const GIVEN = { 男: ['浩然', '子轩', '宇航', '书远', '书恒', '嘉豪', '志强', '建国', '文博', '思远', '沐阳', '天佑', '家乐', '承恩', '柏翰', '知远'], 女: ['欣怡', '梓涵', '雨桐', '诗琪', '佳宁', '思彤', '晓雯', '丽华', '婉清', '若溪', '可馨', '静怡', '雨晴', '安然', '雅婷', '怡君'] };
 const nameFor = (s, id, sex) => (String(id).startsWith('CN-') ? pick(s, SURNAMES) + pick(s, GIVEN[sex]) : pick(s, (fullNames[id] || anyNames)[sex]));
 const wealthWords = ['收入最低的五分之一', '偏低收入', '中等收入', '偏高收入', '收入最高的五分之一'];
@@ -471,7 +473,7 @@ function summary(s) {
     const jobs = Array.isArray(s.flags.jobs) && s.flags.jobs.length ? s.flags.jobs.slice() : Array.from(new Set(s.history.slice().reverse().map(h => (/成为([^，。（]+?)[。，（]/.exec(h.text) || [])[1] || (/开始务农|回到地里/.test(h.text) ? '务农' : /进了外省的一家工厂/.test(h.text) ? '工厂工人' : null)).filter(Boolean)));
     return {
         id: s.id, rules: RULES, game: s.game || 'world', name: s.name, sex: s.sex, born: b.id, bornName: b.ko, bornCity: s.flags.homeCity || null, urbanBirth: s.hukou ? s.hukou === '城镇' : null, hukou: s.hukou || null,
-        year: s.year, age: s.age, alive: !gone, cause: s.cause || null, quintile: s.quintile, le: num(b.le, null), edu, schoolYears: s.schoolYears, jobs, lastJob: s.flags.lastJob || jobs[jobs.length - 1] || null,
+        year: s.year, age: s.age, alive: !gone, cause: s.cause || null, quintile: s.quintile, le: b.le == null ? null : round1(num(b.le, null)), edu, schoolYears: s.schoolYears, jobs, lastJob: s.flags.lastJob || jobs[jobs.length - 1] || null,
         partnered: !!s.flags.hadPartner, remarried: !!s.flags.remarried, kids: s.kids.length, kidsLost: s.kids.filter(k => !k.alive).length, grandchildren: s.grandchildren,
         moved: s.abroad != null ? here.ko : null, citizen: !!s.flags.citizen, refugee: s.history.some(h => h.text.includes('难民营')), war: s.history.some(h => h.text.startsWith('战火')), served: !!s.flags.served,
         leftBehind: s.flags.cnKid === 'left', followed: s.flags.cnKid === 'follow', migrant: !!s.flags.migrant, house: !!s.flags.house, ills: s.ills.map(i => i.name),
@@ -801,7 +803,7 @@ function endLife(s) {
     s.mode = 'result'; s.alive = false; s.pending = null; s.queue = [];
     s.cause = causeOfDeath(s);
     const here = area(s);
-    log(s, (s.age <= 1 ? `你还没满一岁，就因${s.cause}离开了这个世界。` : `你在${s.age}岁时因${s.cause}离开了这个世界。`) + (here.cn ? cnFact(`${here.ko}出生时预期寿命约${num(here.le, 72)}岁`, here.hukou ? CENSUS : '当地统计部门') : fact(`该地区出生时预期寿命约${num(here.le, 72)}岁`)));
+    log(s, (s.age <= 1 ? `你还没满一岁，就因${s.cause}离开了这个世界。` : `你在${s.age}岁时因${s.cause}离开了这个世界。`) + (here.cn ? cnFact(`${here.ko}出生时预期寿命约${round1(num(here.le, 72))}岁`, here.hukou ? CENSUS : '当地统计部门') : fact(`该地区出生时预期寿命约${round1(num(here.le, 72))}岁`)));
     const records = loadArchive();
     if (!records.some(p => p.id === s.id)) { records.unshift(JSON.parse(JSON.stringify(s))); try { storage.setItem(exports.archiveKey, JSON.stringify(records.slice(0, 50))); } catch { /* 存储已满时只保留当前这一生 */ } }
     save(s);
