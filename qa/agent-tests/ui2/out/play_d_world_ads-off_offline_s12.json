@@ -1,0 +1,99 @@
+{
+ "tag": "d_world_ads-off_offline_s12",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 477,
+  "takeBacks": 0,
+  "rerolls": 0,
+  "films": 10,
+  "filmFrames": 81,
+  "updateTicks": 13130,
+  "nextTaps": 394,
+  "focusTaps": 81,
+  "pauseTaps": 107,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "young": 0,
+  "adResultChecked": 0,
+  "maxTail": 60,
+  "sens": 212,
+  "sensIds": {
+   "reflect": 157,
+   "ill-": 52,
+   "flee": 1,
+   "resettle": 2
+  },
+  "backOffered": 0,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 33,
+   "15": 33,
+   "30": 33,
+   "50": 32,
+   "70": 26
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 45,
+   "max": 94,
+   "mean": 77.2
+  }
+ },
+ "ms": 3363
+}

@@ -1,0 +1,112 @@
+{
+ "tag": "d_world_ads-on_online_s7",
+ "lives": 20,
+ "completed": 20,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2091 · 孟加拉国 → 印度尼西亚 ·",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~21.6px (83%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2091 · 孟加拉国 → 印度尼西亚 ·",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~21.6px (83%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 237,
+  "takeBacks": 4,
+  "rerolls": 4,
+  "films": 5,
+  "filmFrames": 40,
+  "updateTicks": 7021,
+  "nextTaps": 186,
+  "focusTaps": 43,
+  "pauseTaps": 44,
+  "autoLives": 3,
+  "maxChoices": 4,
+  "young": 0,
+  "adResultChecked": 20,
+  "maxTail": 60,
+  "sens": 109,
+  "sensIds": {
+   "reflect": 79,
+   "ill-": 29,
+   "flee": 1
+  },
+  "backOffered": 128,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 17,
+   "15": 17,
+   "30": 17,
+   "50": 18,
+   "70": 10
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 45,
+   "max": 92,
+   "mean": 72.6
+  }
+ },
+ "ms": 1759
+}

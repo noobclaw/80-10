@@ -1,0 +1,58 @@
+PASS  D1 [d] life in progress → 我走过的 › → open an old life → 回到首页 / app to background: running life kept
+PASS  D6 [d] archive paging: 7 finished lives, every one reachable
+        - 7 lives on 2 pages; page label "2 / 2　共 7 段"
+PASS  D7 [d] country list pages through all 177
+        - 15 pages of 12, last page label "15 / 15"
+PASS  D4 [d] desktop 人生记录 inside the page
+        - panel page@(420,860 580x850), 7th record ends at 1675, page 1760
+PASS  D8 [d] desktop has 自动抉择 and 12×
+PASS  D9 [d] no take-back button on the decision a take-back just restored; it returns after a new answer
+        - after the new answer the button is offered again at school
+PASS  D11 [d] no 重看 / 加☆ / ⌄; no language button while the Hant table is not ready
+        - 457 texts scanned on home, about, birth-less life (2 ages), menu, result
+PASS  D12 [d] desktop life page button rows: no overlap, inside the page
+        - ❚❚ 暂停 80..180 100x54 | 1× 190..242 52x54 | 2× 250..302 52x54 | 4× 310..362 52x54 | 8× 370..422 52x54 | 12× 430..482 52x54 | 16× 490..542 52x54 | 下一个抉择 » 80..280 200x64 | 保存并离开 300..500 200x64 | 自动抉择：关 520..720 200x64 | 如果你正难受 740..940 200x64
+        - gaps between neighbours (design px): 10,8,8,8,8,8,20,20,20
+PASS  D13 [d] relive the same birth keeps the life length (world and China)
+        - world: 30 min → 30 min, 1 year ≈ 24 s
+        - china: 30 min → 30 min, 1 year ≈ 23 s
+        - variant: life lived at 30 min, setting then changed to 90 on the home page — the ▶ relive button is only on the fresh result page, so this path cannot be reached by buttons (finished life is not reloaded after a restart)
+PASS  D14 [d] duration, draw, gentle, currency, mode survive a restart
+        - stored: {"duration":90,"draw":"pop","mode":"china","gentle":true,"currency":"CNY"}
+        - corrupt / invalid stored options fall back to defaults
+PASS  D15 [d] home page keeps its scroll offset after a settings tap (stub records scrollToOffset only)
+        - 约30分钟→1700 ; 这一生不出现战乱→1700 ; 金额显示→1700 ; 此刻出生的婴儿→1700
+PASS  D16a [d] late Net.get answer after the player started living (memorial card)
+PASS  D16a2 [d] late Net.get answer: entry tapped in 别人的人生, dialog closed, birth page opened
+FAIL  D16a3 [d] late Net.get answer: card tapped, then only a dialog opened on the same page (出生 chooser)
+        - FAIL: the chooser "这一次，出生在哪里？" the player had opened was replaced by the guest result page
+FAIL  D16a4 [d] late answer for a share link (?life=…) after the player started living
+        - FAIL: the late share-link answer moved the player from the life page to the guest result page (own life intact: true)
+FAIL  D16b [d] late upload answer while a dialog is open on the result page (share platform present)
+        - after the dialog is closed the 发给好友 button is NOT shown — the page is not redrawn once the dialog closes, so the share button stays missing for this visit (sharedId=late1)
+        - FAIL: share button never appears when the upload answered while a dialog was open
+PASS  D17 [d] failed fetch does not spend a free view and shows a message
+PASS  D18 [d] message when an ad is refused (take-back, reroll, relive, result take-back, 4th view) and when a flower cannot be sent
+        - take-back refused inside a decision: the message replaces the decision dialog; after 知道了 the page has no dialog until the next frame redraws it (direct call update(0.016) → "第一天上学")
+PASS  D19 [d] birth page → 返回 → 出生 → same mode gives the same person (ads on)
+        - free new births that remain: toggling 不出现战乱 gives another person: true; changing the draw method too: true; restarting the app: true (the kept birth is memory only, per mode × draw × no-war × era)
+        - ads off: 返回 → 出生 gives a new person: true (as the source comment says)
+FAIL  D19b [d] paid "同样的出生再活一次" → birth page → 返回 → 出生: is the paid birth kept?
+        - FAIL: the birth bought with a video (法蒂玛·贝古姆) is replaced by a new random person (卡米拉·洛佩斯) after 返回 → 出生 → same mode; the video has to be watched again from… nowhere: the result page is gone
+PASS  D20 [d] take-back from the result page: archive no longer lists the old ending
+        - ended at 87, then at 87; Net.submit calls for this one life: 2 (1 before the take-back) — the server still receives both endings
+PASS  D21 [d] free views reset by local date (TZ=Asia/Shanghai, clock faked)
+        - local days 2026-12-8 → 2026-12-9; the UTC date is 2026-12-08 at both moments
+FAIL  D22 [d] second flower tap sends no request
+        - same life opened again from the home page: a flower can be sent again (1 request) — the "already sent" mark lives only on the opened copy, not per life id
+        - FAIL: 4 quick taps before the first answer arrives send 4 requests (the mark is set only when the answer comes back)
+PASS  D23 [d] birthplace picker opens on the page of the chosen place
+        - 密克罗尼西亚联邦 → page 23/23; 匈牙利 → 12 / 23
+PASS  D24 [d] blank tail under the result page < 150 design px (own, guest, old life)
+        - own87:60 own86:60 own90:60 own87:60 own70:60 own75:60 own73:60 own94:60 old:60 guest:60
+PASS  AD1 [d] ads off (Ads.ready() false): no ▶ anywhere, even with no free view left
+PASS  AD2 [d] result page: ▶ buttons under the memorial section; none for a life that ended before 6 (engine seeds searched)
+        - 3 lives that ended before 6, 3 longer ones
+PASS  NEW1 [d] first start: privacy dialog (开始之前), both answers
+
+d {"PASS":23,"FAIL":5}

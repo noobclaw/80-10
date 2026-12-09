@@ -1,0 +1,111 @@
+{
+ "tag": "d_world_ads-off_online_s11",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 391,
+  "takeBacks": 0,
+  "rerolls": 0,
+  "films": 10,
+  "filmFrames": 77,
+  "updateTicks": 11870,
+  "nextTaps": 323,
+  "focusTaps": 67,
+  "pauseTaps": 58,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "young": 4,
+  "adResultChecked": 0,
+  "maxTail": 60,
+  "sens": 169,
+  "sensIds": {
+   "reflect": 127,
+   "ill-": 42
+  },
+  "backOffered": 0,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 29,
+   "15": 29,
+   "30": 29,
+   "50": 26,
+   "70": 14
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 1,
+   "max": 99,
+   "mean": 66.5
+  }
+ },
+ "ms": 2860
+}

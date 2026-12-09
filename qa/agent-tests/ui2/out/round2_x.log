@@ -1,0 +1,20 @@
+PASS  D2/D5 1366x650 [x] every dialog button reachable (laptop browser window)
+        - desktop layout 1440x685; 25 dialogs probed (decision 3, decision 3+back, decision 2+back, decision 2, decision 4+back); strongest shrink ×0.74; lowest button 41 screen px (countries / 下一页 ›); smallest dialog text ≈ 9.9 screen px
+PASS  D2/D5 1920x1080 [x] every dialog button reachable (16:9 full screen)
+        - desktop layout 1440x810; 25 dialogs probed (decision 3, decision 3+back, decision 2+back, decision 2, decision 4+back); strongest shrink ×0.89; lowest button 69 screen px (countries / 下一页 ›); smallest dialog text ≈ 16.5 screen px
+PASS  D2/D5 844x390 [x] every dialog button reachable (phone held sideways)
+        - desktop layout 1440x665; 25 dialogs probed (decision 3, decision 3+back, decision 2+back, decision 2, decision 4+back); strongest shrink ×0.72; lowest button 25 screen px (countries / 下一页 ›); smallest dialog text ≈ 5.9 screen px
+PASS  D2/D5 2560x1080 [x] every dialog button reachable (21:9)
+        - desktop layout 1440x608; 25 dialogs probed (decision 3, decision 3+back, decision 2+back, decision 2, decision 4+back); strongest shrink ×0.66; lowest button 68 screen px (countries / 下一页 ›); smallest dialog text ≈ 16.3 screen px
+PASS  D2/D5 1440x900 [x] every dialog button reachable (reference desktop)
+        - desktop layout 1440x900; 25 dialogs probed (decision 3, decision 3+back, decision 2+back, decision 2, decision 4+back); strongest shrink ×0.99; lowest button 56 screen px (countries / 下一页 ›); smallest dialog text ≈ 13.8 screen px
+PASS  D2/D5 390x844 [x] every dialog button reachable (reference phone)
+        - mobile layout 720x1558; 28 dialogs probed (decision 3, decision 3+back, decision 2+back, menu, decision 2, decision 4+back); strongest shrink ×1.00; lowest button 30 screen px (countries / 下一页 ›); smallest dialog text ≈ 9.2 screen px
+PASS  D2/D5 1536x730 [x] every dialog button reachable (laptop 125%)
+        - desktop layout 1440x684; 25 dialogs probed (decision 3, decision 3+back, decision 2+back, decision 2, decision 4+back); strongest shrink ×0.74; lowest button 46 screen px (countries / 下一页 ›); smallest dialog text ≈ 11.1 screen px
+PASS  D2/D5 800x800 [x] every dialog button reachable (square)
+        - mobile layout 720x720; 28 dialogs probed (decision 3, decision 3+back, decision 2+back, menu, decision 2, decision 4+back); strongest shrink ×0.78; lowest button 51 screen px (countries / 下一页 ›); smallest dialog text ≈ 15.3 screen px
+PASS  D2/D5 320x568 [x] every dialog button reachable (smallest phone)
+        - mobile layout 720x1278; 28 dialogs probed (decision 3, decision 3+back, decision 2+back, menu, decision 2, decision 4+back); strongest shrink ×1.00; lowest button 25 screen px (countries / 下一页 ›); smallest dialog text ≈ 7.6 screen px
+
+x {"PASS":9}

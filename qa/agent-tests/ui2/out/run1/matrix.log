@@ -1,0 +1,64 @@
+m_world_ads-on_offline states=132 taps=525 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=82 badText=0 16350ms
+   [16 s] crawl.cjs m world on offline
+m_world_ads-on_online states=140 taps=577 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=82 badText=0 19197ms
+   [19 s] crawl.cjs m world on online
+m_world_ads-off_offline states=139 taps=545 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=82 badText=0 16984ms
+   [17 s] crawl.cjs m world off offline
+m_world_ads-off_online states=149 taps=610 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=82 badText=0 20839ms
+   [21 s] crawl.cjs m world off online
+m_china_ads-on_offline states=133 taps=528 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=83 badText=0 23100ms
+   [23 s] crawl.cjs m china on offline
+m_china_ads-on_online states=141 taps=580 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=83 badText=0 25159ms
+   [25 s] crawl.cjs m china on online
+m_china_ads-off_offline states=139 taps=544 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=82 badText=0 14338ms
+   [15 s] crawl.cjs m china off offline
+m_china_ads-off_online states=149 taps=609 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=6 layoutStates=82 badText=0 16681ms
+   [17 s] crawl.cjs m china off online
+d_world_ads-on_offline states=90 taps=459 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=14 badText=0 7199ms
+   [7 s] crawl.cjs d world on offline
+d_world_ads-on_online states=98 taps=515 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=10 badText=0 8935ms
+   [9 s] crawl.cjs d world on online
+d_world_ads-off_offline states=97 taps=479 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=21 badText=0 7224ms
+   [7 s] crawl.cjs d world off offline
+d_world_ads-off_online states=107 taps=548 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=19 badText=0 9294ms
+   [10 s] crawl.cjs d world off online
+d_china_ads-on_offline states=91 taps=462 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=20 badText=0 15770ms
+   [15 s] crawl.cjs d china on offline
+d_china_ads-on_online states=99 taps=518 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=10 badText=0 18194ms
+   [18 s] crawl.cjs d china on online
+d_china_ads-off_offline states=97 taps=478 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=27 badText=0 21712ms
+   [22 s] crawl.cjs d china off offline
+d_china_ads-off_online states=107 taps=547 exceptions=0 stuck=0 unclosable=0 drift=0 noEffect=28 unexpanded=0 layoutStates=19 badText=0 24869ms
+   [25 s] crawl.cjs d china off online
+m_world_ads-on_online_s1 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":416,"takeBacks":9,"rerolls":8,"films":10,"filmFrames":81,"updateTicks":13128,"nextTaps":335,"focusTaps":86,"pauseTaps":69,"autoLives":7,"maxChoices":4,"young":3,"adResultChecked":37,"maxTail":60,"sens":206,"sensIds":{"reflect":139,"ill-
+   [3 s] play.cjs m world on online 40 1
+m_world_ads-on_offline_s2 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":463,"takeBacks":15,"rerolls":8,"films":10,"filmFrames":79,"updateTicks":13078,"nextTaps":378,"focusTaps":92,"pauseTaps":76,"autoLives":7,"maxChoices":4,"young":1,"adResultChecked":39,"maxTail":60,"sens":213,"sensIds":{"reflect":157,"il
+   [4 s] play.cjs m world on offline 40 2
+m_world_ads-off_online_s3 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":463,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":78,"updateTicks":13229,"nextTaps":395,"focusTaps":90,"pauseTaps":82,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":0,"maxTail":60,"sens":203,"sensIds":{"reflect":149,"ill-
+   [4 s] play.cjs m world off online 40 3
+m_world_ads-off_offline_s4 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":446,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":82,"updateTicks":13407,"nextTaps":375,"focusTaps":82,"pauseTaps":77,"autoLives":7,"maxChoices":4,"young":2,"adResultChecked":0,"maxTail":60,"sens":208,"sensIds":{"reflect":149,"ill
+   [3 s] play.cjs m world off offline 40 4
+m_china_ads-on_online_s5 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":607,"takeBacks":21,"rerolls":8,"films":10,"filmFrames":85,"updateTicks":13585,"nextTaps":422,"focusTaps":96,"pauseTaps":65,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":40,"maxTail":60,"sens":266,"sensIds":{"reflect":165,"ill
+   [4 s] play.cjs m china on online 40 5
+m_china_ads-on_offline_s6 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":593,"takeBacks":11,"rerolls":8,"films":10,"filmFrames":83,"updateTicks":13307,"nextTaps":432,"focusTaps":85,"pauseTaps":98,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":40,"maxTail":60,"sens":267,"sensIds":{"reflect":160,"ca
+   [4 s] play.cjs m china on offline 40 6
+m_china_ads-off_online_s7 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":540,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":77,"updateTicks":12899,"nextTaps":403,"focusTaps":80,"pauseTaps":79,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":0,"maxTail":60,"sens":237,"sensIds":{"reflect":151,"care
+   [3 s] play.cjs m china off online 40 7
+m_china_ads-off_offline_s8 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":547,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":82,"updateTicks":13224,"nextTaps":414,"focusTaps":87,"pauseTaps":79,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":0,"maxTail":60,"sens":247,"sensIds":{"reflect":156,"car
+   [3 s] play.cjs m china off offline 40 8
+d_world_ads-on_online_s9 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":443,"takeBacks":12,"rerolls":8,"films":10,"filmFrames":80,"updateTicks":11064,"nextTaps":383,"focusTaps":58,"pauseTaps":79,"autoLives":7,"maxChoices":4,"young":2,"adResultChecked":38,"maxTail":60,"sens":199,"sensIds":{"reflect":145,"fle
+   [4 s] play.cjs d world on online 40 9
+d_world_ads-on_offline_s10 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":482,"takeBacks":23,"rerolls":8,"films":10,"filmFrames":68,"updateTicks":13309,"nextTaps":391,"focusTaps":76,"pauseTaps":79,"autoLives":7,"maxChoices":4,"young":1,"adResultChecked":39,"maxTail":60,"sens":221,"sensIds":{"reflect":157,"i
+   [4 s] play.cjs d world on offline 40 10
+d_world_ads-off_online_s11 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":391,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":77,"updateTicks":11870,"nextTaps":323,"focusTaps":67,"pauseTaps":58,"autoLives":7,"maxChoices":4,"young":4,"adResultChecked":0,"maxTail":60,"sens":169,"sensIds":{"reflect":127,"ill
+   [3 s] play.cjs d world off online 40 11
+d_world_ads-off_offline_s12 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":474,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":87,"updateTicks":13144,"nextTaps":403,"focusTaps":82,"pauseTaps":105,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":0,"maxTail":60,"sens":222,"sensIds":{"reflect":151,"i
+   [3 s] play.cjs d world off offline 40 12
+d_china_ads-on_online_s13 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":575,"takeBacks":20,"rerolls":8,"films":10,"filmFrames":83,"updateTicks":12551,"nextTaps":432,"focusTaps":70,"pauseTaps":65,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":40,"maxTail":60,"sens":258,"sensIds":{"reflect":163,"ca
+   [4 s] play.cjs d china on online 40 13
+d_china_ads-on_offline_s14 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":519,"takeBacks":19,"rerolls":8,"films":10,"filmFrames":85,"updateTicks":12284,"nextTaps":397,"focusTaps":91,"pauseTaps":72,"autoLives":7,"maxChoices":4,"young":1,"adResultChecked":39,"maxTail":60,"sens":233,"sensIds":{"reflect":157,"i
+   [4 s] play.cjs d china on offline 40 14
+d_china_ads-off_online_s15 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":534,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":83,"updateTicks":11898,"nextTaps":405,"focusTaps":74,"pauseTaps":72,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":0,"maxTail":60,"sens":243,"sensIds":{"reflect":153,"ill
+   [4 s] play.cjs d china off online 40 15
+d_china_ads-off_offline_s16 lives=40 completed=40 exceptions=0 failures=0 badText=0 {"decisions":560,"takeBacks":0,"rerolls":0,"films":10,"filmFrames":84,"updateTicks":13632,"nextTaps":412,"focusTaps":92,"pauseTaps":70,"autoLives":7,"maxChoices":4,"young":0,"adResultChecked":0,"maxTail":60,"sens":240,"sensIds":{"reflect":156,"il
+   [4 s] play.cjs d china off offline 40 16

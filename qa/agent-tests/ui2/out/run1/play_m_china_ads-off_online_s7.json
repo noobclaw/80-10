@@ -1,0 +1,368 @@
+{
+ "tag": "m_china_ads-off_online_s7",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "life/baby": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "80",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "50",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "50",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "50",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   }
+  ],
+  "life + decision": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "82",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "54",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "53",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "55",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "14",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ],
+  "life/grown": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "91",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "71",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "35",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ],
+  "life + info": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "98",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "78",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "52",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "70",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "14",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ],
+  "life + menu": [
+   {
+    "check": "shrunk-mild",
+    "text": "健康",
+    "where": "page@(48,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "100",
+    "where": "page@(48,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "幸福",
+    "where": "page@(205,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "93",
+    "where": "page@(205,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "知识",
+    "where": "page@(362,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "84",
+    "where": "page@(362,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "关系",
+    "where": "page@(519,603 145x25)",
+    "detail": "requested 20px, fits at ~16.6px (83%) in 145x25 — above the 72% line, listed for information",
+    "score": 0.16941600000000023
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "90",
+    "where": "page@(519,631 145x32)",
+    "detail": "requested 26px, fits at ~20.3px (78%) in 145x32 — above the 72% line, listed for information",
+    "score": 0.21925104000000017
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "66",
+    "where": "fixed@(30,10 65x80)",
+    "detail": "requested 60px, fits at ~49.8px (83%) in 65x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 540,
+  "takeBacks": 0,
+  "rerolls": 0,
+  "films": 10,
+  "filmFrames": 77,
+  "updateTicks": 12899,
+  "nextTaps": 403,
+  "focusTaps": 80,
+  "pauseTaps": 79,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "young": 0,
+  "adResultChecked": 0,
+  "maxTail": 60,
+  "sens": 237,
+  "sensIds": {
+   "reflect": 151,
+   "care": 35,
+   "ill-": 51
+  },
+  "backOffered": 0,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 33,
+   "15": 33,
+   "30": 33,
+   "50": 30,
+   "70": 22
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 39,
+   "max": 103,
+   "mean": 76.5
+  }
+ },
+ "ms": 3592
+}

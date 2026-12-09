@@ -1,0 +1,112 @@
+{
+ "tag": "d_china_ads-off_offline_s16",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026年生在云南乡下，家里的收入在当地属于偏高的一档，",
+    "where": "page@(128,510 504x300)",
+    "detail": "requested 24px, fits at ~21.2px (88%) in 504x300 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026年生在云南乡下，家里的收入在当地属于偏高的一档，",
+    "where": "page@(128,510 504x300)",
+    "detail": "requested 24px, fits at ~21.2px (88%) in 504x300 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 560,
+  "takeBacks": 0,
+  "rerolls": 0,
+  "films": 10,
+  "filmFrames": 84,
+  "updateTicks": 13632,
+  "nextTaps": 412,
+  "focusTaps": 92,
+  "pauseTaps": 70,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "young": 0,
+  "adResultChecked": 0,
+  "maxTail": 60,
+  "sens": 240,
+  "sensIds": {
+   "reflect": 156,
+   "ill-": 58,
+   "care": 26
+  },
+  "backOffered": 0,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 33,
+   "15": 33,
+   "30": 33,
+   "50": 32,
+   "70": 25
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 37,
+   "max": 104,
+   "mean": 80.7
+  }
+ },
+ "ms": 3372
+}

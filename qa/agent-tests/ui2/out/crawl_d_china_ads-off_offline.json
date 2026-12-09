@@ -1,0 +1,2040 @@
+{
+ "tag": "d_china_ads-off_offline",
+ "states": [
+  {
+   "sig": "home/idle + privacy:开始之前",
+   "start": "fresh",
+   "path": [],
+   "buttons": 2
+  },
+  {
+   "sig": "home/living",
+   "start": "livingHome",
+   "path": [],
+   "buttons": 20
+  },
+  {
+   "sig": "life/china/grown/run/manual/ + decision",
+   "start": "lifeUndo",
+   "path": [],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/undo",
+   "start": "ownResult",
+   "path": [],
+   "buttons": 6
+  },
+  {
+   "sig": "home/idle",
+   "start": "idleHome",
+   "path": [],
+   "buttons": 20
+  },
+  {
+   "sig": "home/living + info:关于「80亿分之一」",
+   "start": "livingHome",
+   "path": [
+    "80亿分之一  关于 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + archive:first",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›"
+   ],
+   "buttons": 7
+  },
+  {
+   "sig": "home/living + others:older-empty",
+   "start": "livingHome",
+   "path": [
+    "别人的 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/grown/paused/manual/",
+   "start": "livingHome",
+   "path": [
+    "继续这一生"
+   ],
+   "buttons": 17
+  },
+  {
+   "sig": "home/living + info:音乐",
+   "start": "livingHome",
+   "path": [
+    "♪ 轻柔的音乐"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + countries:first",
+   "start": "livingHome",
+   "path": [
+    "查看全部177个国家与地区的统计"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/living + origin:first",
+   "start": "livingHome",
+   "path": [
+    "拿来对比的出生地：中国 ›"
+   ],
+   "buttons": 10
+  },
+  {
+   "sig": "home/living + info:这是怎么运作的？",
+   "start": "livingHome",
+   "path": [
+    "这是怎么运作的？ ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + privacy:隐私政策",
+   "start": "livingHome",
+   "path": [
+    "隐私政策"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/living + info:如果你正难受",
+   "start": "livingHome",
+   "path": [
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + info:意见反馈",
+   "start": "livingHome",
+   "path": [
+    "意见反馈"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + info:更新说明",
+   "start": "livingHome",
+   "path": [
+    "更新说明"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/grown/run/manual/",
+   "start": "lifeUndo",
+   "path": [
+    "去试试"
+   ],
+   "buttons": 17
+  },
+  {
+   "sig": "result/own/ + chooser",
+   "start": "ownResult",
+   "path": [
+    "再出生一次"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "result/own/undo + others:older-empty",
+   "start": "ownResult",
+   "path": [
+    "看看别人的人生"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "result/own/undo + archive:first",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生"
+   ],
+   "buttons": 7
+  },
+  {
+   "sig": "result/own/undo + film:first",
+   "start": "ownResult",
+   "path": [
+    "▷ 回放这一生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/undo + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + info:关于「80亿分之一」",
+   "start": "idleHome",
+   "path": [
+    "80亿分之一  关于 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + archive:first",
+   "start": "idleHome",
+   "path": [
+    "我走过的 ›"
+   ],
+   "buttons": 7
+  },
+  {
+   "sig": "home/idle + others:older-empty",
+   "start": "idleHome",
+   "path": [
+    "别人的 ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + chooser",
+   "start": "idleHome",
+   "path": [
+    "出生"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "home/idle + info:音乐",
+   "start": "idleHome",
+   "path": [
+    "♪ 轻柔的音乐"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + countries:first",
+   "start": "idleHome",
+   "path": [
+    "查看全部177个国家与地区的统计"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/idle + origin:first",
+   "start": "idleHome",
+   "path": [
+    "拿来对比的出生地：中国 ›"
+   ],
+   "buttons": 10
+  },
+  {
+   "sig": "home/idle + info:这是怎么运作的？",
+   "start": "idleHome",
+   "path": [
+    "这是怎么运作的？ ›"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + privacy:隐私政策",
+   "start": "idleHome",
+   "path": [
+    "隐私政策"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "home/idle + info:如果你正难受",
+   "start": "idleHome",
+   "path": [
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + info:意见反馈",
+   "start": "idleHome",
+   "path": [
+    "意见反馈"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/idle + info:更新说明",
+   "start": "idleHome",
+   "path": [
+    "更新说明"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "result/guest/",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "袁嘉豪 · 72岁 · 广西"
+   ],
+   "buttons": 4
+  },
+  {
+   "sig": "home/living + archive:last",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "下一页 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/china/grown/paused/auto/",
+   "start": "livingHome",
+   "path": [
+    "继续这一生",
+    "自动抉择：关"
+   ],
+   "buttons": 17
+  },
+  {
+   "sig": "life/china/grown/paused/manual/ + info:如果你正难受",
+   "start": "livingHome",
+   "path": [
+    "继续这一生",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "home/living + countries:mid",
+   "start": "livingHome",
+   "path": [
+    "查看全部177个国家与地区的统计",
+    "下一页 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "home/living + origin:mid",
+   "start": "livingHome",
+   "path": [
+    "拿来对比的出生地：中国 ›",
+    "下一页 ›"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/china/grown/run/auto/",
+   "start": "lifeUndo",
+   "path": [
+    "去试试",
+    "自动抉择：关"
+   ],
+   "buttons": 17
+  },
+  {
+   "sig": "life/china/grown/run/manual/ + info:如果你正难受",
+   "start": "lifeUndo",
+   "path": [
+    "去试试",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "birth/world",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "birth/china",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想"
+   ],
+   "buttons": 6
+  },
+  {
+   "sig": "result/guest/undo",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "田雨桐 · 86岁 · 贵州"
+   ],
+   "buttons": 4
+  },
+  {
+   "sig": "result/own/undo + archive:last",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "下一页 ›"
+   ],
+   "buttons": 4
+  },
+  {
+   "sig": "result/own/undo + film:mid",
+   "start": "ownResult",
+   "path": [
+    "▷ 回放这一生",
+    "下一幕 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "home/idle + archive:last",
+   "start": "idleHome",
+   "path": [
+    "我走过的 ›",
+    "下一页 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "home/idle + countries:mid",
+   "start": "idleHome",
+   "path": [
+    "查看全部177个国家与地区的统计",
+    "下一页 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "home/idle + origin:mid",
+   "start": "idleHome",
+   "path": [
+    "拿来对比的出生地：中国 ›",
+    "下一页 ›"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "result/guest/ + archive:first",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "袁嘉豪 · 72岁 · 广西",
+    "回到我走过的人生"
+   ],
+   "buttons": 7
+  },
+  {
+   "sig": "result/guest/ + film:first",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "袁嘉豪 · 72岁 · 广西",
+    "▷ 回放这一生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/guest/ + info:如果你正难受",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "袁嘉豪 · 72岁 · 广西",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/grown/paused/auto/ + info:如果你正难受",
+   "start": "livingHome",
+   "path": [
+    "继续这一生",
+    "自动抉择：关",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/grown/run/auto/ + info:如果你正难受",
+   "start": "lifeUndo",
+   "path": [
+    "去试试",
+    "自动抉择：关",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/baby/run/manual/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/china/baby/run/manual/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "result/own/ + others:older-empty",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想",
+    "看看别人的人生"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "result/own/ + archive:first",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想",
+    "我走过的人生"
+   ],
+   "buttons": 7
+  },
+  {
+   "sig": "result/own/ + film:first",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想",
+    "▷ 回放这一生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/own/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "result/guest/undo + archive:first",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "田雨桐 · 86岁 · 贵州",
+    "回到我走过的人生"
+   ],
+   "buttons": 7
+  },
+  {
+   "sig": "result/guest/undo + film:first",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "田雨桐 · 86岁 · 贵州",
+    "▷ 回放这一生"
+   ],
+   "buttons": 2
+  },
+  {
+   "sig": "result/guest/undo + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "田雨桐 · 86岁 · 贵州",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "result/guest/ + archive:last",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "袁嘉豪 · 72岁 · 广西",
+    "回到我走过的人生",
+    "下一页 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "result/guest/ + film:mid",
+   "start": "livingHome",
+   "path": [
+    "我走过的 ›",
+    "袁嘉豪 · 72岁 · 广西",
+    "▷ 回放这一生",
+    "下一幕 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/world/baby/paused/manual/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "❚❚ 暂停"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/world/baby/run/manual/ + decision",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "下一个抉择 »"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/world/baby/run/auto/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/world/baby/run/manual/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/baby/paused/manual/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "❚❚ 暂停"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/china/baby/run/manual/ + decision",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "下一个抉择 »"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/china/baby/run/auto/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "自动抉择：关"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/china/baby/run/manual/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "result/own/ + archive:last",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想",
+    "我走过的人生",
+    "下一页 ›"
+   ],
+   "buttons": 4
+  },
+  {
+   "sig": "result/own/ + film:mid",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "再想想",
+    "▷ 回放这一生",
+    "下一幕 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "result/guest/undo + archive:last",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "田雨桐 · 86岁 · 贵州",
+    "回到我走过的人生",
+    "下一页 ›"
+   ],
+   "buttons": 4
+  },
+  {
+   "sig": "result/guest/undo + film:mid",
+   "start": "ownResult",
+   "path": [
+    "我走过的人生",
+    "田雨桐 · 86岁 · 贵州",
+    "▷ 回放这一生",
+    "下一幕 ›"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/world/baby/paused/auto/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "❚❚ 暂停",
+    "自动抉择：关"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/world/baby/paused/manual/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "❚❚ 暂停",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/grown/run/auto/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »"
+   ],
+   "buttons": 16
+  },
+  {
+   "sig": "life/world/baby/run/auto/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/baby/paused/auto/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "❚❚ 暂停",
+    "自动抉择：关"
+   ],
+   "buttons": 11
+  },
+  {
+   "sig": "life/china/baby/paused/manual/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "❚❚ 暂停",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/baby/run/auto/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/baby/paused/auto/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "❚❚ 暂停",
+    "自动抉择：关",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/grown/paused/auto/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "❚❚ 暂停"
+   ],
+   "buttons": 16
+  },
+  {
+   "sig": "life/world/grown/run/manual/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "自动抉择：开"
+   ],
+   "buttons": 16
+  },
+  {
+   "sig": "life/world/grown/run/auto/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/china/baby/paused/auto/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "中国 · 14亿人之一",
+    "开始这一生",
+    "❚❚ 暂停",
+    "自动抉择：关",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/grown/paused/manual/",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "❚❚ 暂停",
+    "自动抉择：开"
+   ],
+   "buttons": 16
+  },
+  {
+   "sig": "life/world/grown/paused/auto/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "❚❚ 暂停",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/grown/run/manual/ + decision",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "自动抉择：开",
+    "下一个抉择 »"
+   ],
+   "buttons": 3
+  },
+  {
+   "sig": "life/world/grown/run/manual/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "自动抉择：开",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  },
+  {
+   "sig": "life/world/grown/paused/manual/ + info:如果你正难受",
+   "start": "ownResult",
+   "path": [
+    "再出生一次",
+    "世界 · 80亿人之一",
+    "开始这一生",
+    "自动抉择：关",
+    "下一个抉择 »",
+    "❚❚ 暂停",
+    "自动抉择：开",
+    "如果你正难受"
+   ],
+   "buttons": 1
+  }
+ ],
+ "exceptions": [],
+ "stuck": [],
+ "drift": [],
+ "unclosable": [],
+ "layout": {
+  "result/own/undo": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/undo + others:older-empty": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/undo + archive:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/undo + film:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/undo + info:如果你正难受": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/": [
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2098 · 广西壮族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/undo": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,546 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/undo + archive:last": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/undo + film:mid": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/ + archive:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2098 · 广西壮族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/ + film:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2098 · 广西壮族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/ + info:如果你正难受": [
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2098 · 广西壮族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + others:older-empty": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + archive:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + film:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + info:如果你正难受": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/undo + archive:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,546 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/undo + film:first": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,546 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/undo + info:如果你正难受": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,546 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/ + archive:last": [
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2098 · 广西壮族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/ + film:mid": [
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2098 · 广西壮族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + archive:last": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own/ + film:mid": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/undo + archive:last": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,546 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/guest/undo + film:mid": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,546 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ]
+ },
+ "badText": {},
+ "labelsBySig": {
+  "home/idle + privacy:开始之前": [
+   "同意，开始",
+   "不联网，直接玩"
+  ],
+  "home/living": [
+   "80亿分之一  关于 ›",
+   "我走过的 ›",
+   "别人的 ›",
+   "继续这一生",
+   "♪ 轻柔的音乐",
+   "查看全部 ›",
+   "查看全部177个国家与地区的统计",
+   "约30分钟",
+   "约1小时",
+   "约90分钟",
+   "此刻出生的婴儿",
+   "现在活着的人",
+   "这一生不出现战乱",
+   "拿来对比的出生地：中国 ›",
+   "金额显示：美元",
+   "这是怎么运作的？ ›",
+   "隐私政策",
+   "如果你正难受",
+   "意见反馈",
+   "更新说明"
+  ],
+  "life/china/grown/run/manual/ + decision": [
+   "去试试",
+   "留在原处"
+  ],
+  "result/own/undo": [
+   "再出生一次",
+   "看看别人的人生",
+   "我走过的人生",
+   "▷ 回放这一生",
+   "如果你正难受",
+   "回到首页"
+  ],
+  "home/idle": [
+   "80亿分之一  关于 ›",
+   "我走过的 ›",
+   "别人的 ›",
+   "出生",
+   "♪ 轻柔的音乐",
+   "查看全部 ›",
+   "查看全部177个国家与地区的统计",
+   "约30分钟",
+   "约1小时",
+   "约90分钟",
+   "此刻出生的婴儿",
+   "现在活着的人",
+   "这一生不出现战乱",
+   "拿来对比的出生地：中国 ›",
+   "金额显示：美元",
+   "这是怎么运作的？ ›",
+   "隐私政策",
+   "如果你正难受",
+   "意见反馈",
+   "更新说明"
+  ],
+  "home/living + info:关于「80亿分之一」": [
+   "知道了"
+  ],
+  "home/living + archive:first": [
+   "袁嘉豪 · 72岁 · 广西",
+   "任若溪 · 78岁 · 江苏",
+   "张沐阳 · 71岁 · 山西",
+   "蔡沐阳 · 71岁 · 湖南",
+   "罗佳宁 · 86岁 · 广西",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/living + others:older-empty": [
+   "返回"
+  ],
+  "life/china/grown/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受",
+   "努力工作",
+   "平衡生活",
+   "陪伴家人",
+   "照顾健康",
+   "持续学习",
+   "兴趣爱好"
+  ],
+  "home/living + info:音乐": [
+   "知道了"
+  ],
+  "home/living + countries:first": [
+   "下一页 ›",
+   "返回"
+  ],
+  "home/living + origin:first": [
+   "印度",
+   "中国",
+   "美国",
+   "印度尼西亚",
+   "巴基斯坦",
+   "尼日利亚",
+   "巴西",
+   "孟加拉国",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/living + info:这是怎么运作的？": [
+   "知道了"
+  ],
+  "home/living + privacy:隐私政策": [
+   "同意联网",
+   "不联网"
+  ],
+  "home/living + info:如果你正难受": [
+   "知道了"
+  ],
+  "home/living + info:意见反馈": [
+   "知道了"
+  ],
+  "home/living + info:更新说明": [
+   "知道了"
+  ],
+  "life/china/grown/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受",
+   "努力工作",
+   "平衡生活",
+   "陪伴家人",
+   "照顾健康",
+   "持续学习",
+   "兴趣爱好"
+  ],
+  "result/own/ + chooser": [
+   "世界 · 80亿人之一",
+   "中国 · 14亿人之一",
+   "再想想"
+  ],
+  "result/own/undo + others:older-empty": [
+   "返回"
+  ],
+  "result/own/undo + archive:first": [
+   "田雨桐 · 86岁 · 贵州",
+   "袁嘉豪 · 72岁 · 广西",
+   "任若溪 · 78岁 · 江苏",
+   "张沐阳 · 71岁 · 山西",
+   "蔡沐阳 · 71岁 · 湖南",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/own/undo + film:first": [
+   "下一幕 ›",
+   "关闭"
+  ],
+  "result/own/undo + info:如果你正难受": [
+   "知道了"
+  ],
+  "home/idle + info:关于「80亿分之一」": [
+   "知道了"
+  ],
+  "home/idle + archive:first": [
+   "袁嘉豪 · 72岁 · 广西",
+   "任若溪 · 78岁 · 江苏",
+   "张沐阳 · 71岁 · 山西",
+   "蔡沐阳 · 71岁 · 湖南",
+   "罗佳宁 · 86岁 · 广西",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/idle + others:older-empty": [
+   "返回"
+  ],
+  "home/idle + chooser": [
+   "世界 · 80亿人之一",
+   "中国 · 14亿人之一",
+   "再想想"
+  ],
+  "home/idle + info:音乐": [
+   "知道了"
+  ],
+  "home/idle + countries:first": [
+   "下一页 ›",
+   "返回"
+  ],
+  "home/idle + origin:first": [
+   "印度",
+   "中国",
+   "美国",
+   "印度尼西亚",
+   "巴基斯坦",
+   "尼日利亚",
+   "巴西",
+   "孟加拉国",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/idle + info:这是怎么运作的？": [
+   "知道了"
+  ],
+  "home/idle + privacy:隐私政策": [
+   "同意联网",
+   "不联网"
+  ],
+  "home/idle + info:如果你正难受": [
+   "知道了"
+  ],
+  "home/idle + info:意见反馈": [
+   "知道了"
+  ],
+  "home/idle + info:更新说明": [
+   "知道了"
+  ],
+  "result/guest/": [
+   "回到我走过的人生",
+   "▷ 回放这一生",
+   "如果你正难受",
+   "回到首页"
+  ],
+  "home/living + archive:last": [
+   "于志强 · 77岁 · 湖南",
+   "‹ 上一页",
+   "返回"
+  ],
+  "life/china/grown/paused/auto/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受",
+   "努力工作",
+   "平衡生活",
+   "陪伴家人",
+   "照顾健康",
+   "持续学习",
+   "兴趣爱好"
+  ],
+  "life/china/grown/paused/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "home/living + countries:mid": [
+   "‹ 上一页",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/living + origin:mid": [
+   "俄罗斯",
+   "埃塞俄比亚",
+   "墨西哥",
+   "日本",
+   "埃及",
+   "菲律宾",
+   "刚果（金）",
+   "越南",
+   "‹ 上一页",
+   "下一页 ›",
+   "返回"
+  ],
+  "life/china/grown/run/auto/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受",
+   "努力工作",
+   "平衡生活",
+   "陪伴家人",
+   "照顾健康",
+   "持续学习",
+   "兴趣爱好"
+  ],
+  "life/china/grown/run/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "birth/world": [
+   "返回",
+   "开始这一生"
+  ],
+  "birth/china": [
+   "返回",
+   "开始这一生"
+  ],
+  "result/own/": [
+   "再出生一次",
+   "看看别人的人生",
+   "我走过的人生",
+   "▷ 回放这一生",
+   "如果你正难受",
+   "回到首页"
+  ],
+  "result/guest/undo": [
+   "回到我走过的人生",
+   "▷ 回放这一生",
+   "如果你正难受",
+   "回到首页"
+  ],
+  "result/own/undo + archive:last": [
+   "罗佳宁 · 86岁 · 广西",
+   "于志强 · 77岁 · 湖南",
+   "‹ 上一页",
+   "返回"
+  ],
+  "result/own/undo + film:mid": [
+   "‹ 上一幕",
+   "下一幕 ›",
+   "关闭"
+  ],
+  "home/idle + archive:last": [
+   "于志强 · 77岁 · 湖南",
+   "‹ 上一页",
+   "返回"
+  ],
+  "home/idle + countries:mid": [
+   "‹ 上一页",
+   "下一页 ›",
+   "返回"
+  ],
+  "home/idle + origin:mid": [
+   "俄罗斯",
+   "埃塞俄比亚",
+   "墨西哥",
+   "日本",
+   "埃及",
+   "菲律宾",
+   "刚果（金）",
+   "越南",
+   "‹ 上一页",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/guest/ + archive:first": [
+   "袁嘉豪 · 72岁 · 广西",
+   "任若溪 · 78岁 · 江苏",
+   "张沐阳 · 71岁 · 山西",
+   "蔡沐阳 · 71岁 · 湖南",
+   "罗佳宁 · 86岁 · 广西",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/guest/ + film:first": [
+   "下一幕 ›",
+   "关闭"
+  ],
+  "result/guest/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/china/grown/paused/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/china/grown/run/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/baby/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受"
+  ],
+  "life/china/baby/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受"
+  ],
+  "result/own/ + others:older-empty": [
+   "返回"
+  ],
+  "result/own/ + archive:first": [
+   "田雨桐 · 86岁 · 贵州",
+   "袁嘉豪 · 72岁 · 广西",
+   "任若溪 · 78岁 · 江苏",
+   "张沐阳 · 71岁 · 山西",
+   "蔡沐阳 · 71岁 · 湖南",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/own/ + film:first": [
+   "下一幕 ›",
+   "关闭"
+  ],
+  "result/own/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "result/guest/undo + archive:first": [
+   "田雨桐 · 86岁 · 贵州",
+   "袁嘉豪 · 72岁 · 广西",
+   "任若溪 · 78岁 · 江苏",
+   "张沐阳 · 71岁 · 山西",
+   "蔡沐阳 · 71岁 · 湖南",
+   "下一页 ›",
+   "返回"
+  ],
+  "result/guest/undo + film:first": [
+   "下一幕 ›",
+   "关闭"
+  ],
+  "result/guest/undo + info:如果你正难受": [
+   "知道了"
+  ],
+  "result/guest/ + archive:last": [
+   "于志强 · 77岁 · 湖南",
+   "‹ 上一页",
+   "返回"
+  ],
+  "result/guest/ + film:mid": [
+   "‹ 上一幕",
+   "下一幕 ›",
+   "关闭"
+  ],
+  "life/world/baby/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受"
+  ],
+  "life/world/baby/run/manual/ + decision": [
+   "家里人的怀抱",
+   "院子外面的世界",
+   "能跑能跳的身体"
+  ],
+  "life/world/baby/run/auto/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受"
+  ],
+  "life/world/baby/run/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/china/baby/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受"
+  ],
+  "life/china/baby/run/manual/ + decision": [
+   "家里人的怀抱",
+   "院子外面的世界",
+   "能跑能跳的身体"
+  ],
+  "life/china/baby/run/auto/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受"
+  ],
+  "life/china/baby/run/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "result/own/ + archive:last": [
+   "罗佳宁 · 86岁 · 广西",
+   "于志强 · 77岁 · 湖南",
+   "‹ 上一页",
+   "返回"
+  ],
+  "result/own/ + film:mid": [
+   "‹ 上一幕",
+   "下一幕 ›",
+   "关闭"
+  ],
+  "result/guest/undo + archive:last": [
+   "罗佳宁 · 86岁 · 广西",
+   "于志强 · 77岁 · 湖南",
+   "‹ 上一页",
+   "返回"
+  ],
+  "result/guest/undo + film:mid": [
+   "‹ 上一幕",
+   "下一幕 ›",
+   "关闭"
+  ],
+  "life/world/baby/paused/auto/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受"
+  ],
+  "life/world/baby/paused/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/grown/run/auto/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受",
+   "专心学习",
+   "玩耍交友",
+   "帮助家人",
+   "运动",
+   "兴趣爱好"
+  ],
+  "life/world/baby/run/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/china/baby/paused/auto/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受"
+  ],
+  "life/china/baby/paused/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/china/baby/run/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/baby/paused/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/grown/paused/auto/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：开",
+   "如果你正难受",
+   "专心学习",
+   "玩耍交友",
+   "帮助家人",
+   "运动",
+   "兴趣爱好"
+  ],
+  "life/world/grown/run/manual/": [
+   "❚❚ 暂停",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受",
+   "专心学习",
+   "玩耍交友",
+   "帮助家人",
+   "运动",
+   "兴趣爱好"
+  ],
+  "life/world/grown/run/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/china/baby/paused/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/grown/paused/manual/": [
+   "▶ 继续",
+   "1×",
+   "2×",
+   "4×",
+   "8×",
+   "12×",
+   "16×",
+   "下一个抉择 »",
+   "保存并离开",
+   "自动抉择：关",
+   "如果你正难受",
+   "专心学习",
+   "玩耍交友",
+   "帮助家人",
+   "运动",
+   "兴趣爱好"
+  ],
+  "life/world/grown/paused/auto/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/grown/run/manual/ + decision": [
+   "我能靠自己",
+   "有人懂我",
+   "我和别人不一样"
+  ],
+  "life/world/grown/run/manual/ + info:如果你正难受": [
+   "知道了"
+  ],
+  "life/world/grown/paused/manual/ + info:如果你正难受": [
+   "知道了"
+  ]
+ },
+ "noEffect": [
+  {
+   "sig": "home/living",
+   "button": "约1小时",
+   "path": "livingHome: → 约1小时",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "home/living",
+   "button": "此刻出生的婴儿",
+   "path": "livingHome: → 此刻出生的婴儿",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "home/idle",
+   "button": "约1小时",
+   "path": "idleHome: → 约1小时",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "home/idle",
+   "button": "此刻出生的婴儿",
+   "path": "idleHome: → 此刻出生的婴儿",
+   "net": "now,list,stats"
+  },
+  {
+   "sig": "life/china/grown/paused/manual/",
+   "button": "1×",
+   "path": "livingHome: 继续这一生 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/paused/manual/",
+   "button": "平衡生活",
+   "path": "livingHome: 继续这一生 → 平衡生活",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/run/manual/",
+   "button": "1×",
+   "path": "lifeUndo: 去试试 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/run/manual/",
+   "button": "平衡生活",
+   "path": "lifeUndo: 去试试 → 平衡生活",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/paused/auto/",
+   "button": "1×",
+   "path": "livingHome: 继续这一生 自动抉择：关 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/paused/auto/",
+   "button": "平衡生活",
+   "path": "livingHome: 继续这一生 自动抉择：关 → 平衡生活",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/run/auto/",
+   "button": "1×",
+   "path": "lifeUndo: 去试试 自动抉择：关 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/grown/run/auto/",
+   "button": "平衡生活",
+   "path": "lifeUndo: 去试试 自动抉择：关 → 平衡生活",
+   "net": ""
+  },
+  {
+   "sig": "life/world/baby/run/manual/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/baby/run/manual/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 中国 · 14亿人之一 开始这一生 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/baby/paused/manual/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 ❚❚ 暂停 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/baby/run/auto/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/baby/paused/manual/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 中国 · 14亿人之一 开始这一生 ❚❚ 暂停 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/china/baby/run/auto/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 中国 · 14亿人之一 开始这一生 自动抉择：关 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/baby/paused/auto/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 ❚❚ 暂停 自动抉择：关 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/run/auto/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/run/auto/",
+   "button": "帮助家人",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » → 帮助家人",
+   "net": ""
+  },
+  {
+   "sig": "life/china/baby/paused/auto/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 中国 · 14亿人之一 开始这一生 ❚❚ 暂停 自动抉择：关 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/paused/auto/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » ❚❚ 暂停 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/paused/auto/",
+   "button": "帮助家人",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » ❚❚ 暂停 → 帮助家人",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/run/manual/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » 自动抉择：开 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/run/manual/",
+   "button": "帮助家人",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » 自动抉择：开 → 帮助家人",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/paused/manual/",
+   "button": "1×",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » ❚❚ 暂停 自动抉择：开 → 1×",
+   "net": ""
+  },
+  {
+   "sig": "life/world/grown/paused/manual/",
+   "button": "帮助家人",
+   "path": "ownResult: 再出生一次 世界 · 80亿人之一 开始这一生 自动抉择：关 下一个抉择 » ❚❚ 暂停 自动抉择：开 → 帮助家人",
+   "net": ""
+  }
+ ],
+ "taps": 478,
+ "maxTail": 60,
+ "unexpanded": [],
+ "ms": 12505
+}

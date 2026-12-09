@@ -1,0 +1,126 @@
+{
+ "tag": "d_china_ads-on_online_s13",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2106 · 澳门特别行政区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026年生在澳门，家里的收入在当地属于中间的一档，是个",
+    "where": "page@(128,510 504x300)",
+    "detail": "requested 24px, fits at ~21.2px (88%) in 504x300 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2106 · 澳门特别行政区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026年生在澳门，家里的收入在当地属于中间的一档，是个",
+    "where": "page@(128,510 504x300)",
+    "detail": "requested 24px, fits at ~21.2px (88%) in 504x300 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 575,
+  "takeBacks": 20,
+  "rerolls": 8,
+  "films": 10,
+  "filmFrames": 83,
+  "updateTicks": 12551,
+  "nextTaps": 432,
+  "focusTaps": 70,
+  "pauseTaps": 65,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "young": 0,
+  "adResultChecked": 40,
+  "maxTail": 60,
+  "sens": 258,
+  "sensIds": {
+   "reflect": 163,
+   "care": 27,
+   "ill-": 68
+  },
+  "backOffered": 316,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 36,
+   "15": 38,
+   "30": 33,
+   "50": 31,
+   "70": 25
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 21,
+   "max": 95,
+   "mean": 76
+  }
+ },
+ "ms": 3946
+}

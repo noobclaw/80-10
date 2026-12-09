@@ -1,0 +1,154 @@
+{
+ "tag": "d_china_ads-on_offline_s14",
+ "lives": 40,
+ "completed": 40,
+ "exceptions": [],
+ "failures": [],
+ "layout": {
+  "result/own": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026年，你出生在广东湛江，家里属于当地中等收入，是个",
+    "where": "page@(816,1392 524x80)",
+    "detail": "requested 23px, fits at ~19.1px (83%) in 524x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是暖橙：大半时候是高兴的。　那天的主题是「",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2113 · 宁夏回族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "home + chooser": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是浅白：还没来得及染上颜色。　那天的主题是",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026年，你出生在广东湛江，家里属于当地中等收入，是个",
+    "where": "page@(816,1392 524x80)",
+    "detail": "requested 23px, fits at ~19.1px (83%) in 524x80 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是暖橙：大半时候是高兴的。　那天的主题是「",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~17.4px (83%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.16941600000000012
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "2026 — 2113 · 宁夏回族自治区 · 突发的心",
+    "where": "page@(128,206 504x50)",
+    "detail": "requested 26px, fits at ~23.0px (88%) in 504x50 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ],
+  "result/own + film": [
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是靛蓝：一直在学东西。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   },
+   {
+    "check": "shrunk-mild",
+    "text": "这段人生的颜色是青绿：身体一直不错。　那天的主题是「种树",
+    "where": "page@(760,766 580x40)",
+    "detail": "requested 21px, fits at ~18.6px (88%) in 580x40 — above the 72% line, listed for information",
+    "score": 0.11640000000000006
+   }
+  ]
+ },
+ "badText": {},
+ "stats": {
+  "decisions": 519,
+  "takeBacks": 19,
+  "rerolls": 8,
+  "films": 10,
+  "filmFrames": 85,
+  "updateTicks": 12284,
+  "nextTaps": 397,
+  "focusTaps": 91,
+  "pauseTaps": 72,
+  "autoLives": 7,
+  "maxChoices": 4,
+  "young": 1,
+  "adResultChecked": 39,
+  "maxTail": 60,
+  "sens": 233,
+  "sensIds": {
+   "reflect": 157,
+   "ill-": 51,
+   "care": 25
+  },
+  "backOffered": 286,
+  "latin": [],
+  "badNames": [],
+  "reflectSeen": {
+   "5": 35,
+   "15": 34,
+   "30": 35,
+   "50": 30,
+   "70": 23
+  },
+  "reflectMissed": [],
+  "autoModalWhileAuto": 0,
+  "ageSummary": {
+   "min": 1,
+   "max": 97,
+   "mean": 74.7
+  }
+ },
+ "ms": 3619
+}

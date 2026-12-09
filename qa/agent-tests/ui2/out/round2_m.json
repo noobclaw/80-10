@@ -1,0 +1,253 @@
+{
+ "results": [
+  {
+   "id": "D1",
+   "size": "m",
+   "what": "life in progress → 我走过的 › → open an old life → 回到首页 / app to background: running life kept",
+   "verdict": "PASS",
+   "notes": []
+  },
+  {
+   "id": "D6",
+   "size": "m",
+   "what": "archive paging: 7 finished lives, every one reachable",
+   "verdict": "PASS",
+   "notes": [
+    "7 lives on 2 pages; page label \"2 / 2　共 7 段\""
+   ]
+  },
+  {
+   "id": "D7",
+   "size": "m",
+   "what": "country list pages through all 177",
+   "verdict": "PASS",
+   "notes": [
+    "15 pages of 12, last page label \"15 / 15\""
+   ]
+  },
+  {
+   "id": "D3",
+   "size": "m",
+   "what": "mobile 人生地图 inside its card and inside the page",
+   "verdict": "PASS",
+   "notes": [
+    "card page@(30,2530 660x725), last cell row ends at 3233, page 3320"
+   ]
+  },
+  {
+   "id": "D8",
+   "size": "m",
+   "what": "mobile 身份记录 shows sex, birth place and year, 出身",
+   "verdict": "PASS",
+   "notes": [
+    "卡维亚·纳伊尔 · 女性 / 出生：印度 · 2026年 / 现在住在：印度 · 乡村 / 出身：●●●●● / 职业：中学生 / 净资产：— / 年收入：—"
+   ]
+  },
+  {
+   "id": "D9",
+   "size": "m",
+   "what": "no take-back button on the decision a take-back just restored; it returns after a new answer",
+   "verdict": "PASS",
+   "notes": [
+    "after the new answer the button is offered again at school"
+   ]
+  },
+  {
+   "id": "D11",
+   "size": "m",
+   "what": "no 重看 / 加☆ / ⌄; no language button while the Hant table is not ready",
+   "verdict": "PASS",
+   "notes": [
+    "500 texts scanned on home, about, birth-less life (2 ages), menu, result"
+   ]
+  },
+  {
+   "id": "D12",
+   "size": "m",
+   "what": "mobile life toolbar: touch targets ≥ 60, no overlap; home page targets",
+   "verdict": "PASS",
+   "notes": [
+    "❚❚ 30..94 64x73 | 1× 100..160 60x73 | 2× 164..224 60x73 | 4× 228..288 60x73 | 8× 292..352 60x73 | 12× 356..416 60x73 | 16× 420..480 60x73 | 下个抉择 486..620 134x73 | ⋯ 628..690 62x73",
+    "gaps between neighbours (design px): 6,4,4,4,4,4,6,8",
+    "life menu: 身份记录 y115+80 | 自动抉择：关 y215+80 | 保存并离开 y315+80 | 如果你正难受 y415+80 | 返回这一生 y615+85 in box 740"
+   ]
+  },
+  {
+   "id": "D13",
+   "size": "m",
+   "what": "relive the same birth keeps the life length (world and China)",
+   "verdict": "PASS",
+   "notes": [
+    "world: 30 min → 30 min, 1 year ≈ 24 s",
+    "china: 30 min → 30 min, 1 year ≈ 23 s",
+    "variant: life lived at 30 min, setting then changed to 90 on the home page — the ▶ relive button is only on the fresh result page, so this path cannot be reached by buttons (finished life is not reloaded after a restart)"
+   ]
+  },
+  {
+   "id": "D14",
+   "size": "m",
+   "what": "duration, draw, gentle, currency, mode survive a restart",
+   "verdict": "PASS",
+   "notes": [
+    "stored: {\"duration\":90,\"draw\":\"pop\",\"mode\":\"china\",\"gentle\":true,\"currency\":\"CNY\"}",
+    "corrupt / invalid stored options fall back to defaults"
+   ]
+  },
+  {
+   "id": "D15",
+   "size": "m",
+   "what": "home page keeps its scroll offset after a settings tap (stub records scrollToOffset only)",
+   "verdict": "PASS",
+   "notes": [
+    "约30分钟→3300 ; 这一生不出现战乱→3300 ; 金额显示→3300 ; 此刻出生的婴儿→3300 ; 中国 · 14亿人之一→3300"
+   ]
+  },
+  {
+   "id": "D16a",
+   "size": "m",
+   "what": "late Net.get answer after the player started living (memorial card)",
+   "verdict": "PASS",
+   "notes": []
+  },
+  {
+   "id": "D16a2",
+   "size": "m",
+   "what": "late Net.get answer: entry tapped in 别人的人生, dialog closed, birth page opened",
+   "verdict": "PASS",
+   "notes": []
+  },
+  {
+   "id": "D16a3",
+   "size": "m",
+   "what": "late Net.get answer: card tapped, then only a dialog opened on the same page (出生 chooser)",
+   "verdict": "FAIL",
+   "notes": [
+    "FAIL: the chooser \"这一次，出生在哪里？\" the player had opened was replaced by the guest result page"
+   ]
+  },
+  {
+   "id": "D16a4",
+   "size": "m",
+   "what": "late answer for a share link (?life=…) after the player started living",
+   "verdict": "FAIL",
+   "notes": [
+    "FAIL: the late share-link answer moved the player from the life page to the guest result page (own life intact: true)"
+   ]
+  },
+  {
+   "id": "D16b",
+   "size": "m",
+   "what": "late upload answer while a dialog is open on the result page (share platform present)",
+   "verdict": "FAIL",
+   "notes": [
+    "after the dialog is closed the 发给好友 button is NOT shown — the page is not redrawn once the dialog closes, so the share button stays missing for this visit (sharedId=late1)",
+    "FAIL: share button never appears when the upload answered while a dialog was open"
+   ]
+  },
+  {
+   "id": "D17",
+   "size": "m",
+   "what": "failed fetch does not spend a free view and shows a message",
+   "verdict": "PASS",
+   "notes": []
+  },
+  {
+   "id": "D18",
+   "size": "m",
+   "what": "message when an ad is refused (take-back, reroll, relive, result take-back, 4th view) and when a flower cannot be sent",
+   "verdict": "PASS",
+   "notes": [
+    "take-back refused inside a decision: the message replaces the decision dialog; after 知道了 the page has no dialog until the next frame redraws it (direct call update(0.016) → \"第一天上学\")"
+   ]
+  },
+  {
+   "id": "D19",
+   "size": "m",
+   "what": "birth page → 返回 → 出生 → same mode gives the same person (ads on)",
+   "verdict": "PASS",
+   "notes": [
+    "free new births that remain: toggling 不出现战乱 gives another person: true; changing the draw method too: true; restarting the app: true (the kept birth is memory only, per mode × draw × no-war × era)",
+    "ads off: 返回 → 出生 gives a new person: true (as the source comment says)"
+   ]
+  },
+  {
+   "id": "D19b",
+   "size": "m",
+   "what": "paid \"同样的出生再活一次\" → birth page → 返回 → 出生: is the paid birth kept?",
+   "verdict": "FAIL",
+   "notes": [
+    "FAIL: the birth bought with a video (卡维亚·纳伊尔) is replaced by a new random person (瓦伦蒂娜·佩雷斯) after 返回 → 出生 → same mode; the video has to be watched again from… nowhere: the result page is gone"
+   ]
+  },
+  {
+   "id": "D20",
+   "size": "m",
+   "what": "take-back from the result page: archive no longer lists the old ending",
+   "verdict": "PASS",
+   "notes": [
+    "ended at 87, then at 87; Net.submit calls for this one life: 2 (1 before the take-back) — the server still receives both endings"
+   ]
+  },
+  {
+   "id": "D21",
+   "size": "m",
+   "what": "free views reset by local date (TZ=Asia/Shanghai, clock faked)",
+   "verdict": "PASS",
+   "notes": [
+    "local days 2026-12-8 → 2026-12-9; the UTC date is 2026-12-08 at both moments"
+   ]
+  },
+  {
+   "id": "D22",
+   "size": "m",
+   "what": "second flower tap sends no request",
+   "verdict": "FAIL",
+   "notes": [
+    "same life opened again from the home page: a flower can be sent again (1 request) — the \"already sent\" mark lives only on the opened copy, not per life id",
+    "FAIL: 4 quick taps before the first answer arrives send 4 requests (the mark is set only when the answer comes back)"
+   ]
+  },
+  {
+   "id": "D23",
+   "size": "m",
+   "what": "birthplace picker opens on the page of the chosen place",
+   "verdict": "PASS",
+   "notes": [
+    "密克罗尼西亚联邦 → page 23/23; 匈牙利 → 12 / 23"
+   ]
+  },
+  {
+   "id": "D24",
+   "size": "m",
+   "what": "blank tail under the result page < 150 design px (own, guest, old life)",
+   "verdict": "PASS",
+   "notes": [
+    "own87:60 own86:60 own90:60 own87:60 own70:60 own75:60 own73:60 own94:60 old:60 guest:60"
+   ]
+  },
+  {
+   "id": "AD1",
+   "size": "m",
+   "what": "ads off (Ads.ready() false): no ▶ anywhere, even with no free view left",
+   "verdict": "PASS",
+   "notes": []
+  },
+  {
+   "id": "AD2",
+   "size": "m",
+   "what": "result page: ▶ buttons under the memorial section; none for a life that ended before 6 (engine seeds searched)",
+   "verdict": "PASS",
+   "notes": [
+    "3 lives that ended before 6, 3 longer ones"
+   ]
+  },
+  {
+   "id": "NEW1",
+   "size": "m",
+   "what": "first start: privacy dialog (开始之前), both answers",
+   "verdict": "PASS",
+   "notes": []
+  }
+ ],
+ "rows": null
+}
