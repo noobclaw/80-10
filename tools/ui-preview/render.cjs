@@ -48,9 +48,9 @@ const tap = (app, label) => { const hit = []; const walk = n => { const l = n.ge
     const wait = () => new Promise(r => setTimeout(r, 20));
     shot(boot(390, 844, true), 'm-0-first-run', false);
     for (const [tag, w, h] of [['m', 390, 844], ['d', 1440, 900]]) {
-        if (tag === 'd') { const wide = boot(1366, 650); wide.countryList(); shot(wide, 'x-short-window-dialog', false); }
+        if (tag === 'd') { const wide = boot(1366, 650); wide.countryList(); shot(wide, 'x-short-window-dialog', false); const mm = boot(390, 844); mm.s = E.newPerson({ seed: 77, auto: true }); mm.s.mode = 'life'; mm.lifeMenu(); shot(mm, 'm-4-menu', false); mm.countryList(3); shot(mm, 'm-4-countries', false); }
         let app = boot(w, h); await wait(); await wait(); shot(app, tag + '-1-home', true); shot(app, tag + '-1-home-fold', false);
-        tap(app, '众生'); await wait(); shot(app, tag + '-6-others', false);
+        tap(app, '别人的 ›'); await wait(); shot(app, tag + '-6-others', false);
         tap(app, sample[1].name); await wait(); await wait(); shot(app, tag + '-7-guest', true);
         app = boot(w, h); app.beginBirth(); shot(app, tag + '-2-where', false); tap(app, '中国 · 14亿人之一'); shot(app, tag + '-2-birth', true);
         const s = app.s; if (s) { s.mode = 'life'; for (let k = 0; k < 30 && s.mode === 'life' && s.age < 24; k++) { E.nextDecision(s); if (s.pending && s.age < 24) E.choose(s, 0); } app.show('life'); if (s.pending) { tap(app, s.pending.choices[0].label); for (let k = 0; k < 30 && s === app.s && s.mode === 'life' && !s.pending; k++) E.nextDecision(s); app.show('life'); } shot(app, tag + '-3-life', true); shot(app, tag + '-3-life-fold', false);
