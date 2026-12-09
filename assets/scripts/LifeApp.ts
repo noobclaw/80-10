@@ -280,7 +280,7 @@ export class OneLifeApp extends Component {
         this.text('名字',x+24,170,w-48,35,18,palette.muted);this.text(s.name,x+24,215,w-48,75,44,palette.ink,this.body,true,true);
         this.text(s.history[0].text,x+24,310,w-48,150,24,palette.muted);
         this.text('中途关闭也会保存在这台设备上。回来后，可以继续这一生。',x+24,465,w-48,75,19,palette.muted);
-        const local=!c.cn||!!c.hukou,facts=[['性别',s.sex==='女'?'女性':'男性'],[c.cn?'出生地区':'出生国家／地区',c.cn?(c.full||c.ko):c.ko],['出生地',s.city],['家境','●'.repeat(s.quintile)+'○'.repeat(5-s.quintile)],['父母年龄','母亲'+s.mother+'岁'],['平均寿命',c.le+'岁'],['5岁前死亡概率',(c.u5/10).toFixed(1)+'%'],['人均GDP（PPP）','US$'+c.ppp.toLocaleString()]].filter((f,i)=>local||i<6);   // 香港、澳门、台湾的这两项在数据里是大陆全国值，不显示
+        const local=!c.cn||!!c.hukou,facts=[['性别',s.sex==='女'?'女性':'男性'],[c.cn?'出生地区':'出生国家／地区',c.cn?(c.full||c.ko):c.ko],['出生地',s.city],['家境','●'.repeat(s.quintile)+'○'.repeat(5-s.quintile)],['父母年龄','母亲'+s.mother+'岁'],['平均寿命',Number(c.le).toFixed(1)+'岁'],['5岁前死亡概率',(c.u5/10).toFixed(1)+'%'],['人均GDP（PPP）','US$'+c.ppp.toLocaleString()]].filter((f,i)=>local||i<6);   // 香港、澳门、台湾的这两项在数据里是大陆全国值，不显示
         facts.forEach(([a,b],i)=>{const xx=x+24+(i%2)*(w-48)/2,yy=560+Math.floor(i/2)*110;this.text(a,xx,yy,(w-60)/2,35,18,palette.muted);this.text(b,xx,yy+38,(w-60)/2,52,24,palette.ink,this.body,false,true);});
         this.world(x+24,1040,w-48,300);this.text('和你同一刻出生的几个人',x+24,1370,w-48,45,24,palette.ink,this.body,true);
         this.text(s.peers.map(p=>p.name+' · '+p.country).join('\n'),x+24,1430,w-48,160,20,palette.muted);
