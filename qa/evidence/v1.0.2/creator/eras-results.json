@@ -1,0 +1,50 @@
+[
+  {
+    "seed": 3450571044,
+    "era": 1970,
+    "country": "IND",
+    "year": 1970,
+    "le": 48.585,
+    "errors": []
+  },
+  {
+    "seed": 3450571044,
+    "era": null,
+    "country": "CHN",
+    "year": 2026,
+    "le": 78.02,
+    "errors": []
+  },
+  {
+    "seed": 2858864944,
+    "era": 1970,
+    "country": "IDN",
+    "year": 1970,
+    "le": 53.254,
+    "errors": []
+  },
+  {
+    "seed": 2858864944,
+    "era": null,
+    "country": "USA",
+    "year": 2026,
+    "le": 78.89,
+    "errors": []
+  },
+  {
+    "seed": 1234567890,
+    "era": 1970,
+    "country": "VNM",
+    "year": 1970,
+    "le": 54.93,
+    "errors": []
+  },
+  {
+    "seed": 1234567890,
+    "era": null,
+    "country": "RUS",
+    "year": 2026,
+    "le": 73.44,
+    "errors": []
+  }
+]

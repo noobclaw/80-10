@@ -1,0 +1,17 @@
+assets/scripts/Engine.js:10:const Data = require("./Data.js");
+assets/scripts/Engine.js:30:const CHINA = Array.isArray(Data.china) ? Data.china : [];
+assets/scripts/Engine.js:31:// 别的年代：Data.eras = { '1960': { CHN: { le, u5, ppp, b, pop, … } } }。有这份数据时，那个年代出生的人用当年的数字。
+assets/scripts/Engine.js:32:const ERAS = Data.eras || {}, eraCache = new Map();
+assets/scripts/Engine.js:38:const known = id => Data.countries.some(c => c.id === id) || CHINA.some(c => c.id === id);
+assets/scripts/Engine.js:39:const byId = id => Data.countries.find(c => c.id === id) || CHINA.find(c => c.id === id) || Data.countries[0];
+assets/scripts/Engine.js:42:const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
+assets/scripts/Engine.js:217:function richer(s, factor) { const here = ppp(s), list = Data.countries.filter(c => c.id !== s.country && num(c.ppp, 0) > here * factor); return list.length ? list[weighted(s, list.map(c => Math.sqrt(num(c.pop, 1))))] : null; }
+assets/scripts/Engine.js:250:    const field = options.draw === 'pop' ? 'pop' : 'b', list = options.mode === 'china' && CHINA.length ? CHINA : era ? Data.countries.map(x => inEra(x, era)) : Data.countries;
+assets/scripts/Engine.js:277:    s.peers = Array.from({ length: 4 }, () => { const p = pick(s, s.cn ? CHINA : Data.countries), sex = chance(s, .51) ? '男' : '女'; return { name: nameFor(s, p.id, sex), country: p.ko, cid: p.id, sex, quintile: 1 + Math.floor(random(s) * 5), longevity: drawDeathAge(s, p, sex), note: '刚出生' }; });
+assets/scripts/Engine.js:355:const cityOf = (s, c) => { const list = String((Data.cities && Data.cities[c.id]) || '').split(',').filter(Boolean); return list.length ? pick(s, list) : '城里'; };
+assets/scripts/Engine.js:538:exports.facts = id => { const c = byId(id), list = c && c.cn ? CHINA : Data.countries, total = list.reduce((n, x) => n + x.b, 0); return c ? { le: num(c.le, null), share: +(c.b / total * 100).toFixed(1) } : null; };
+assets/scripts/Engine.js:539:exports.places = () => Data.countries.map(c => c.ko).concat(CHINA.map(c => c.ko));
+assets/scripts/Engine.js:575:function dataTag() { if (TAG) return TAG; const t = JSON.stringify(Object.keys(ERAS).length ? [Data.countries, CHINA, ERAS] : [Data.countries, CHINA]); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (TAG = RULES + '.' + (h >>> 0).toString(36)); }
+assets/scripts/LifeApp.ts:4:import Data from './Data.js';
+assets/scripts/LifeApp.ts:5:const {countries,dataInfo}=Data;
+assets/scripts/LifeApp.ts:97:        this.text(dataInfo.attribution,x+22,y+58*k,w-44,35*k,12*k,palette.muted);

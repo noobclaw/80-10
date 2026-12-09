@@ -155,7 +155,9 @@ def main():
     assert countries and all(math.isfinite(c['le']) and c['b']>0 and c['ppp']>0 for c in countries)
     eras,era_info=era_data(countries,args.eras,ROOT/'data-cache')
     if args.eras:info['eras']=era_info
-    text='"use strict";\nmodule.exports = '+json.dumps({'countries':countries,'china':cn_areas,'chinaInfo':cn_info,'cities':cities,'dataInfo':info,**({'eras':eras} if eras else {})},ensure_ascii=False,separators=(',',':'))+';\n'
-    target=ROOT/'assets/scripts/Data.js';target.write_text(text)
+    import sys
+    sys.path.insert(0,str(ROOT/'tools'))
+    from runtime_data import write_data
+    target=write_data({'countries':countries,'china':cn_areas,'chinaInfo':cn_info,'cities':cities,'dataInfo':info,**({'eras':eras} if eras else {})})
     print('Generated',target,'with',len(countries),'countries; mode:',info['kind'])
 if __name__=='__main__':main()

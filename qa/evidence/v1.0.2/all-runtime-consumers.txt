@@ -1,0 +1,5 @@
+assets/scripts/Engine.js:10:const Data = require("./Data.js");
+assets/scripts/Engine.js:42:const sourceLabel = () => (Data.dataInfo && Data.dataInfo.kind === 'worldbank' ? '世界银行 WDI' : '演示参数，非真实统计');
+assets/scripts/LifeApp.ts:4:import Data from './Data.js';
+assets/scripts/LifeApp.ts:5:const {countries,dataInfo}=Data;
+assets/scripts/LifeApp.ts:97:        this.text(dataInfo.attribution,x+22,y+58*k,w-44,35*k,12*k,palette.muted);

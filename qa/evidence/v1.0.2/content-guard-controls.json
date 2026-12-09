@@ -1,0 +1,75 @@
+{
+ "tests": [
+  {
+   "term": "gov.tw",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "gov.tw",
+   "unicodeEscaped": true,
+   "rejected": true
+  },
+  {
+   "term": "民国",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "民国",
+   "unicodeEscaped": true,
+   "rejected": true
+  },
+  {
+   "term": "113年",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "113年",
+   "unicodeEscaped": true,
+   "rejected": true
+  },
+  {
+   "term": "行政院",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "行政院",
+   "unicodeEscaped": true,
+   "rejected": true
+  },
+  {
+   "term": "内政部",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "内政部",
+   "unicodeEscaped": true,
+   "rejected": true
+  },
+  {
+   "term": "主计",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "主计",
+   "unicodeEscaped": true,
+   "rejected": true
+  },
+  {
+   "term": "卫生福利部",
+   "unicodeEscaped": false,
+   "rejected": true
+  },
+  {
+   "term": "卫生福利部",
+   "unicodeEscaped": true,
+   "rejected": true
+  }
+ ],
+ "cleanAccepted": true
+}

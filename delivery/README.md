@@ -1,12 +1,12 @@
-# 80亿分之一 / 1/80 — V1.0.1
+# 80亿分之一 / 1/80 — V1.0.2
 
-Cocos Creator3.8.8 web-mobile，TapTap H5用包。未上架、未提审。
+Cocos Creator3.8.8 web-mobile，TapTap H5构建交付；未上架、未提审。
 
-- [ZIP下载](https://github.com/noobclaw/80-10/releases/download/V1.0.1/1-80-V1.0.1-taptap-h5.zip)；1471967字节。
-- SHA-256：`4609aa39a4d1cd6164c5f5736e5adb5376d7f79e1bf4b963e7469393b7854c0f`。
-- 数据指纹：`0.3.5.1m4hptx`。服务器必须用此目录Data.js，SHA-256：`a532f45326d92c34611daba792cc7b3eb862b853a8f3fc30de6471428c0876d5`。它与构建输入assets/scripts/Data.js逐字节相同。
-- 解压只有game/，入口game/index.html。用HTTP服务打开，不能直接双击HTML。
-- Engine规则版本仍为0.3.5。仅移除有正式输入替代的REGION_FILL，CONF_FILL因PSE缺值保留；LifeApp.ts和server/未改。
-- 601个繁体单字、93个词；1960/1990/2050各177地区的部分观测/预测。年代缺项继续现代值，不能当完整历史复原。
-- 390×844与1440×900流程及回放通过。公网人生馆仍失败，真机和TapTap容器未验证。
-- 完整来源、缺失、截图、检查：[qa/TEST-v1.0.1.md](../qa/TEST-v1.0.1.md)。
+- [ZIP下载](https://github.com/noobclaw/80-10/releases/download/V1.0.2/1-80-V1.0.2-taptap-h5.zip)；1415619字节。
+- SHA-256：`99bc8e1d08ee2fcc716f8a105c276271f3961a0dd05ac0b229f1b01a29827442`。
+- 数据指纹：`0.3.6.1welms2`。服务器必须用本目录Data.js及本提交Engine；Data.js为152625字节，与assets/scripts/Data.js逐字节相同，SHA-256：`f5f5bbb549786386a6821cd46070cbff3a3d49ffa770241c28ff8dc4ca70da0f`。
+- 出处留在仓库data/provenance.json、data/china/provinces.json及qa/evidence，不打进游戏。包内词表检查零命中。
+- 年代为1970/1990/2050；1970重新取WDI，其余当前数字不变。缺失历史指标仍用当前字段，不是完整年代复原。
+- 解压只有game/，入口game/index.html；通过HTTP服务打开，不能双击HTML。
+- 四项检查及正式ZIP双尺寸流程/回放通过。公网人生馆仍失败；实际手机与TapTap容器未验证。出生页仍多位小数，按限制未改UI。
+- [完整报告、来源、缺项与截图](../qa/TEST-v1.0.2.md)。

@@ -1,0 +1,8 @@
+{
+ "runtimeBytes": 152625,
+ "sameDelivery": true,
+ "allowlistPassed": true,
+ "provenancePreserved": true,
+ "staleProvenanceRejected": true,
+ "fails": []
+}

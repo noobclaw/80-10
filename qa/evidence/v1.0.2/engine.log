@@ -1,0 +1,136 @@
+{
+ "lives": 3000,
+ "areas": {
+  "TEST0": {
+   "warsPerThousand": 403,
+   "refugeesPerThousand": 172,
+   "movedAbroadPerThousand": 195,
+   "remarriedPerThousand": 183,
+   "illsPerLife": 1.92,
+   "causeKinds": 24,
+   "topCauses": [
+    "急性感染 654",
+    "突发的心脏病 525",
+    "幼年疾病 283",
+    "旧伤的并发症 241",
+    "一场意外 203",
+    "糖尿病 131"
+   ],
+   "targetLife": 58,
+   "meanAge": 59,
+   "u5Target": 95,
+   "u5PerThousand": 94.3,
+   "meanSchoolYears": 6.9,
+   "eys": 7,
+   "neverSchooled": 15,
+   "kidsPerLife": 3.45,
+   "tfr": 5.2,
+   "decisionKinds": 32,
+   "bigEventsPerLife": 3.8,
+   "assetsByQuintile": [
+    21052,
+    19641,
+    24633,
+    36509,
+    49974
+   ]
+  },
+  "TEST1": {
+   "warsPerThousand": 61,
+   "refugeesPerThousand": 24,
+   "movedAbroadPerThousand": 84,
+   "remarriedPerThousand": 150,
+   "illsPerLife": 2.17,
+   "causeKinds": 22,
+   "topCauses": [
+    "突发的心脏病 759",
+    "糖尿病 201",
+    "慢性肺病 181",
+    "肾病 177",
+    "一场意外 176",
+    "心脏病 169"
+   ],
+   "targetLife": 71,
+   "meanAge": 72.1,
+   "u5Target": 28,
+   "u5PerThousand": 26.7,
+   "meanSchoolYears": 11.3,
+   "eys": 12,
+   "neverSchooled": 0,
+   "kidsPerLife": 2,
+   "tfr": 2.4,
+   "decisionKinds": 32,
+   "bigEventsPerLife": 2.7,
+   "assetsByQuintile": [
+    53273,
+    66940,
+    81972,
+    91278,
+    144819
+   ]
+  },
+  "TEST2": {
+   "warsPerThousand": 0,
+   "refugeesPerThousand": 0,
+   "movedAbroadPerThousand": 0,
+   "remarriedPerThousand": 67,
+   "illsPerLife": 3.05,
+   "causeKinds": 22,
+   "topCauses": [
+    "突发的心脏病 482",
+    "年老体衰 300",
+    "肾病 246",
+    "糖尿病 244",
+    "心脏病 243",
+    "慢性肺病 218"
+   ],
+   "targetLife": 83,
+   "meanAge": 82.5,
+   "u5Target": 4,
+   "u5PerThousand": 5,
+   "meanSchoolYears": 14.5,
+   "eys": 17,
+   "neverSchooled": 0,
+   "kidsPerLife": 1.34,
+   "tfr": 1.5,
+   "decisionKinds": 29,
+   "bigEventsPerLife": 2.39,
+   "assetsByQuintile": [
+    456524,
+    532185,
+    586139,
+    638505,
+    771660
+   ]
+  }
+ },
+ "china": {
+  "lives": 4000,
+  "meanAge": {
+   "甲": 79.6,
+   "乙": 76.2,
+   "丙": 84
+  },
+  "hukou": {
+   "城镇": 1792,
+   "农村": 858,
+   "null": 1350
+  },
+  "leftBehindOfRural": 0.303,
+  "followedOfRural": 0.24,
+  "zhongkao": 2555,
+  "gaokao": 2727,
+  "wedding": 2439,
+  "flavorSeen": {
+   "甲": 1043,
+   "乙": 1004,
+   "丙": 1447
+  }
+ },
+ "share": {
+  "lives": 300,
+  "identical": 300,
+  "manual": 150
+ },
+ "fails": []
+}
