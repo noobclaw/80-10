@@ -15,5 +15,5 @@ def curl_open(url, timeout=45):
 
 if __name__ == '__main__':
     urllib.request.urlopen = curl_open
-    sys.argv = ['generate_data.py', '--worldbank']
+    sys.argv = ['generate_data.py', '--worldbank', *sys.argv[1:]]
     runpy.run_path(str(Path(__file__).resolve().parents[1] / 'tools/generate_data.py'), run_name='__main__')

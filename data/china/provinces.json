@@ -299,6 +299,119 @@
      "method": "direct"
     }
    }
+  },
+  "runtimeRegions20261209": {
+   "香港": {
+    "uem": {
+     "value": 3.0,
+     "year": 2024,
+     "url": "https://www.censtatd.gov.hk/wbr/B1050001/B10500012026QQ03/att/en/B10500012026QQ03.pdf",
+     "definition": "C&SD table1.2 annual unemployment rate (%), unadjusted.",
+     "retrieved": "2026-12-09"
+    },
+    "ppp": {
+     "value": 80423,
+     "rawValue": 80422.8129947646,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "urb": {
+     "value": 100,
+     "rawValue": 100,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "agr": {
+     "value": 0.182377495822408,
+     "rawValue": 0.182377495822408,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/SL.AGR.EMPL.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "ter": {
+     "value": 120.08978583196,
+     "rawValue": 120.08978583196,
+     "year": 2024,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/SE.TER.ENRR?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    }
+   },
+   "澳门": {
+    "uem": {
+     "value": 1.8,
+     "year": 2024,
+     "url": "https://www.gov.mo/zh-hant/news/1120468/",
+     "definition": "DSEC total annual unemployment rate (%); not local residents2.4%.",
+     "retrieved": "2026-12-09"
+    },
+    "ter": {
+     "value": 141.9,
+     "year": "2023/2024",
+     "url": "https://mirror1.dsedj.gov.mo/dsedj/stati/2024/c/edu_num24_part7.pdf",
+     "definition": "DSEDJ higher education gross enrolment (%); includes non-local students, may exceed100, not admission probability.",
+     "retrieved": "2026-12-09"
+    },
+    "ppp": {
+     "value": 137031,
+     "rawValue": 137030.679100085,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/MAC/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "urb": {
+     "value": 100,
+     "rawValue": 100,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/MAC/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "agr": {
+     "value": 0.373797814869546,
+     "rawValue": 0.373797814869546,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/MAC/indicator/SL.AGR.EMPL.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    }
+   },
+   "台湾": {
+    "urb": {
+     "value": 80.0,
+     "year": 2024,
+     "url": "https://ws.ndc.gov.tw/Download.ashx?icon=.pdf&n=MTE05bm05bqmMTLmnIjku73ph43opoHntbHoqIjos4fmlpnmiYvlhooucGRm&u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvMC8yMjIxL2U0MjMxNjU2LWYyNTctNDM5Zi1hMDY3LTZkM2I2MjE2NTMxNC5wZGY%3D",
+     "definition": "NDC statistics handbook2025-12 table58 printedp82, MOI/113 urban regional statistics: urban planned district population / total (%). Local planning definition used as urb proxy; not identical to WDI urban definition.",
+     "retrieved": "2026-12-09"
+    },
+    "agr": {
+     "value": 4.3,
+     "year": 2024,
+     "url": "https://www.ey.gov.tw/state/CD050F4E4007084B/1a2f738b-c3fa-4c53-922a-630ebfa30c27",
+     "definition": "MOA agricultural employment share (%)=494thousand/total employed. Excludes downstream food-chain employment.",
+     "retrieved": "2026-12-09"
+    },
+    "uem": {
+     "value": 3.38,
+     "year": 2024,
+     "url": "https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/234488/d7e23814-29e5-48d3-88c6-cab614680d56.pdf",
+     "definition": "DGBAS annual average unemployment rate (%).",
+     "retrieved": "2026-12-09"
+    },
+    "u5": {
+     "value": 5.3,
+     "year": 2024,
+     "url": "https://www.mohw.gov.tw/dl-77226-3dacc71e-1c55-4d45-a679-69b1e9dd6fd1.html",
+     "definition": "MOHW table2 probability of dying before age5 /1000 live births; not infant mortality3.5.",
+     "retrieved": "2026-12-09"
+    }
+   }
   }
  },
  "national": {
@@ -1791,6 +1904,52 @@
     "unit": "‰",
     "year": 2024,
     "definition": "每千名登记活产婴儿的婴儿死亡人数；不可替代u5"
+   },
+   "uem": 3.0,
+   "ppp": 80423,
+   "urb": 100,
+   "agr": 0.182377495822408,
+   "ter": 120.08978583196,
+   "runtimeSources": {
+    "uem": {
+     "value": 3.0,
+     "year": 2024,
+     "url": "https://www.censtatd.gov.hk/wbr/B1050001/B10500012026QQ03/att/en/B10500012026QQ03.pdf",
+     "definition": "C&SD table1.2 annual unemployment rate (%), unadjusted.",
+     "retrieved": "2026-12-09"
+    },
+    "ppp": {
+     "value": 80423,
+     "rawValue": 80422.8129947646,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "urb": {
+     "value": 100,
+     "rawValue": 100,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "agr": {
+     "value": 0.182377495822408,
+     "rawValue": 0.182377495822408,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/SL.AGR.EMPL.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "ter": {
+     "value": 120.08978583196,
+     "rawValue": 120.08978583196,
+     "year": 2024,
+     "url": "https://api.worldbank.org/v2/country/HKG/indicator/SE.TER.ENRR?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    }
    }
   },
   {
@@ -1856,6 +2015,51 @@
     "unit": "‰",
     "year": 2024,
     "definition": "婴儿死亡率；不可替代u5"
+   },
+   "uem": 1.8,
+   "ter": 141.9,
+   "ppp": 137031,
+   "urb": 100,
+   "agr": 0.373797814869546,
+   "runtimeSources": {
+    "uem": {
+     "value": 1.8,
+     "year": 2024,
+     "url": "https://www.gov.mo/zh-hant/news/1120468/",
+     "definition": "DSEC total annual unemployment rate (%); not local residents2.4%.",
+     "retrieved": "2026-12-09"
+    },
+    "ter": {
+     "value": 141.9,
+     "year": "2023/2024",
+     "url": "https://mirror1.dsedj.gov.mo/dsedj/stati/2024/c/edu_num24_part7.pdf",
+     "definition": "DSEDJ higher education gross enrolment (%); includes non-local students, may exceed100, not admission probability.",
+     "retrieved": "2026-12-09"
+    },
+    "ppp": {
+     "value": 137031,
+     "rawValue": 137030.679100085,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/MAC/indicator/NY.GDP.PCAP.PP.CD?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "urb": {
+     "value": 100,
+     "rawValue": 100,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/MAC/indicator/SP.URB.TOTL.IN.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    },
+    "agr": {
+     "value": 0.373797814869546,
+     "rawValue": 0.373797814869546,
+     "year": 2025,
+     "url": "https://api.worldbank.org/v2/country/MAC/indicator/SL.AGR.EMPL.ZS?format=json&mrnev=1",
+     "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
+     "retrieved": "2026-12-08"
+    }
    }
   },
   {
@@ -1868,7 +2072,7 @@
    "urbanRate2024": null,
    "incomeUrban2024": null,
    "incomeRural2024": null,
-   "u5": null,
+   "u5": 5.3,
    "name": "台湾",
    "full": "台湾省",
    "kind": "province",
@@ -1925,6 +2129,39 @@
     "year": 2024,
     "population": "家庭收支调查全体家庭成员",
     "measure": "平均每人可支配所得；不换算为人民币、不映射到大陆城乡收入字段"
+   },
+   "urb": 80.0,
+   "agr": 4.3,
+   "uem": 3.38,
+   "runtimeSources": {
+    "urb": {
+     "value": 80.0,
+     "year": 2024,
+     "url": "https://ws.ndc.gov.tw/Download.ashx?icon=.pdf&n=MTE05bm05bqmMTLmnIjku73ph43opoHntbHoqIjos4fmlpnmiYvlhooucGRm&u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvMC8yMjIxL2U0MjMxNjU2LWYyNTctNDM5Zi1hMDY3LTZkM2I2MjE2NTMxNC5wZGY%3D",
+     "definition": "NDC statistics handbook2025-12 table58 printedp82, MOI/113 urban regional statistics: urban planned district population / total (%). Local planning definition used as urb proxy; not identical to WDI urban definition.",
+     "retrieved": "2026-12-09"
+    },
+    "agr": {
+     "value": 4.3,
+     "year": 2024,
+     "url": "https://www.ey.gov.tw/state/CD050F4E4007084B/1a2f738b-c3fa-4c53-922a-630ebfa30c27",
+     "definition": "MOA agricultural employment share (%)=494thousand/total employed. Excludes downstream food-chain employment.",
+     "retrieved": "2026-12-09"
+    },
+    "uem": {
+     "value": 3.38,
+     "year": 2024,
+     "url": "https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/234488/d7e23814-29e5-48d3-88c6-cab614680d56.pdf",
+     "definition": "DGBAS annual average unemployment rate (%).",
+     "retrieved": "2026-12-09"
+    },
+    "u5": {
+     "value": 5.3,
+     "year": 2024,
+     "url": "https://www.mohw.gov.tw/dl-77226-3dacc71e-1c55-4d45-a679-69b1e9dd6fd1.html",
+     "definition": "MOHW table2 probability of dying before age5 /1000 live births; not infant mortality3.5.",
+     "retrieved": "2026-12-09"
+    }
    }
   }
  ],

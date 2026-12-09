@@ -1,0 +1,23 @@
+[
+  {
+    "check": "engine",
+    "exit": 0,
+    "fails": []
+  },
+  {
+    "check": "server",
+    "exit": 0,
+    "fails": []
+  },
+  {
+    "check": "hant",
+    "exit": 0,
+    "fails": [],
+    "ready": true
+  },
+  {
+    "check": "ui-preview",
+    "exit": 0,
+    "fails": []
+  }
+]

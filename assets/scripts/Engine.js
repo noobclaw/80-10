@@ -235,8 +235,6 @@ function migrate(s) {
 }
 
 // ---------- 出生 ----------
-// 台湾在数据文件里的城镇人口比例和务农比例填的是全国值；这里先用当地公布的大致水平（城镇约八成、务农约百分之四），等数据任务补上正式出处。
-const REGION_FILL = { tw: { urb: 80, agr: 4 } };
 function newPerson(options = {}) {
     options = Object.assign({}, options);
     if (!(Number.isInteger(options.quintile) && options.quintile >= 1 && options.quintile <= 5)) delete options.quintile;
@@ -256,7 +254,7 @@ function newPerson(options = {}) {
     s.cn = !!c.cn; s.game = s.cn ? 'china' : 'world';
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
-    s.urban = random(s) * 100 < (REGION_FILL[c.region] ? REGION_FILL[c.region].urb : num(c.urb, 50)) || c.region === 'hk' || c.region === 'mo';
+    s.urban = random(s) * 100 < num(c.urb, 50) || c.region === 'hk' || c.region === 'mo';
     s.city = s.urban ? cityOf(s, c) : '乡村';
     s.name = nameFor(s, c.id, s.sex);
     s.temper = pick(s, Object.keys(TEMPERS));
@@ -346,7 +344,7 @@ const jobText = kind => (kind === 'farm' ? '开始务农' : '成为' + JOBS[kind
 function startJob(s, kind) { s.jobKind = kind; s.job = JOBS[kind].n; s.income = pay(s, kind); s.inSchool = false; const list = s.flags.jobs || (s.flags.jobs = []); if (!list.includes(s.job)) list.push(s.job); s.flags.lastJob = s.job; }
 function firstJob(s) {
     if (s.flags.trade) { s.flags.trade = false; return 'craft'; }   // 学了手艺的人，第一份工作就是手艺
-    const c = area(s), farmShare = c.region === 'hk' || c.region === 'mo' || s.cn && s.urban ? 0 : clamp((REGION_FILL[c.region] ? REGION_FILL[c.region].agr : num(c.agr, 20)) / 100 * (s.urban ? .25 : 1.9), 0, .95);   // 香港、澳门是城市，不安排务农
+    const c = area(s), farmShare = c.region === 'hk' || c.region === 'mo' || s.cn && s.urban ? 0 : clamp(num(c.agr, 20) / 100 * (s.urban ? .25 : 1.9), 0, .95);   // 香港、澳门是城市，不安排务农
     if (chance(s, farmShare) && s.education < 3) return 'farm';
     if (s.education >= 3) return chance(s, .35 + s.knowledge / 250) ? 'pro' : chance(s, .6) ? 'tech' : 'clerk';
     if (s.education === 2) return chance(s, .25 + (s.flags.prep ? .2 : 0)) ? 'clerk' : chance(s, .45) ? 'craft' : 'service';

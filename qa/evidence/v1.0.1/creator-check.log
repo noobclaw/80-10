@@ -1,0 +1,142 @@
+[
+  {
+    "id": "mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "language": "hant",
+    "choices": 45,
+    "age": 98,
+    "country": "CN-江苏",
+    "blockedClock": true,
+    "film": {
+      "first": "1 / 10",
+      "second": "2 / 10",
+      "previous": "1 / 10",
+      "next": "2 / 10",
+      "closed": true,
+      "homeStayedClosed": true
+    },
+    "publicLabels": [
+      "別人的人生",
+      "現在連不上。\n不聯網也可以照常開始自己的一生。",
+      "返回"
+    ],
+    "errors": [],
+    "network": [
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=2&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/stats?game=world",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=2&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/stats?game=world",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=6&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=2&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/stats?game=china",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      }
+    ]
+  },
+  {
+    "id": "desktop",
+    "viewport": [
+      1440,
+      900
+    ],
+    "language": "hans",
+    "choices": 36,
+    "age": 90,
+    "country": "USA",
+    "blockedClock": true,
+    "film": {
+      "first": "1 / 9",
+      "second": "2 / 9",
+      "previous": "1 / 9",
+      "next": "2 / 9",
+      "closed": true,
+      "homeStayedClosed": true
+    },
+    "publicLabels": [
+      "别人的人生",
+      "现在连不上。\n不联网也可以照常开始自己的一生。",
+      "返回"
+    ],
+    "errors": [],
+    "network": [
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=4&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/stats?game=world",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=6&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/now",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/lives?limit=4&tag=0.3.5.1m4hptx",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://mgbtc.com/life-api/stats?game=world",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      }
+    ]
+  }
+]

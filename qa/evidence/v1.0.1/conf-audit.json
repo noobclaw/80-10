@@ -1,0 +1,52 @@
+[
+  {
+    "id": "SDN",
+    "deaths": 4680,
+    "deathsYear": "2024",
+    "population": 51662147,
+    "populationYear": "2025",
+    "uncapped": 0.22647142403895834,
+    "conf": 0.226,
+    "url": "https://api.worldbank.org/v2/country/SDN/indicator/VC.BTL.DETH?format=json&date=2020:2025&per_page=100"
+  },
+  {
+    "id": "ISR",
+    "deaths": 21440,
+    "deathsYear": "2024",
+    "population": 10122800,
+    "populationYear": "2025",
+    "uncapped": 5.2949776741613,
+    "conf": 1,
+    "url": "https://api.worldbank.org/v2/country/ISR/indicator/VC.BTL.DETH?format=json&date=2020:2025&per_page=100"
+  },
+  {
+    "id": "UKR",
+    "deaths": 68097,
+    "deathsYear": "2024",
+    "population": 38980376,
+    "populationYear": "2025",
+    "uncapped": 4.367389888696815,
+    "conf": 1,
+    "url": "https://api.worldbank.org/v2/country/UKR/indicator/VC.BTL.DETH?format=json&date=2020:2025&per_page=100"
+  },
+  {
+    "id": "LBN",
+    "deaths": 4335,
+    "deathsYear": "2024",
+    "population": 5849421,
+    "populationYear": "2025",
+    "uncapped": 1.8527474770579857,
+    "conf": 1,
+    "url": "https://api.worldbank.org/v2/country/LBN/indicator/VC.BTL.DETH?format=json&date=2020:2025&per_page=100"
+  },
+  {
+    "id": "PSE",
+    "deaths": null,
+    "deathsYear": null,
+    "population": 5413596,
+    "populationYear": "2025",
+    "uncapped": null,
+    "conf": null,
+    "url": "https://api.worldbank.org/v2/country/PSE/indicator/VC.BTL.DETH?format=json&date=2020:2025&per_page=100"
+  }
+]

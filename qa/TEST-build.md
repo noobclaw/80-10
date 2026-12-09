@@ -1,3 +1,16 @@
+# 当前构建：V1.0.1（2026-12-09）
+
+[完整数据、四项检查、Creator画面、缺项与回放报告](TEST-v1.0.1.md)。数据指纹 `0.3.5.1m4hptx`。
+
+- [ZIP下载](https://github.com/noobclaw/80-10/releases/download/V1.0.1/1-80-V1.0.1-taptap-h5.zip)，1471967字节。
+- SHA-256：`4609aa39a4d1cd6164c5f5736e5adb5376d7f79e1bf4b963e7469393b7854c0f`。
+- 四项准入全部通过，Hant ready=true。390×844与1440×900正式解压包流程通过。
+- 公网人生馆仍未连通；实际手机、TapTap容器未验证，未操作后台或提审。
+
+---
+
+以下保留上一版V1.0.0验收记录，不代表当前数据或包：
+
 # V1.0.0 Creator 构建与 TapTap H5 打包验收
 
 日期：2026-12-08（Asia/Shanghai）。起点：`07bad62b68daed8d9e7b04db3a96a737c5a6051e`，分支 `claude/core-rules`；开工已 git pull，提交前远端仍在同一基线。游戏名保留「80亿分之一 / 1/80」。

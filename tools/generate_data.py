@@ -94,7 +94,7 @@ def china(countries):
             # stay longer. Keep the national expected years and shift it by the province's distance from the national mean.
             a['eys']=round(base.get('eys',12)+(p['eduYears2020']-nat['eduYears2020']),1);a['eduYears']=p['eduYears2020']
         else:fallbacks.setdefault(p['name'],[]).append('eys')
-        for key,field in (('urb','urbanRate2024'),('u5','u5')):
+        for key,field in (('urb','urb' if p.get('urb') is not None else 'urbanRate2024'),('u5','u5'),('agr','agr'),('uem','uem'),('ter','ter'),('ppp','ppp'),('dcom','dcom'),('dncd','dncd'),('dinj','dinj')):
             if p.get(field) is not None:a[key]=p[field]
             else:fallbacks.setdefault(p['name'],[]).append(key)
         if p.get('incomeUrban2024') and p.get('incomeRural2024'):a['incU']=round(p['incomeUrban2024']/nat['income2024'],3);a['incR']=round(p['incomeRural2024']/nat['income2024'],3)
@@ -106,13 +106,56 @@ def china(countries):
     cities={a['id']:','.join(next(p['cities'] for p in src['provinces'] if p['name']==a['ko'])) for a in areas}
     return areas,cities,{'note':src['note'],'sources':src['sources'],'fallbacks':fallbacks,'notDrawn':skipped}
 
+def era_data(countries, requested, cache):
+    """Official observations only. Missing fields inherit today's values in Engine.inEra."""
+    eras, audit = {}, {}
+    ids = {c['id'] for c in countries}
+    for year in requested:
+        future = year > datetime.date.today().year
+        source = 40 if future else 2
+        series = {k:v for k,v in FIELDS.items() if k not in ('gi',)}
+        if future:series = {k:v for k,v in series.items() if k in ('le','u5','population','b_rate','female','male','tfr')}
+        if year < 1990:series.pop('ppp',None)
+        period = str(year) if future else f'{year-2}:{year+2}'
+        url = 'https://api.worldbank.org/v2/country/all/indicator/'+';'.join(series.values())+f'?source={source}&date={period}&format=json&per_page=20000'
+        raw = fetch(url,cache,f'era-{year}.json')
+        if len(raw)<2 or not isinstance(raw[1],list) or raw[0].get('pages',1)>1:raise ValueError(f'Invalid/paginated era response: {year}')
+        rows = {}; reverse = {v:k for k,v in series.items()}
+        for item in raw[1]:
+            code=item.get('countryiso3code'); value=item.get('value');field=reverse.get(item['indicator']['id'])
+            if code in ids and field and value is not None:
+                rows.setdefault(code,{}).setdefault(field,[]).append((int(item['date']),float(value)))
+        patches, provenance, missing = {}, {}, {}
+        for code in sorted(ids):
+            values={}; evidence={}
+            for field, candidates in rows.get(code,{}).items():
+                actual,value=min(candidates,key=lambda x:(abs(x[0]-year),x[0]))
+                values[field]=value;evidence[field]={'indicator':series[field],'year':actual,'value':value,'url':url}
+            patch={k:v for k,v in values.items() if k in ('le','u5','ppp','urb','agr','ter','tfr')}
+            if 'population' in values:patch['pop']=round(values['population']/1000)
+            if all(k in values for k in ('b_rate','population')):
+                # Birth rate and population must describe the same observed year.
+                yr=evidence['b_rate']['year']; matching=[v for y,v in rows[code]['population'] if y==yr]
+                if matching:
+                    patch['b']=round(values['b_rate']*matching[0]/1000)
+                    evidence['b']={'formula':'birth rate per 1000 * population / 1000','year':yr,'population':matching[0],'birthRate':values['b_rate'],'url':url}
+            if 'female' in values and 'male' in values and evidence['female']['year']==evidence['male']['year']:patch['gap']=round(max(0,values['female']-values['male']),2)
+            if patch:patches[code]=patch;provenance[code]=evidence
+            missing[code]=[k for k in ('le','u5','b','pop','ppp','urb','agr','eys','ter','tfr','gi','uem','dcom','dncd','dinj','conf') if k not in patch]
+        if patches:eras[str(year)]=patches
+        audit[str(year)]={'source':source,'url':url,'requestedYear':year,'kind':'World Bank Population estimates and projections' if future else 'World Bank WDI historical observations','retrieved':datetime.datetime.now(datetime.timezone.utc).isoformat(),'selection':'exact year for projections; nearest within +/-2 years for history, earlier year on ties','coverage':len(patches),'provenance':provenance,'missing':missing,'fallback':'Omitted fields and economies retain present-day values via Engine.inEra; this is not a full historical/future simulation. PPP before 1990 and unsupported future indicators are omitted, never extrapolated.'}
+    return eras,audit
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--demo',action='store_true');mode.add_argument('--worldbank',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);mode=p.add_mutually_exclusive_group(required=True);mode.add_argument('--demo',action='store_true');mode.add_argument('--worldbank',action='store_true');p.add_argument('--eras',nargs='+',type=int,default=[]);args=p.parse_args()
+    if args.demo and args.eras:p.error('--eras requires --worldbank')
     values=demo() if args.demo else worldbank(ROOT/'data-cache')
     countries,cities,info=values
     cn_areas,cn_cities,cn_info=china(countries);cities=dict(cities,**cn_cities)
     assert countries and all(math.isfinite(c['le']) and c['b']>0 and c['ppp']>0 for c in countries)
-    text='"use strict";\nmodule.exports = '+json.dumps({'countries':countries,'china':cn_areas,'chinaInfo':cn_info,'cities':cities,'dataInfo':info},ensure_ascii=False,separators=(',',':'))+';\n'
+    eras,era_info=era_data(countries,args.eras,ROOT/'data-cache')
+    if args.eras:info['eras']=era_info
+    text='"use strict";\nmodule.exports = '+json.dumps({'countries':countries,'china':cn_areas,'chinaInfo':cn_info,'cities':cities,'dataInfo':info,**({'eras':eras} if eras else {})},ensure_ascii=False,separators=(',',':'))+';\n'
     target=ROOT/'assets/scripts/Data.js';target.write_text(text)
     print('Generated',target,'with',len(countries),'countries; mode:',info['kind'])
 if __name__=='__main__':main()
