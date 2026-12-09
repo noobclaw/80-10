@@ -14,7 +14,7 @@ exports.archiveKey = 'one-life.rebuild.archive.v2';
 exports.liveKey = 'one-life.rebuild.current.v2';
 const VERSION = 2;
 // 规则版本：规则或文字一改就要加一。分享码只在同一规则版本、同一份数据下才能原样重演。
-const RULES = '0.3.4';
+const RULES = '0.3.5';
 exports.RULES = RULES;
 
 // ---------- 随机 ----------
@@ -96,32 +96,37 @@ const NAME_SETS = {
     jp: { 男: ['铃木悠真', '田中阳翔', '小林苍', '山本凑'], 女: ['佐藤阳葵', '高桥结衣', '中村凛', '伊藤纱良'] },
     kr: { 男: ['李敏俊', '金道允', '朴施宇', '崔夏准'], 女: ['金瑞妍', '朴智宇', '李夏恩', '郑秀雅'] },
     mn: { 男: ['巴特尔', '特木尔', '恩和', '甘巴特'], 女: ['萨仁', '娜仁', '乌兰', '其其格'] },
-    sa: { 男: ['阿拉夫·夏尔马', '伊尚·库马尔', '拉希德·侯赛因', '比卡什·塔帕'], 女: ['阿娜雅·帕特尔', '迪娅·辛格', '法蒂玛·贝古姆', '普丽娅·古隆'] },
+    sa: { 男: ['阿拉夫·夏尔马', '伊尚·库马尔', '罗汉·佩雷拉', '比卡什·塔帕'], 女: ['阿娜雅·帕特尔', '迪娅·辛格', '卡维亚·纳伊尔', '普丽娅·古隆'] },
     ar: { 男: ['奥马尔·哈桑', '优素福·哈利勒', '卡里姆·纳赛尔', '萨米尔·阿里'], 女: ['莱拉·哈桑', '努尔·拉赫曼', '玛丽亚姆·萨利赫', '亚斯敏·哈达德'] },
     ir: { 男: ['阿里·礼萨伊', '法尔哈德·卡里米', '鲁斯塔姆·纳扎罗夫', '哈米德·阿赫马迪'], 女: ['萨拉·莫拉迪', '娜希德·阿赫马迪', '扎赫拉·侯赛尼', '帕里莎·拉希米'] },
     tk: { 男: ['埃姆雷·耶尔马兹', '铁木尔·卡里莫夫', '努尔兰·阿赫梅托夫', '埃尔钦·阿利耶夫'], 女: ['艾谢·德米尔', '古丽娜拉·阿利耶娃', '艾古丽·努尔兰', '莱拉·马梅多娃'] },
     he: { 男: ['约纳坦·科恩', '丹尼尔·利维', '伊泰·本大卫', '奥马尔·曼苏尔'], 女: ['诺阿·米兹拉希', '塔玛尔·佩雷茨', '玛雅·弗里德曼', '莱拉·哈提卜'] },
     af: { 男: ['奇迪·埃泽', '科菲·门萨', '塔里库·贝克莱', '朱马·姆万吉'], 女: ['阿达·奥卡福', '阿玛拉·迪亚洛', '恩凯奇·巴洛贡', '万吉鲁·卡马乌'] },
-    la: { 男: ['卢卡斯·席尔瓦', '马特奥·加西亚', '迭戈·罗德里格斯', '加布里埃尔·桑托斯'], 女: ['安娜·科斯塔', '索菲娅·马丁内斯', '卡米拉·洛佩斯', '瓦伦蒂娜·佩雷斯'] },
+    la: { 男: ['马特奥·加西亚', '迭戈·罗德里格斯', '胡安·埃尔南德斯', '卡洛斯·门多萨'], 女: ['索菲娅·马丁内斯', '卡米拉·洛佩斯', '瓦伦蒂娜·佩雷斯', '露西亚·拉米雷斯'] },
+    pt: { 男: ['卢卡斯·席尔瓦', '加布里埃尔·桑托斯', '若昂·奥利维拉', '佩德罗·费雷拉'], 女: ['安娜·科斯塔', '玛丽亚·索萨', '比阿特丽斯·利马', '茱莉亚·阿尔维斯'] },
+    pk: { 男: ['阿里·汗', '哈桑·拉扎', '伊姆兰·侯赛因', '比拉勒·阿赫迈德'], 女: ['阿伊莎·汗', '法蒂玛·马利克', '扎伊娜布·谢赫', '萨娜·乔杜里'] },
+    vn: { 男: ['阮文明', '陈国俊', '黎光辉', '范德英'], 女: ['阮氏兰', '陈氏梅', '黎秋河', '范玉英'] },
+    th: { 男: ['颂猜·乍仑', '阿南·蓬萨', '吴敏吞', '索昆·森'], 女: ['素妮·蓬萨', '玛丽·西里婉', '杜钦钦', '索菲·占'] },
+    ph: { 男: ['何塞·雷耶斯', '马克·桑托斯', '胡安·德拉克鲁斯', '保罗·加西亚'], 女: ['玛丽亚·克鲁兹', '安吉拉·雷耶斯', '乔伊·巴蒂斯塔', '格蕾丝·拉莫斯'] },
     en: { 男: ['诺亚·米勒', '伊森·威尔逊', '奥利弗·布朗', '杰克·泰勒'], 女: ['艾玛·威廉姆斯', '奥利维娅·贝内特', '格蕾丝·克拉克', '露西·埃文斯'] },
     we: { 男: ['路易·马丁', '卢卡·罗西', '扬·穆勒', '埃里克·约翰松'], 女: ['莱娜·梅西耶', '卡米耶·贝尔纳', '安娜·施密特', '索菲·延森'] },
     sl: { 男: ['托马斯·诺瓦克', '安德烈·科瓦连科', '米哈伊尔·彼得罗夫', '马雷克·科瓦尔斯基'], 女: ['安娜·诺瓦克', '奥莉加·舍甫琴科', '叶卡捷琳娜·伊万诺娃', '玛丽亚·波佩斯库'] },
-    se: { 男: ['布迪·桑托索', '阮文明', '颂猜·乍仑', '何塞·雷耶斯'], 女: ['西蒂·拉赫玛', '阮氏兰', '素妮·蓬萨', '玛丽亚·克鲁兹'] },
+    se: { 男: ['布迪·桑托索', '阿古斯·维博沃', '阿兹兰·伊斯梅尔', '里兹基·普拉塔马'], 女: ['西蒂·拉赫玛', '黛薇·莱斯塔里', '努鲁·艾莎', '普特丽·安贾尼'] },
     pa: { 男: ['塔内·卡洛', '约瑟法·图伊', '彼得·纳马利乌', '西奥内·法莱'], 女: ['莱阿·塔玛', '梅蕾·瓦卡', '安娜·图伊', '塞拉·凯'] }
 };
 const NAME_IDS = {
-    cn: 'CHN', jp: 'JPN', kr: 'KOR', mn: 'MNG', he: 'ISR', sa: 'IND PAK BGD NPL LKA BTN MDV', ir: 'IRN AFG TJK', tk: 'TUR UZB KAZ TKM KGZ AZE',
+    cn: 'CHN', jp: 'JPN', kr: 'KOR', mn: 'MNG', he: 'ISR', sa: 'IND NPL LKA BTN', pk: 'PAK BGD MDV', ir: 'IRN AFG TJK', tk: 'TUR UZB KAZ TKM KGZ AZE',
     ar: 'EGY SDN YEM IRQ DZA MAR SAU SYR JOR TUN PSE LBY ARE LBN OMN KWT QAT BHR MRT DJI COM SOM',
     af: 'NGA COD ETH TZA UGA KEN AGO MOZ ZAF NER MDG CIV CMR MLI GHA TCD BFA ZMB MWI SEN ZWE GIN BEN BDI RWA SSD TGO SLE CAF COG LBR ERI GMB NAM GAB GNB BWA GNQ LSO SWZ MUS STP CPV',
-    la: 'MEX COL PER ARG VEN GTM ECU BOL HND DOM CHL PRY NIC SLV PAN CRI URY BRA ESP PRT', en: 'USA GBR CAN AUS NZL IRL JAM TTO BHS BRB GUY BLZ',
+    la: 'MEX COL PER ARG VEN GTM ECU BOL HND DOM CHL PRY NIC SLV PAN CRI URY ESP', pt: 'BRA PRT', en: 'USA GBR CAN AUS NZL IRL JAM TTO BHS BRB GUY BLZ',
     we: 'DEU FRA ITA NLD BEL SWE CHE AUT DNK NOR FIN ISL LUX GRC CYP MLT HTI SUR', sl: 'RUS UKR POL ROU CZE HUN BLR SRB BGR SVK HRV MDA BIH ALB LTU XKX SVN MKD LVA EST MNE GEO ARM',
-    se: 'IDN PHL VNM MMR THA MYS KHM LAO TLS BRN SGP', pa: 'PNG SLB FJI VUT WSM KIR FSM'
+    se: 'IDN MYS BRN SGP', vn: 'VNM', th: 'THA MMR KHM LAO', ph: 'PHL TLS', pa: 'PNG SLB FJI VUT WSM KIR FSM'
 };
 const fullNames = {};
 for (const [k, ids] of Object.entries(NAME_IDS)) for (const id of ids.split(' ')) fullNames[id] = NAME_SETS[k];
 const anyNames = NAME_SETS.en;
 const SURNAMES = '王李张刘陈杨黄赵吴周徐孙马朱胡郭何林高罗郑梁谢宋唐许邓冯韩曹曾彭萧蔡潘田董袁于余叶蒋杜苏魏程吕丁沈任姚卢'.split('');
-const GIVEN = { 男: ['浩然', '子轩', '宇航', '景行', '书恒', '嘉豪', '志强', '建国', '文博', '思远', '沐阳', '天佑', '家乐', '承恩', '柏翰', '知远'], 女: ['欣怡', '梓涵', '雨桐', '诗琪', '佳宁', '思彤', '晓雯', '丽华', '婉清', '若溪', '可馨', '静怡', '咏琪', '安然', '雅婷', '怡君'] };
+const GIVEN = { 男: ['浩然', '子轩', '宇航', '书远', '书恒', '嘉豪', '志强', '建国', '文博', '思远', '沐阳', '天佑', '家乐', '承恩', '柏翰', '知远'], 女: ['欣怡', '梓涵', '雨桐', '诗琪', '佳宁', '思彤', '晓雯', '丽华', '婉清', '若溪', '可馨', '静怡', '雨晴', '安然', '雅婷', '怡君'] };
 const nameFor = (s, id, sex) => (String(id).startsWith('CN-') ? pick(s, SURNAMES) + pick(s, GIVEN[sex]) : pick(s, (fullNames[id] || anyNames)[sex]));
 const wealthWords = ['收入最低的五分之一', '偏低收入', '中等收入', '偏高收入', '收入最高的五分之一'];
 const TEMPERS = { warm: '重感情', driven: '有冲劲', curious: '爱琢磨', lively: '坐不住' };
@@ -166,7 +171,7 @@ function illness(s) {
     const base = clamp((a - 20) / 420 + (75 - s.health) / 500, .004, .2) * (s.war ? 1.5 : 1);
     if (!chance(s, base)) return;
     const young = a < 35, kind = ['ncd', 'com', 'inj'][weighted(s, [mix.ncd * (young ? .35 : 1), mix.com * (young ? 1.6 : 1), mix.inj * (young ? 1.8 : 1)])];
-    const pool = ILLS.filter(i => i[2] === kind && a >= i[3] && (!i[7] || i[7] === s.sex) && !s.ills.some(x => x.id === i[0]) && (i[0] !== 'malaria' || mix.com > .2) && (i[0] !== 'workinj' || s.jobKind) && (!CANCER.has(i[0]) || !s.ills.some(x => CANCER.has(x.id))));
+    const pool = ILLS.filter(i => i[2] === kind && a >= i[3] && (!i[7] || i[7] === s.sex) && !s.ills.some(x => x.id === i[0]) && (i[0] !== 'malaria' || mix.com > .2 && num(c.u5, 30) >= 20) && (i[0] !== 'workinj' || s.jobKind) && (!CANCER.has(i[0]) || !s.ills.some(x => CANCER.has(x.id))));
     if (!pool.length) return;
     const [id, name, , , hit, drain] = pick(s, pool);
     s.health = clamp(s.health - hit);
@@ -230,6 +235,8 @@ function migrate(s) {
 }
 
 // ---------- 出生 ----------
+// 台湾在数据文件里的城镇人口比例和务农比例填的是全国值；这里先用当地公布的大致水平（城镇约八成、务农约百分之四），等数据任务补上正式出处。
+const REGION_FILL = { tw: { urb: 80, agr: 4 } };
 function newPerson(options = {}) {
     options = Object.assign({}, options);
     if (!(Number.isInteger(options.quintile) && options.quintile >= 1 && options.quintile <= 5)) delete options.quintile;
@@ -249,7 +256,7 @@ function newPerson(options = {}) {
     s.cn = !!c.cn; s.game = s.cn ? 'china' : 'world';
     s.sex = random(s) < (c.id === 'CHN' ? .528 : .512) ? '男' : '女';
     s.quintile = options.quintile || 1 + Math.floor(random(s) * 5);
-    s.urban = random(s) * 100 < num(c.urb, 50) || c.region === 'hk' || c.region === 'mo';
+    s.urban = random(s) * 100 < (REGION_FILL[c.region] ? REGION_FILL[c.region].urb : num(c.urb, 50)) || c.region === 'hk' || c.region === 'mo';
     s.city = s.urban ? cityOf(s, c) : '乡村';
     s.name = nameFor(s, c.id, s.sex);
     s.temper = pick(s, Object.keys(TEMPERS));
@@ -336,10 +343,10 @@ const ppp = s => num(area(s).ppp, 12000);
 const pay = (s, kind) => Math.round(ppp(s) * JOBS[kind].pay * (.75 + .25 * s.wealth) * (.85 + s.knowledge / 300) * (s.cn && !s.abroad ? num(s.inc, 1) : 1));
 const jobText = kind => (kind === 'farm' ? '开始务农' : '成为' + JOBS[kind].n);
 // 做过的工作按先后记在 flags.jobs 里，生平和卡片从这里取（考上公务员、进城后换的工作都算）。
-function startJob(s, kind) { s.jobKind = kind; s.job = JOBS[kind].n; s.income = pay(s, kind); s.inSchool = false; const list = s.flags.jobs || (s.flags.jobs = []); if (!list.includes(s.job)) list.push(s.job); }
+function startJob(s, kind) { s.jobKind = kind; s.job = JOBS[kind].n; s.income = pay(s, kind); s.inSchool = false; const list = s.flags.jobs || (s.flags.jobs = []); if (!list.includes(s.job)) list.push(s.job); s.flags.lastJob = s.job; }
 function firstJob(s) {
     if (s.flags.trade) { s.flags.trade = false; return 'craft'; }   // 学了手艺的人，第一份工作就是手艺
-    const c = area(s), farmShare = c.region === 'hk' || c.region === 'mo' || s.cn && s.urban ? 0 : clamp(num(c.agr, 20) / 100 * (s.urban ? .25 : 1.9), 0, .95);   // 香港、澳门是城市，不安排务农
+    const c = area(s), farmShare = c.region === 'hk' || c.region === 'mo' || s.cn && s.urban ? 0 : clamp((REGION_FILL[c.region] ? REGION_FILL[c.region].agr : num(c.agr, 20)) / 100 * (s.urban ? .25 : 1.9), 0, .95);   // 香港、澳门是城市，不安排务农
     if (chance(s, farmShare) && s.education < 3) return 'farm';
     if (s.education >= 3) return chance(s, .35 + s.knowledge / 250) ? 'pro' : chance(s, .6) ? 'tech' : 'clerk';
     if (s.education === 2) return chance(s, .25 + (s.flags.prep ? .2 : 0)) ? 'clerk' : chance(s, .45) ? 'craft' : 'service';
@@ -364,10 +371,11 @@ const ACTS = {
     wedBig(s) { s.assets -= Math.round(Math.max(0, s.assets) * .5 + s.income * .5); },
     wedSmall(s) { },
     factoryOut(s) { s.flags.migrant = true; s.urban = true; s.city = '外省的工业区'; s.inc = 1; startJob(s, 'factory'); s.income = Math.round(s.income * 1.3); log(s, '你坐了很久的车，进了外省的一家工厂。'); },
-    stayLocal(s) { leaveSchool(s, '你留在了本地'); },
+    stayLocal(s) { if (!s.jobKind) leaveSchool(s, '你留在了本地'); },
     stay(s) { s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 3); s.assets -= Math.round(ppp(s) * .08); },
     leave(s) { leaveSchool(s, '你离开了学校'); },
     apply(s) {
+        if (s.war || s.refugee) { s.inSchool = false; s.schoolPlan = s.schoolYears; s.job = '待业'; log(s, '仗还在打，这一年没有地方可以考。'); return; }
         const c = area(s), p = clamp(num(c.ter, 35) / 100 * (.45 + s.knowledge / 90) * (.7 + s.quintile * .1), .03, .95);
         if (chance(s, p)) { s.education = 3; s.inSchool = true; s.job = '大学生'; s.schoolPlan = Math.max(s.schoolPlan, s.schoolYears + 4); s.assets -= 800; s.knowledge = clamp(s.knowledge + 8); log(s, '你被录取了。' + fact(`该地区高等教育毛入学率约${Math.round(num(c.ter, 35))}%`)); }
         else if (!s.flags.retook) offer(s, 'retake', '没有被录取', cnMainland(s) ? '分数线划出来，你差了一些。' : '名单上没有你的名字。', [option(cnMainland(s) ? '复读一年' : '再准备一年', { happiness: -3, knowledge: 3 }, '明年再试一次', 'learn', 'retake'), option('去找工作', {}, '', 'work', 'leave')]);
@@ -390,7 +398,7 @@ function leaveSchool(s, text) {
     if (cnMainland(s) && s.hukou === '农村' && !s.urban && s.age >= 16 && s.age <= 24 && s.education < 3 && !s.flags.outAsked && text !== '你留在了本地') { s.flags.outAsked = true; s.inSchool = false; s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0; log(s, `${text}，上了${s.schoolYears}年学。`); offer(s, 'goout', '老乡叫你一起出去', '外省的厂里在招人，包吃住。', [option('跟着去', { relations: -4 }, '挣得多，离家远', 'work', 'factoryOut'), option('留在本地', { relations: 2 }, '', 'family', 'stayLocal')]); return; }
     if (s.education < 3) s.education = s.schoolYears >= 12 ? 2 : s.schoolYears >= 6 ? 1 : 0;
     s.inSchool = false;
-    if (s.age < 15) { s.job = '在家帮忙'; log(s, `${text}，上了${s.schoolYears}年学。` + eduFact(s)); return; }
+    if (s.age < (s.cn ? 16 : 15)) { s.job = '在家帮忙'; log(s, `${text}，上了${s.schoolYears}年学。` + eduFact(s)); return; }   // 中国模式（含香港、澳门、台湾）十六岁前不工作
     const c = area(s), idle = clamp(num(c.uem, 6) / 100 * (s.flags.prep ? 1.2 : 2.4), .02, .6);
     if (chance(s, idle)) { s.job = '待业'; s.jobKind = null; s.income = 0; s.flags.idleAt = s.age; log(s, `${text}，但一时没找到工作。` + fact(`该地区失业率约${num(c.uem, 6).toFixed(1)}%`)); }
     else { startJob(s, firstJob(s)); log(s, `${text}，${jobText(s.jobKind)}。`); }
@@ -465,7 +473,7 @@ function summary(s) {
     const jobs = Array.isArray(s.flags.jobs) && s.flags.jobs.length ? s.flags.jobs.slice() : Array.from(new Set(s.history.slice().reverse().map(h => (/成为([^，。（]+?)[。，（]/.exec(h.text) || [])[1] || (/开始务农|回到地里/.test(h.text) ? '务农' : /进了外省的一家工厂/.test(h.text) ? '工厂工人' : null)).filter(Boolean)));
     return {
         id: s.id, rules: RULES, game: s.game || 'world', name: s.name, sex: s.sex, born: b.id, bornName: b.ko, bornCity: s.flags.homeCity || null, urbanBirth: s.hukou ? s.hukou === '城镇' : null, hukou: s.hukou || null,
-        year: s.year, age: s.age, alive: !gone, cause: s.cause || null, quintile: s.quintile, le: num(b.le, null), edu, schoolYears: s.schoolYears, jobs, lastJob: jobs[jobs.length - 1] || null,
+        year: s.year, age: s.age, alive: !gone, cause: s.cause || null, quintile: s.quintile, le: num(b.le, null), edu, schoolYears: s.schoolYears, jobs, lastJob: s.flags.lastJob || jobs[jobs.length - 1] || null,
         partnered: !!s.flags.hadPartner, remarried: !!s.flags.remarried, kids: s.kids.length, kidsLost: s.kids.filter(k => !k.alive).length, grandchildren: s.grandchildren,
         moved: s.abroad != null ? here.ko : null, citizen: !!s.flags.citizen, refugee: s.history.some(h => h.text.includes('难民营')), war: s.history.some(h => h.text.startsWith('战火')), served: !!s.flags.served,
         leftBehind: s.flags.cnKid === 'left', followed: s.flags.cnKid === 'follow', migrant: !!s.flags.migrant, house: !!s.flags.house, ills: s.ills.map(i => i.name),
@@ -476,7 +484,7 @@ function summary(s) {
 exports.summary = summary;
 // 一句话人生：追思馆卡片上的那一行。
 function headline(s, jobs, edu) {
-    const last = jobs[jobs.length - 1], kids = s.kids.length;
+    const last = s.flags.lastJob || jobs[jobs.length - 1], kids = s.kids.length;
     if (s.age < 6) return '还没来得及长大的人生';
     if (s.age < 18) return '停在少年时的人生';
     if (s.age >= 100) return '走过了整整一个世纪的人生';
@@ -540,7 +548,7 @@ function biography(s) {
     if (m.followed) kid.push('跟着父母进城上学');
     if (m.lostMother && m.lostMother < 18 || m.lostFather && m.lostFather < 18) kid.push('没成年就失去了' + (m.lostMother && m.lostMother < 18 && m.lostFather && m.lostFather < 18 ? '父母' : m.lostMother && m.lostMother < 18 ? '母亲' : '父亲'));
     const school = m.schoolYears ? (m.edu.endsWith('年学') ? `只上了${m.edu}` : m.edu === '小学' ? '读完小学' : `读到${m.edu}`) : m.age < 7 ? '还没到上学的年纪' : '没有上过学';
-    lines.push((kid.length ? kid.join('，') + '；' : '') + school + (m.jobs.length ? `，后来${m.jobs.length > 2 ? '做过' + m.jobs.slice(0, 3).join('、') : m.jobs.map(j => (j === '务农' ? '务农' : '当' + j)).join('，又')}` : '') + '。');
+    lines.push((kid.length ? kid.join('，') + '；' : '') + school + (m.jobs.length ? `，后来${m.jobs.length > 2 ? (m.jobs.includes('务农') ? '种过地，也' : '') + '做过' + m.jobs.filter(j => j !== '务农').slice(0, 3).join('、') : m.jobs.map(j => (j === '务农' ? '务农' : '当' + j)).join('，又')}` : '') + '。');
     const fam = [];
     if (m.partnered) fam.push(m.remarried ? '有过两位伴侣' : '有过一位伴侣'); else if (m.age >= 30) fam.push('一直一个人');
     if (m.kids) fam.push(`养育了${m.kids}个孩子` + (m.kidsLost ? `，其中${m.kidsLost}个没能长大` : '') + (m.grandchildren ? `，见到了${m.grandchildren}个孙辈` : ''));
@@ -552,7 +560,7 @@ function biography(s) {
     if (road.length) lines.push(road.join('，') + '。');
     if (!m.alive) lines.push(m.age <= 1 ? `还没满一岁，就因${m.cause}去世。` : `${m.age}岁时因${m.cause}去世。`); else lines.push(`现在${m.age}岁。`);
     let compare = '';
-    if (!m.alive && m.le) { const d = Math.round(m.age - m.le); compare = d >= 3 ? `比${m.bornName}的预期寿命（${m.le}岁）多活了${d}年。` : d <= -3 ? `比${m.bornName}的预期寿命（${m.le}岁）少活了${-d}年。` : `和${m.bornName}的预期寿命（${m.le}岁）差不多。`; }
+    if (!m.alive && m.le && m.age >= 6) { const d = Math.round(m.age - m.le); compare = d >= 3 ? `比${m.bornName}的预期寿命（${m.le}岁）多活了${d}年。` : d <= -3 ? `比${m.bornName}的预期寿命（${m.le}岁）少活了${-d}年。` : `和${m.bornName}的预期寿命（${m.le}岁）差不多。`; }
     // 完整版：按人生阶段把记录里的大事串起来
     const big = s.history.slice().reverse().filter(h => h.big || /^(你被录取了|你考上了|你从|你找到了工作|你的第|你有了第一个孙辈|你在[^，。]+入了籍|你失业了|最后一笔房贷|中考成绩|查出了)/.test(h.text));
     const stages = [['童年', 0, 12], ['少年', 13, 19], ['青年', 20, 39], ['中年', 40, 64], ['晚年', 65, 200]];
@@ -718,6 +726,10 @@ function fits(s, line) {
     if (/爸妈|父母|给家里打|家里人/.test(line) && s.motherGone && s.fatherGone) return false;
     if (a >= 20 && /加班|同事|工作上|搭档|顶了一次班|单位|下班|工资|工作的城市/.test(line) && (!s.jobKind || s.jobKind === 'farm')) return false;
     if (/体育课|考试|卷子|老师|班里|同桌|放学|作业|课|晚自习|月考|成绩|奖状|运动会|学校/.test(line) && !s.inSchool) return false;
+    if (a < 20 && /同学|上学/.test(line) && !s.inSchool) return false;
+    if (/上班/.test(line) && (!s.jobKind || s.jobKind === 'farm')) return false;
+    if (/挣到了钱/.test(line) && s.cn && a < 16) return false;
+    if (/老家/.test(line) && (regionOf(s) === 'hk' || regionOf(s) === 'mo')) return false;
     return true;
 }
 function daily(s) {
