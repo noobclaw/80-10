@@ -1,0 +1,51 @@
+{
+  "cases": 27216,
+  "places": [
+    "home",
+    "classroom",
+    "campus",
+    "street",
+    "field",
+    "site",
+    "factory",
+    "shop",
+    "workshop",
+    "office",
+    "park",
+    "yard",
+    "war",
+    "memorial"
+  ],
+  "homes": [
+    "camp",
+    "hut",
+    "cottage",
+    "house",
+    "dorm",
+    "flat",
+    "flat-own",
+    "crowded",
+    "flat-small"
+  ],
+  "lands": [
+    "north-city",
+    "south-city",
+    "river-city",
+    "mountain-city",
+    "north-plain",
+    "northeast",
+    "basin",
+    "loess",
+    "grassland",
+    "water-town",
+    "coast",
+    "tropical",
+    "hills",
+    "karst",
+    "highland",
+    "plateau",
+    "desert",
+    null
+  ],
+  "fails": []
+}

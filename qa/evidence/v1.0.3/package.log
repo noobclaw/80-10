@@ -1,0 +1,15 @@
+{
+  "version": "V1.0.3",
+  "name": "80亿分之一",
+  "englishName": "1/80",
+  "engine": "Cocos Creator 3.8.8",
+  "target": "web-mobile / TapTap H5",
+  "file": "1-80-V1.0.3-taptap-h5.zip",
+  "bytes": 1417238,
+  "sha256": "d508f3736847969e9ecc3b12fa1c2de106d5712274f3da59c4f71f9b2f3b280c",
+  "dataTag": "0.3.6.1welms2",
+  "dataSHA256": "f5f5bbb549786386a6821cd46070cbff3a3d49ffa770241c28ff8dc4ca70da0f",
+  "root": "game",
+  "index": "game/index.html",
+  "releaseURL": "https://github.com/noobclaw/80-10/releases/download/V1.0.3/1-80-V1.0.3-taptap-h5.zip"
+}

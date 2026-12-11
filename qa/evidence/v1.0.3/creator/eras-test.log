@@ -1,0 +1,62 @@
+[
+  {
+    "id": "era-mobile-1970",
+    "shownLifeExpectancy": "48.6岁",
+    "seed": 3450571044,
+    "era": 1970,
+    "country": "IND",
+    "year": 1970,
+    "le": 48.585,
+    "errors": []
+  },
+  {
+    "id": "era-desktop-1970",
+    "shownLifeExpectancy": "48.6岁",
+    "seed": 3450571044,
+    "era": 1970,
+    "country": "IND",
+    "year": 1970,
+    "le": 48.585,
+    "errors": []
+  },
+  {
+    "id": "era-mobile-1990",
+    "shownLifeExpectancy": "58.6岁",
+    "seed": 3450571044,
+    "era": 1990,
+    "country": "IND",
+    "year": 1990,
+    "le": 58.618,
+    "errors": []
+  },
+  {
+    "id": "era-mobile-2050",
+    "shownLifeExpectancy": "83.4岁",
+    "seed": 3450571044,
+    "era": 2050,
+    "country": "CHN",
+    "year": 2050,
+    "le": 83.381,
+    "errors": []
+  },
+  {
+    "id": "era-desktop-1990",
+    "shownLifeExpectancy": "58.6岁",
+    "seed": 3450571044,
+    "era": 1990,
+    "country": "IND",
+    "year": 1990,
+    "le": 58.618,
+    "errors": []
+  },
+  {
+    "id": "era-desktop-2050",
+    "shownLifeExpectancy": "83.4岁",
+    "seed": 3450571044,
+    "era": 2050,
+    "country": "CHN",
+    "year": 2050,
+    "le": 83.381,
+    "errors": []
+  }
+]

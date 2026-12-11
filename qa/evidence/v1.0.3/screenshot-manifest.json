@@ -1,0 +1,438 @@
+{
+  "zipSHA256": "d508f3736847969e9ecc3b12fa1c2de106d5712274f3da59c4f71f9b2f3b280c",
+  "count": 72,
+  "screenshots": [
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-00-privacy.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "36db105c5f6b20b074ba9fadcb95a33bae3d0a07829ec663b5b5352683c554da"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-home-scroll-0.25.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "92b1897b116afa4187ea863ac426a463123b4eaf89839886ae5857da27e08b54"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-home-scroll-0.5.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "30b757677a99edca3d16661ac40182c2ebde350934de7a4761795e4d9677d8fe"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-home-scroll-0.75.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6e73329a918422b0151afb10b704f83c26585007ebe1cd0b718d81172b6a6f93"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-home-scroll-1.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "32ada2d670ec19d7b6df8120e11d020e012dada9c2a0fbb2374488fb61bffb46"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-home.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "5e21871c3252c2d313f83c57e587f4b2bfff9d07002b46aa58e29acd18b452b3"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-music.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "72c70ec95003d419e7aa28c9ecafeb2419003e5c5d3f99f1b3e9621581e354fc"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-01-privacy-settings.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "3056c8da8eaae4e1de713a3a90a92769f5b7761402ed33356b901aac2325ad0a"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-02-chooser.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "4dbf23a56055eb63b69775f4cd328d0e4275c318724402aaa63f15b81f4be2e8"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-03-birth-bottom.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6a783558dd8ba32827b8f06dcbcec4d5c7c538e15280b0be6ee9b8107dba03b5"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-03-birth.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "79490834aeeedd69a5716f33ac2ca16623903307bf0c695fce1742c9f23ada4c"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-04-life.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "d0227b94d88cc4807d311c348429d8bf32dc0f22133482cb1568a040763251ae"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-05-choice-1.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "1dbeab4845ae8d1371c30cc48378dc3538e29019adbf41fbd01beb7e158d5edf"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-05-choice-2.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "f0bfc2ee9f73b987790d95a83f9c77001180c8b55904190ccaabeb813c84b920"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-05-choice-3.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "f0bfc2ee9f73b987790d95a83f9c77001180c8b55904190ccaabeb813c84b920"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-06-life-after-three.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "eedffd19775eb30e4d49b1727b221e79176458831035cd4270ebc4d7b51993a2"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-07-result-scroll-0.3.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "76c3e94968235c12eb8ce681e8ec48f74fba89d000d63c9f7320060fee691758"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-07-result-scroll-0.6.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "d1962a8d743615ff74df53789954b3d206a2e01762bf1f61ebe5e5078b8af61e"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-07-result-scroll-1.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "ccc18f67c79ea15d17491ffdc67a256709488d0c1582e990ee38729e87055ebe"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-07-result.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "68405c3d25a50a5336623c622b5b38df6ae12ae840047a254bac845f8852ea2d"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-08-film-auto.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "df2c0ec12b3e74305c6f344973bbb8f20736d22f9cecf8bea7551311458bf10d"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-08-film-first.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "b73fac5bcee7f8b67adeda2b0fffcdb9ce4e4886423804077978d960c93097a9"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-09-archive.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e5f2e9cbc33484335fadaf4df2b65fb1c4bc8a98acc8b8be874893ca28dbdc82"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-09-others-public.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "943165dbb446ec16f8e00106bcc21716d3ad8d484ace071daec12bc85065a59c"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-10-home-after-film.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "16bfb035b1d7371216b137654642a9ffa2c7865854f282f57a22583d4b4c1fe4"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/desktop-11-rebirth-chooser.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "16086789c1ac266642e1bb7f4cfc7a96e8502bd5c5e862585e98df4bf629f7b5"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-1970-birth-facts.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "1e10f4be15564af94b42b0f25ffbf0a9af8a8ed271189556f8473d871b6ccd8d"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-1970-birth.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "2a2b5dde2a8cce5056439929130bfee4591628cd2bc79601873dcc08af749771"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-1970-chooser.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "bf7f02443df80063a634b20895433dff5463582f583f45e7312d410a3e6f6d06"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-1990-birth-facts.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "c92d5bae71a94eb3450c1618848b8dbf411e8ea81ef1f19f4fa1db8af108193d"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-1990-birth.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e4e2949fd14a6f2761999296cd5f40857fa928adb04a896d0788b10787b64459"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-1990-chooser.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "3eb3e97f1f49dfdf1527b275d08a58036bf8db1ff6917ef5f32478e1b73f234f"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-2050-birth-facts.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "fd5b267397ade2bd59fa28bb04890740654d5a7f6ebe2032c79654a164d5af70"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-2050-birth.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "2d3ff2a85d986356cb6863f09af81479cbb516aaa3922d48cf6f2f0fe3bb9d14"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-desktop-2050-chooser.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "b903f2378b3c351b1d712e0fb976b62f979c71d315b2be32b743f3da4ef55d4f"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-1970-birth-facts.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "83340e5204bc6f6c676847778c6514e3adbc24c4a34ef78454859104582b9cb3"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-1970-birth.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "8f20fec554a60d959a20f1bfa67cfd6611ab5551135a45f45d3f397fe58509da"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-1970-chooser.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4deb2d915ee8ad67b850e475563711749504e9fc6fc59bcd4d2a9af2aacfc80a"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-1990-birth-facts.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "35608369b248f364c5d52abbff72027e3674f37658a637f66e5c297f83a8dc2f"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-1990-birth.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "ab775c15bafaefb44da819343816ce312ee915f71f9d20deea70f52e2c376beb"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-1990-chooser.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "69d8d483c6dd583406eeff7f5f2c680914d7f4bc8bef7171430fd3d62fc4d8d1"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-2050-birth-facts.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "42b955d0877d50ce40f32b408b46741ce780d1af25cbb81b50bac92d3cc4e64f"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-2050-birth.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "19830ebcccefa8672d27b34bba6c6e995c4f1759bdf5b1ec64a677cfe4823349"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/era-mobile-2050-chooser.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "55e7bc1b2ffe113c03e8494118d4fa46fab7cb9dc948282bee0b119f9de35ca7"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-00-privacy.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "1dc1e2280182939e69bec7784c7f1f6d2cfc1593795a98f2bd5b6705d81da359"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-home-hant.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "158ddf412bd1157f1759759468fc3c1881f16515ffba0522e227b6c99ad1ee76"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-home-scroll-0.25.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "34451373673303a7117cb0b70bafeb72ab002448163fbf16713b205d3a02b4b6"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-home-scroll-0.5.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "320c3cce689aafc7d6d0127bb7aa68da7aae39a0daff7b17d39e3daf693ec3c2"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-home-scroll-0.75.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "2a7c2f499ef1174ca47488c4f71443596e21f2f3444c007c57f983e25aa2ee9c"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-home-scroll-1.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "e191e580eda11402df49496cf5258873f201a22197b0be8b0c836333682fa58f"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-home.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "ed6bd01de5ba3151455f4170a1474c6fc4e0cd96ba1eb319c469db3dae661aad"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-music.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6272b508f2151e48295fcc2de41cb524e5cff707e1e8afa99f1f2ea71cec4ae5"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-01-privacy-settings.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6442603b8c042a0e6060eb5eb67ee8774d9b37cf7ba7a15354ff11e6d5e0c8e3"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-02-chooser.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "1f25377fcc15e81a171c4471cc918753652deb71216b9bc537eee57fb936a338"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-03-birth-bottom.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "3ad6c38636ec33df95767234e1a5bd7140f086433241b1fba7fac35c9ca5a37d"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-03-birth.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "7e9f0c8a420d85a4c9c3c706aee2d7060e3bbbcf8cf3ca890519d72443a37582"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-04-life-menu.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b97ecef09171fd4483a2ce4f07732a68b392fc698216caaa37973f2103c1a9ff"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-04-life.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "e4e3d06db664b116a8c436ba9bee58e172e58fba964a0e28511bca254194e9a1"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-05-choice-1.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6e0a22e70acbbc8645460102c821ac5c308a8ad8322c6d0636f96f2f5f10930f"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-05-choice-2.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "3d30c43017583557e0520f2567b64861de4aff9b4f8a7fa29a45e4528412a5d8"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-05-choice-3.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "3d30c43017583557e0520f2567b64861de4aff9b4f8a7fa29a45e4528412a5d8"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-06-life-after-three.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "c10a9cc356c2ac3a7ac4a642f9bd99292929fd654a719b881d44c9696f1d7105"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-07-result-scroll-0.3.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "358d528191b65f5e47fdeae566f1761028ab95babb58e00caa7c6ba31380fa77"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-07-result-scroll-0.6.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "14ffa23dc49604b179e9eae53b39428d72f4885e0873862d30662603688155bd"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-07-result-scroll-1.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6382b84617692ff8944d028789ccd6ba82cadf991d08c854172b322092b7cff9"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-07-result.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "dec09a22e2f9f388c82f41e7ee0fa2f78dc2bbeb95ef0ea98834408084e373b6"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-08-film-auto.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "40941eb785a84a3d24a9f426930a3e57113b9af1b5c8b25de165508135bc3724"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-08-film-first.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "57030b022f8d22965757cc4650de510074159932adfde400957be574194990c1"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-09-archive.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "84c4245ffc1c0d7d8064fe1cab8fe326fb457d6c7e38dbedf019299dc6d2ed39"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-09-others-public.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "0e09fa39b1ec4bd89a1b38d13530d1188a09ef6983292f5f3f3f14a408bcad4e"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-10-home-after-film.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "19e1bab4f51e03c823989621e163a339051a521b0d550cf09ee188fe8fdeea51"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.0.3/creator/mobile-11-rebirth-chooser.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "11aa27d69d3a60d972cb2182f9d958c36876e8d96ad52df9650e41a20e65c090"
+    }
+  ]
+}

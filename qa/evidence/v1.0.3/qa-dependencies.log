@@ -1,0 +1,6 @@
+Collecting opencc-python-reimplemented
+  Using cached opencc_python_reimplemented-0.1.7-py2.py3-none-any.whl (481 kB)
+Installing collected packages: opencc-python-reimplemented
+Successfully installed opencc-python-reimplemented-0.1.7
+WARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.
+You should consider upgrading via the '/private/tmp/one-life-qa-venv/bin/python3 -m pip install --upgrade pip' command.

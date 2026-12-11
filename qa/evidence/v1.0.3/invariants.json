@@ -1,0 +1,13 @@
+{
+  "dataBytes": 152625,
+  "dataIdentical": true,
+  "dataSHA256": "f5f5bbb549786386a6821cd46070cbff3a3d49ffa770241c28ff8dc4ca70da0f",
+  "hantOutsideTableIdentical": true,
+  "protectedFilesVerified": [
+    "assets/scripts/Engine.js: OK",
+    "assets/scripts/Data.js: OK",
+    "delivery/Data.js: OK",
+    "server/README.md: OK",
+    "server/index.cjs: OK"
+  ]
+}
