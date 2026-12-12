@@ -39,7 +39,7 @@ function draw(app, file, fullPage = true) {
     return warn;
 }
 const report = {}, shot = (app, name, full) => { report[name] = draw(app, name, full); };
-function boot(w, h, first = false) { cc.__frame.width = w; cc.__frame.height = h; cc.__store.clear(); if (!first) cc.__store.set('one-life.privacy', 'yes'); const a = new OneLifeApp(); a.start(); return a; }
+function boot(w, h, first = false) { cc.__frame.width = w; cc.__frame.height = h; cc.__store.clear(); cc.__store.set('one-life.lang','zh-Hans'); if (!first) cc.__store.set('one-life.privacy', 'yes'); const a = new OneLifeApp(); a.start(); return a; }
 const tap = (app, label) => { const hit = []; const walk = n => { const l = n.getComponent(cc.Label); if (l && String(l.string).includes(label) && n.parent && n.parent.handlers['touch-end']) hit.push(n.parent); n.children.forEach(walk); }; walk(app.root); if (!hit.length) throw new Error('没有这个按钮：' + label); hit[hit.length - 1].handlers['touch-end'].forEach(f => f()); };
 (async () => {
     // 假服务器：让联网画面有内容可看
