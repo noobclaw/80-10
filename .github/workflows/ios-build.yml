@@ -1,0 +1,122 @@
+name: iOS Release
+
+on:
+  push:
+    branches: [feat/ios-global-i18n]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    if: github.ref == 'refs/heads/feat/ios-global-i18n'
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      IOS_BUILD: ${{ github.run_number }}
+      IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+      CREATOR_SHA: cc65c3665539e996c076fa8202dee8531b8770e7e956f0c68f610537735d640c
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Select Xcode and stage the accepted runtime data
+        run: |
+          xcode=$(python3 - <<'PY'
+          import re, pathlib
+          apps = pathlib.Path('/Applications').glob('Xcode_*.app')
+          versions = {tuple(map(int, p.stem[6:].split('.'))): p for p in apps
+                      if re.fullmatch(r'Xcode_26(\.\d+)*', p.stem)}
+          print(versions[max(versions)])
+          PY
+          )
+          sudo xcode-select --switch "$xcode/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          # Work entirely in a disposable copy. Never regenerate or edit the checked-in data.
+          mkdir "$RUNNER_TEMP/game"
+          git archive HEAD assets settings native tools qa package.json tsconfig.json delivery/Data.js |
+            tar -x -C "$RUNNER_TEMP/game"
+          cd "$RUNNER_TEMP/game"
+          echo '91722bd054e4f4a84940ee7c8028d9b2d63517334be0b1804d063b243595035e  delivery/Data.js' | shasum -a 256 -c -
+          ln -s ../../delivery/Data.js assets/scripts/Data.js
+
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        id: creator
+        with:
+          path: ${{ runner.temp }}/creator.zip
+          key: creator-3.8.8-macos-${{ env.CREATOR_SHA }}
+      - name: Fetch and verify Cocos Creator 3.8.8
+        timeout-minutes: 20
+        run: |
+          cd "$RUNNER_TEMP"
+          if [[ ! -f creator.zip ]]; then
+            curl -fsSL --retry 4 --retry-all-errors --connect-timeout 30 --speed-limit 10240 --speed-time 90 \
+              https://download.cocos.com/CocosCreator/v3.8.8/CocosCreator-v3.8.8-mac-121518.zip -o creator.zip
+          fi
+          echo "$CREATOR_SHA  creator.zip" | shasum -a 256 -c -
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: steps.creator.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/creator.zip
+          key: creator-3.8.8-macos-${{ env.CREATOR_SHA }}
+      - name: Install Creator
+        run: |
+          ditto -x -k "$RUNNER_TEMP/creator.zip" "$RUNNER_TEMP/editor"
+          echo "COCOS_CREATOR=$RUNNER_TEMP/editor/CocosCreator.app" >> "$GITHUB_ENV"
+
+      - name: Check iOS, Phase B, translations, ads, engine and privacy
+        working-directory: ${{ runner.temp }}/game
+        run: |
+          node qa/check-ios.cjs
+          node qa/check-phase-b.cjs
+          node qa/check-i18n.cjs
+          node qa/check-ads.cjs
+          node tools/check-engine.cjs
+          plutil -lint native/engine/ios/PrivacyInfo.xcprivacy
+
+      - name: Export Xcode project with Creator
+        working-directory: ${{ runner.temp }}/game
+        timeout-minutes: 12
+        run: |
+          python3 tools/editor.py ios
+          stage=(build/ios-*)
+          test -s "$stage/build/ios/proj/OneLife.xcodeproj/project.pbxproj"
+          echo "STAGE=$PWD/$stage" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/products"
+          tar -czf "$RUNNER_TEMP/products/OneLife-Xcode.tar.gz" -C "$stage" native build/ios build.json
+      - name: Diagnose export failure
+        if: failure()
+        run: |
+          # Keep the full editor log private. Print only relevant build diagnostics.
+          grep -Eai 'error:|login|sign in|missing class|validation failed|failed to|cmake-err' \
+            "$RUNNER_TEMP"/game/build/ios-*/creator.log | grep -Eiv 'password|token|secret|authorization|cookie|https?://' |
+            cut -c1-400 | tail -65 || true
+
+      - name: Build arm64 Release and optionally export a signed IPA
+        env:
+          APPLE_P12_BASE64: ${{ secrets.APPLE_P12_BASE64 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_KEY_ISSUER_ID: ${{ secrets.ASC_API_KEY_ISSUER_ID }}
+          ASC_API_KEY_BASE64: ${{ secrets.ASC_API_KEY_BASE64 }}
+        run: bash tools/ios_release.sh
+
+      - name: Upload project and Release products
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: OneLife-iOS-Release-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/products/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

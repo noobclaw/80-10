@@ -22,3 +22,8 @@ set_target_properties(${CC_EXECUTABLE_NAME} PROPERTIES
     XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET "15.0"
     XCODE_ATTRIBUTE_CODE_SIGN_STYLE Automatic
 )
+
+# Scope the optional manual provisioning profile to the app, never engine targets.
+set_target_properties(${CC_EXECUTABLE_NAME} PROPERTIES
+    XCODE_ATTRIBUTE_PROVISIONING_PROFILE_SPECIFIER "$(ONELIFE_PROFILE)"
+)
