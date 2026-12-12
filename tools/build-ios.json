@@ -1,0 +1,31 @@
+{
+  "platform": "ios",
+  "buildPath": "project://build",
+  "outputName": "ios",
+  "name": "OneLife",
+  "startScene": "934ed7b6-59b9-4546-a5fa-f4097e203466",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Launch.scene",
+      "uuid": "934ed7b6-59b9-4546-a5fa-f4097e203466"
+    }
+  ],
+  "debug": false,
+  "sourceMaps": false,
+  "md5Cache": false,
+  "mainBundleCompressionType": "merge_dep",
+  "packages": {
+    "ios": {
+      "packageName": "com.noobclaw.onelife",
+      "orientation": {
+        "landscapeLeft": false,
+        "landscapeRight": false,
+        "portrait": true,
+        "upsideDown": false
+      },
+      "targetVersion": "15.0",
+      "osTarget": { "iphoneos": true, "simulator": false },
+      "skipUpdateXcodeProject": false
+    }
+  }
+}

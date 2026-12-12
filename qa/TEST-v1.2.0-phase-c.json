@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-12",
+  "branch": "feat/ios-global-i18n",
+  "phaseBCommit": "4692eb4",
+  "phaseC": "local working tree",
+  "environment": {
+    "creator": "3.8.8",
+    "node": "24.22.3",
+    "swift": "6.3.3",
+    "developerDirectory": "/Library/Developer/CommandLineTools"
+  },
+  "checks": [
+    {"command": "node qa/check-phase-b.cjs", "status": "passed", "tests": 8},
+    {"command": "node qa/check-i18n.cjs", "status": "passed", "languages": 7, "keys": 1164, "dialogs": 2108, "replays": 1477, "failures": 0},
+    {"command": "node qa/check-ads.cjs", "status": "passed", "tests": 8},
+    {"command": "node tools/check-engine.cjs", "status": "passed", "identical": 300, "replays": 300, "failures": 0},
+    {"command": "python3 tools/editor.py typecheck", "status": "passed"},
+    {"command": "node qa/check-ios.cjs", "status": "passed", "tests": 5, "scope": "JSB mock, protocol fields, macOS StoreKit Swift module without AdMob, ObjC++ syntax against generated Swift and Creator headers, privacy and icon"},
+    {"command": "plutil -lint native/engine/ios/PrivacyInfo.xcprivacy", "status": "passed"},
+    {"command": "sips -g pixelWidth -g pixelHeight -g space -g hasAlpha native/engine/ios/AppIcon.appiconset/AppIcon-1024.png", "status": "passed", "result": "1024x1024 RGB no alpha"},
+    {"command": "python3 tools/editor.py web", "scope": "isolated copy, nonempty scene", "status": "passed"},
+    {"command": "python3 tools/editor.py wechat", "scope": "isolated copy, nonempty scene", "status": "passed"},
+    {"command": "python3 tools/editor.py ios", "scope": "Creator resources, JSB bundle, portrait, iOS 15.0, com.noobclaw.onelife", "status": "passed"},
+    {"command": "python3 tools/editor.py ios", "scope": "Xcode project generation", "status": "failed", "creatorExit": 34, "reason": "xcrun could not locate xcodebuild. CMake Xcode generator unavailable.", "localLog": "build/ios-xigigrgs/creator.log"},
+    {"scope": "iOS compilation with or without AdMob, signing, archive, devices, TestFlight, App Store Connect", "status": "not_run"}
+  ],
+  "dataTag": "0.3.6.jm84t9",
+  "unchangedSHA256": {
+    "assets/scripts/Engine.js": "03bbdac990daa643fe75492b1c38798f5f59de8eb59c9a0b01be25f87d9b3746",
+    "assets/scripts/Data.js": "91722bd054e4f4a84940ee7c8028d9b2d63517334be0b1804d063b243595035e",
+    "delivery/Data.js": "91722bd054e4f4a84940ee7c8028d9b2d63517334be0b1804d063b243595035e"
+  }
+}

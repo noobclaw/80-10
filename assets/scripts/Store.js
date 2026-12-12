@@ -17,7 +17,8 @@ function write(k, on) {
 function init(store, isNative) {
     storage = store;
     native = isNative === true;
-    pro = read(key);
+    // iOS starts locked until StoreKit confirms the current account.
+    pro = native ? false : read(key);
 }
 function isIapAvailable() {
     return typeof tap === 'undefined' && typeof wx === 'undefined';

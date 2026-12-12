@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Canvas, Camera, Layers, UITransform, Graphics, Color, Label,
+import { native, _decorator, Component, Node, Canvas, Camera, Layers, UITransform, Graphics, Color, Label,
     ScrollView, Mask, Vec2, AudioSource, AudioClip, resources, JsonAsset, view, ResolutionPolicy, sys, profiler, game, Game, isValid } from 'cc';
 import { DEBUG } from 'cc/env';
 import Data from './Data.js';
@@ -7,6 +7,7 @@ import Engine from './Engine.js';
 import Net from './Net.js';
 import Platform from './Platform.js';
 import Store from './Store.js';
+import IOSBridge from './IOSBridge.js';
 import Ads from './Ads.js';
 import Scene from './Scene.js';
 import I18n from './I18n.js';
@@ -37,8 +38,19 @@ export class OneLifeApp extends Component {
     private birthKey(mode:string):string{return mode+'|'+(this.options.era||'');}
     private living(s:any):string{return s.refugee?'住在难民营里':s.age<18?(s.motherGone&&s.fatherGone?'跟着亲人生活':'父母的家 · 与家人一起生活'):s.partner?'与伴侣一起生活':s.children>0||(!s.motherGone||!s.fatherGone)&&s.age<26?'与家人一起生活':'一个人住';}
     private help():void{this.info('如果你正难受','游戏里的事有时会碰到真实的伤口。\n\n觉得撑不住的时候，请找一个信得过的人说一说，或者拨打全国统一心理援助热线 12356（中国内地）。\n\n有紧急危险时，请直接拨打当地的急救或报警电话（中国内地是 120 和 110）。',660);}
+    private ios?:ReturnType<typeof IOSBridge.install>;
+    private stopObserving?:()=>void;
     start():void{
         Store.init(sys.localStorage,sys.isNative);
+        if(sys.isNative && sys.os===sys.OS.IOS){
+            this.ios=IOSBridge.install(native.jsbBridgeWrapper,sys.localStorage);
+            this.stopObserving=Store.onChange(active=>{
+                if(!isValid(this.node))return;
+                if(!active)this.options.era=null;
+                this.setTheme(active && sys.localStorage.getItem('one-life.theme')==='midnight');
+                if(this.root&&!this.overlay)this.show(this.screen);
+            });
+        }
         this.setTheme(sys.localStorage.getItem('one-life.theme')==='midnight'&&!this.locked());
         profiler.hideStats();bindStorage(sys.localStorage);this.s=load();this.loadOpts();this.loadBlocked();
         const size=view.getVisibleSize();const frame=view.getFrameSize();this.mobile=frame.width/frame.height<1.1;
@@ -443,7 +455,7 @@ export class OneLifeApp extends Component {
     }
     // 隐私：第一次打开先说明会联网做什么，同意了才发请求；不同意也能完整地玩，只是看不到别人的人生。
     private privacy(first:boolean):void{
-        const n=this.modal(first?'开始之前':'隐私政策',880),set=(yes:boolean)=>{sys.localStorage.setItem('one-life.privacy',yes?'yes':'no');Net.setEnabled(yes);this.overlay?.destroy();this.overlay=null;this.show('home');};
+        const n=this.modal(first?'开始之前':'隐私政策',880),set=(yes:boolean)=>{sys.localStorage.setItem('one-life.privacy',yes?'yes':'no');Net.setEnabled(yes);this.ios?.syncAds();this.overlay?.destroy();this.overlay=null;this.show('home');};
         this.text('这个游戏不用注册，不要手机号，也不收集你的任何个人资料。\n\n联网时它会做三件事：\n· 一生走完后，把这段虚构人生的「人生码」（随机数和你做过的选择）传到服务器，让别人也能看到；\n· 打开首页和出生时报一次到，用来显示此刻有多少人在线、最近有人在哪里出生；\n· 取回别人走完的人生、献花。\n\n服务器会看到你的网络地址，只用来防止刷请求，不会存进记录。带「▶」的按钮会播放平台提供的视频广告，不点就不会播。',25,100,610,560,21,palette.ink,n);
         this.button(first?'同意，开始':'同意联网',25,690,300,76,()=>set(true),true,n);
         this.button(first?'不联网，直接玩':'不联网',335,690,300,76,()=>set(false),false,n);
@@ -669,6 +681,10 @@ export class OneLifeApp extends Component {
         this.text('这里会出现死亡、疾病、战乱、贫穷、童工、失去亲人这些沉重的事，它们按真实统计的可能性发生，只用一两句话带过，不描写场面。适合16岁以上。',x,y,w,m?150:80,22*f,palette.muted);y+=m?170:92;
         this.text('数字来自世界银行等公开统计。文字和规则由开发者借助 AI 工具编写，运行时不调用 AI；里面的人都由规则生成，不是真人经历。',x,y,w,m?100:56,22*f,palette.muted);y+=m?125:70;
         this.button('隐私政策',x,y,w,bh,()=>this.privacy(false));y+=bh+(m?24:16);
+        if(this.ios?.privacyRequired){
+            this.button('AdMob · '+this.tr('隐私政策'),x,y,w,bh,()=>this.ios?.privacy(),false,this.body,true);
+            y+=bh+(m?24:16);
+        }
         const third=(w-40)/3;
         this.button('如果你正难受',x,y,third,bh,()=>this.help());
         this.button('意见反馈',x+third+20,y,third,bh,()=>{if(Platform.openForum())return;this.info('意见反馈','发现奇怪的地方、不合理的数字，或者有任何想法，欢迎在游戏的 TapTap 论坛里告诉我们。我们会持续修正。');});
@@ -782,5 +798,5 @@ export class OneLifeApp extends Component {
     private money(n:number):string{if(!n)return '—';return this.options.currency==='CNY'?'约¥'+Math.round(n*PPP_CNY).toLocaleString():'US$'+Math.round(n).toLocaleString();}
     update(dt:number):void{this.clock+=dt;if(this.screen==='home'){if(this.births?.isValid)this.births.string=String(Math.floor(this.clock*4.2));if(this.deaths?.isValid)this.deaths.string=String(Math.floor(this.clock*1.9));}
         if(this.screen==='life'&&!this.overlay){const age=this.s.age;advance(this.s,Math.min(dt,.25)*1000);if(this.s.mode==='result')this.show('result');else if(this.s.age!==age||this.s.pending)this.life();}}
-    onDestroy():void{this.thoughtLayer?.remove();game.off(Game.EVENT_HIDE,this.hide,this);if(DEBUG)delete(globalThis as any).__oneLife;}
+    onDestroy():void{this.stopObserving?.();this.ios?.close();this.thoughtLayer?.remove();game.off(Game.EVENT_HIDE,this.hide,this);if(DEBUG)delete(globalThis as any).__oneLife;}
 }
