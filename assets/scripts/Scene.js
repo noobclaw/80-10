@@ -10,7 +10,7 @@ const LAND_KIND = {
 };
 function rng(seed) { let a = (seed >>> 0) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-function paint(m, H, seed) {
+function paint(m, H, seed, night = false) {
     H = Math.max(60, H || 115);
     const ops = [], rnd = rng(seed || 7), LW = 1.1;
     const R = (x, y, w, h, fill, stroke = null, lw = LW) => ops.push({ t: 'r', x, y, w, h, fill, stroke, lw });
@@ -19,9 +19,9 @@ function paint(m, H, seed) {
     const G = H - Math.max(15, H * .19), hz = G - Math.min(30, H * .27);
     const memorial = m.place === 'memorial', war = m.place === 'war';
     const kind = m.abroad || !m.land ? (m.urban ? 'city' : 'hills') : LAND_KIND[m.land] || 'hills';
-    const sky = memorial ? ['#23344D','#293D58','#2F4563','#344B6B','#53647A'] : war ? ['#C7CDD2','#BEC5CA','#B6BEC4','#AAB2B8','#A2AAAF'] : ['#FCE8C5','#FBE3BA','#F9D8A7','#F5CE99','#F2C28B'];
+    const sky = memorial || night ? ['#23344D','#293D58','#2F4563','#344B6B','#53647A'] : war ? ['#C7CDD2','#BEC5CA','#B6BEC4','#AAB2B8','#A2AAAF'] : ['#FCE8C5','#FBE3BA','#F9D8A7','#F5CE99','#F2C28B'];
     sky.forEach((t,i)=>R(0,i*G/5,W,G/5+1,t));
-    if (memorial) { C(292, G*.28, 10, '#FCE09B'); C(296, G*.25, 9, sky[1]); for(let i=0;i<22;i++)C(20+rnd()*320,6+rnd()*G*.5,.5+rnd()*.5,'#FCE8C5'); }
+    if (memorial || night && !war) { const stars=memorial?rnd:rng(seed||7); C(292, G*.28, 10, '#FCE09B'); C(296, G*.25, 9, sky[1]); for(let i=0;i<22;i++)C(20+stars()*320,6+stars()*G*.5,.5+stars()*.5,'#FCE8C5'); }
     else if (!war) { const low=m.stage==='baby'||m.stage==='elder',sx=m.stage==='baby'?56:300,sy=low?hz-6:G*.24;C(sx,sy,19,'#FADEAA');C(sx,sy,14,'#F8CD8E');C(sx,sy,low?11:8,'#E99959'); }
     if (!memorial) for (let i = 0; i < 2; i++) { const x = 70 + i * 150 + rnd() * 50, y = G * (.16 + rnd() * .16), k = .8 + rnd() * .5; L([x - 12 * k, y, x + 12 * k, y], war ? INK : FAR, LW); L([x - 5 * k, y - 4, x + 16 * k, y - 4], war ? INK : FAR, LW); }
     if (!memorial && !war) for (let i = 0; i < 2; i++) { const x = 150 + i * 26 + rnd() * 40, y = G * .2 + rnd() * 10; L([x - 3, y - 2, x, y, x + 3, y - 2], INK, .9); }
@@ -125,6 +125,16 @@ function paint(m, H, seed) {
         for (let i = 0; i < Math.min(3, m.grandchildren || 0); i++) { person(kx, { role: 'child', age: 3 + i * 2, sex: i % 2 ? '女' : '男' }, false); kx += 12; }
     }
     if(!war&&!memorial)for(let i=0;i<12;i++){const x=8+i*29,y=H-3-i%3;R(x,y,1,3,'#7F9868');R(x-1,y,3,1,i%4===0?'#D97248':'#B9B77E');}
+    // Cool the landscape, retaining warm windows and people. Keep stars independent of scenery RNG.
+    if (night) {
+        const dusk = { [FAR]:'#566882', [SOFT]:'#788296', [PAPER]:'#C9BCA8',
+            '#A6BFBA':'#44677C', '#FCE8C5':'#F1C57B', '#8E979F':'#53647A' };
+        for (const op of ops) {
+            if (dusk[op.fill]) op.fill = dusk[op.fill];
+            if (dusk[op.stroke]) op.stroke = dusk[op.stroke];
+        }
+        R(0,0,W,H,'#101D3328');
+    }
     return { w: W, h: H, ops };
 }
 exports.paint = paint;

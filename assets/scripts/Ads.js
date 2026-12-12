@@ -1,6 +1,12 @@
 'use strict';
 // TapTap H5 可以省略广告位，微信必须配置。仅玩家主动播放且宿主确认完播才发奖。
 Object.defineProperty(exports, '__esModule', { value: true });
+const Store = require('./Store.js');
+function nativeAds() {
+    if (typeof tap !== 'undefined' || typeof wx !== 'undefined') return null;
+    const bridge = globalThis.__nativeAds;
+    return bridge && typeof bridge.request === 'function' ? bridge : null;
+}
 let UNIT = '', ad = null, waiting = null, test = false;
 function setUnit(id) { UNIT = String(id || ''); }
 function setTest(on) { test = !!on; }
@@ -9,7 +15,7 @@ function availableHost() {
     if (UNIT && typeof wx !== 'undefined' && wx && typeof wx.createRewardedVideoAd === 'function') return wx;
     return null;
 }
-function ready() { return test || !!availableHost(); }
+function ready() { return Store.isPro() || test || !!availableHost() || !!nativeAds(); }
 function finish(ok) { const w = waiting; waiting = null; if (w) { clearTimeout(w.timer); w.resolve(!!ok); } }
 function onError(err) {
     try {
@@ -19,13 +25,21 @@ function onError(err) {
     finish(false);
 }
 function show() {
-    if (test) return Promise.resolve(true);
+    if (Store.isPro() || test) return Promise.resolve(true);
     const host = availableHost();
-    if (!host || waiting) return Promise.resolve(false);
+    const bridge = nativeAds();
+    if ((!host && !bridge) || waiting) return Promise.resolve(false);
     return new Promise(resolve => {
         const request = { resolve, timer: setTimeout(() => finish(false), 180000) };
         waiting = request;
         try {
+            if (bridge) {
+                Promise.resolve(bridge.request(JSON.stringify({action:'showRewarded'}))).then(raw => {
+                    const result = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                    if (waiting === request) finish(result && result.rewarded === true);
+                }).catch(() => { if (waiting === request) finish(false); });
+                return;
+            }
             if (!ad) {
                 const instance = host.createRewardedVideoAd(UNIT ? { adUnitId: UNIT } : {});
                 instance.onClose(res => finish(!!res && res.isEnded === true));

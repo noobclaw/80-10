@@ -44,13 +44,49 @@ function localizeCountry(c) {
     if (column() < 0) return lang === 'zh-Hant' ? Hant.convert(source) : source;
     return regions[id] ? regions[id][column()] : source;
 }
+// Store terminology and local moderation use explicit Traditional Chinese copy.
+const traditional = {
+    "暂无可显示的人生。": "暫無可顯示的人生。",
+    "一根柱子是一年。越高，那一年过得越好。": "一根柱子是一年。越高，那一年過得越好。",
+    "人生馆 Pro": "人生館 Pro",
+    "宣纸白": "宣紙白",
+    "午夜蓝": "午夜藍",
+    "全年代通行证 · 1970 / 1990 / 2050": "全年代通行證 · 1970 / 1990 / 2050",
+    "午夜蓝夜间主题": "午夜藍夜間主題",
+    "永久免广告": "永久免廣告",
+    "无限次悔一步": "無限次悔一步",
+    "一次性买断 Pro": "一次買斷 Pro",
+    "恢复购买": "恢復購買",
+    "打赏罐": "打賞罐",
+    "请开发者喝杯咖啡": "請開發者喝杯咖啡",
+    "请开发者吃顿饭": "請開發者吃頓飯",
+    "打赏自愿，不会解锁 Pro。": "打賞自願，不會解鎖 Pro。",
+    "网页模拟，不会扣款。": "網頁模擬，不會扣款。",
+    "模拟成功，未扣款。": "模擬成功，未扣款。",
+    "正在载入…": "正在載入…",
+    "商店暂不可用，请稍后重试。": "商店暫不可用，請稍後重試。",
+    "正在处理…": "正在處理…",
+    "谢谢你的支持！": "謝謝你的支持！",
+    "已恢复购买。": "已恢復購買。",
+    "已解锁 Pro。": "已解鎖 Pro。",
+    "已取消。": "已取消。",
+    "等待批准。": "等待核准。",
+    "没有可恢复的购买。": "沒有可恢復的購買。",
+    "操作失败，请稍后重试。": "操作失敗，請稍後重試。",
+    "换一种出生": "換一種出生",
+    "悔一步": "悔一步",
+    "从最后一个抉择重新走": "從最後一個抉擇重新走",
+    "同样的出生再活一次": "同樣的出生再活一次",
+    "举报并屏蔽": "檢舉並封鎖",
+    "举报仅记录在本机，不会上传。屏蔽后，这段人生将不再显示。": "檢舉僅記錄在本機，不會上傳。封鎖後，這段人生將不再顯示。",
+};
 const crisisKey = Object.keys(catalog).find(k => k.startsWith('游戏里的事有时'));
 function t(key, vars = {}) {
     let str = key;
     if (lang === 'zh-Hant') {
         str = key === crisisKey
             ? '遊戲裡的故事有時會勾起痛苦的回憶。\n\n請找信任的人聊聊，也可以到 findahelpline.com 尋找當地的心理支援。\n\n若有立即危險，請撥打當地的緊急救援電話。'
-            : Hant.convert(key);
+            : traditional[key] || Hant.convert(key);
     } else if (catalog[key] && column() >= 0) str = catalog[key][column()];
     return str.replace(/\{(\w+)\}/g, (_, k) => vars[k] == null || Number.isNaN(vars[k]) ? '—' : String(vars[k]));
 }

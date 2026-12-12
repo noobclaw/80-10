@@ -61,7 +61,7 @@ detection();
 const all = [...D.countries,...D.china];
 const keys = packs.flatMap(pack=>Object.keys(pack));
 // Guard against a row disappearing in all five translations at once.
-assert.deepEqual(packs.map(pack=>Object.keys(pack).length),[249,463,419]);
+assert.deepEqual(packs.map(pack=>Object.keys(pack).length),[282,463,419]);
 assert.equal(new Set(keys).size,keys.length);
 assert.deepEqual(Object.keys(regions).sort(),all.map(c=>c.id).sort());
 const support = keys.find(s=>s.includes('12356'));
