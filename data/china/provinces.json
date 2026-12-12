@@ -234,9 +234,15 @@
    },
    "u5": {
     "unit": "‰",
-    "retrieved": "2026-12-08",
+    "retrieved": "2026-12-11",
     "availableProvinces": [
-     "北京"
+     "北京",
+     "江苏",
+     "浙江",
+     "安徽",
+     "山东",
+     "重庆",
+     "台湾"
     ],
     "missingProvinces": [
      "天津",
@@ -247,19 +253,14 @@
      "吉林",
      "黑龙江",
      "上海",
-     "江苏",
-     "浙江",
-     "安徽",
      "福建",
      "江西",
-     "山东",
      "河南",
      "湖北",
      "湖南",
      "广东",
      "广西",
      "海南",
-     "重庆",
      "四川",
      "贵州",
      "云南",
@@ -270,10 +271,63 @@
      "宁夏",
      "新疆",
      "香港",
-     "澳门",
-     "台湾"
+     "澳门"
     ],
-    "reason": "统计年鉴2025表22-16是儿童保健覆盖率，不是死亡率，不可替代；除北京外，本轮未取得核实过的分省死亡率原表；三地仅取得婴儿死亡率，单独存放而不填u5。"
+    "reason": "仅录入官方已核实实绩，年份按逐项出处记录。其他省级未核实值保持null，港澳婴儿死亡率不可替代u5。台湾既有2024年5.3保留，详见runtimeSources。",
+    "北京": {
+     "value": 1.72,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://wjw.beijing.gov.cn/sjfb/bjstjgb/bjstjgb2024/202505/t20250530_4103360.html",
+     "publication": "北京卫生健康事业发展统计公报·妇幼卫生",
+     "definition": "常住人口，妇幼年报初步数据，5岁以下儿童死亡率；不是婴儿死亡率1.35",
+     "retrieved": "2026-12-11"
+    },
+    "江苏": {
+     "value": 3.69,
+     "unit": "‰",
+     "year": 2020,
+     "url": "https://www.js.gov.cn/art/2021/12/14/art_46144_10191305.html",
+     "publication": "江苏省妇女发展规划和儿童发展规划·十三五执行情况",
+     "definition": "2020年实绩，非2025年规划目标5；未核实更新的全省实绩",
+     "retrieved": "2026-12-11"
+    },
+    "浙江": {
+     "value": 2.1,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://www.gdwc.gov.cn/zjwcwsj/gkmlpt/content/2/2051/post_2051659.html",
+     "publication": "国家卫生健康委2025年5月30日新闻发布会文字实录（政府网站转载）",
+     "definition": "浙江省卫生健康委副主任报告全省5岁以下儿童死亡率；不是全国5.6或婴儿1.37",
+     "retrieved": "2026-12-11"
+    },
+    "山东": {
+     "value": 3.14,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://ws.zibo.gov.cn/art/2025/4/24/art_812_2909831.html",
+     "publication": "山东省政府新闻办2025年4月22日发布会（市卫生健康委转载）",
+     "definition": "全省5岁以下儿童死亡率；不是婴儿2.56",
+     "retrieved": "2026-12-11"
+    },
+    "安徽": {
+     "value": 2.84,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://amr.xuancheng.gov.cn/News/show/1696243.html",
+     "publication": "安徽省卫生健康委十四五成果，宣城市卫生健康委转载",
+     "definition": "截至2024年底全省5岁以下儿童死亡率；采用后续官方发布值，早期新闻初步3.5未采用",
+     "retrieved": "2026-12-11"
+    },
+    "重庆": {
+     "value": 2.91,
+     "unit": "‰",
+     "year": 2025,
+     "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjjd_55469/202606/t20260601_15716970.html",
+     "publication": "重庆市统计局·十四五时期重庆市儿童发展情况",
+     "definition": "2025年全市5岁以下儿童死亡率；非婴儿1.81",
+     "retrieved": "2026-12-11"
+    }
    }
   },
   "provinceOverrides": {
@@ -412,6 +466,238 @@
      "retrieved": "2026-12-09"
     }
    }
+  },
+  "auditV110": {
+   "date": "2026-12-11",
+   "policy": "只录入官方可核实实绩；不同年份明示；不将流入人数、农民工流动率、大学在校生或招生计划比例替代目标指标。",
+   "outflow2020": {
+    "status": "保留null",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/fu03g.pdf",
+    "reason": "七普公报为全国跨省流动人数，不提供所需逐省流出比例及统一分母。江西官方公布流出633.97万人，但未明确本字段分母；不自行构造比例。",
+    "additionalURL": "https://www.lps.gov.cn/zfxxgk/zfxxgkml/fdzdgknr_15921/zdly/tjxx/t1067096.shtml"
+   },
+   "gaokaoBachelor": {
+    "status": "保留null",
+    "reason": "检索到二手汇总和高校/地区招生数，未取得统一报考/实际参考口径的官方分省本科录取率；不把计划数除以报名数。",
+    "officialReference": "https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm"
+   },
+   "u5": {
+    "added": [
+     "北京",
+     "浙江",
+     "山东",
+     "江苏",
+     "安徽",
+     "重庆"
+    ],
+    "reason": "其余地区本轮未核实可直接录入的省级官方实绩，或人口口径不可比，保留null。香港澳门已有婴儿死亡率不可替代u5；台湾既有5.3保留。"
+   },
+   "coverage": [
+    {
+     "name": "北京",
+     "u5": 1.72,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "天津",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "河北",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "山西",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "内蒙古",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "辽宁",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "吉林",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "黑龙江",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "上海",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "江苏",
+     "u5": 3.69,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "浙江",
+     "u5": 2.1,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "安徽",
+     "u5": 2.84,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "福建",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "江西",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "山东",
+     "u5": 3.14,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "河南",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "湖北",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "湖南",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "广东",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "广西",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "海南",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "重庆",
+     "u5": 2.91,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "四川",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "贵州",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "云南",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "西藏",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "陕西",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "甘肃",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "青海",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "宁夏",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "新疆",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "香港",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "澳门",
+     "u5": null,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    },
+    {
+     "name": "台湾",
+     "u5": 5.3,
+     "outflow2020": null,
+     "gaokaoBachelor": null
+    }
+   ]
   }
  },
  "national": {
@@ -470,7 +756,18 @@
    "land": "north-city",
    "outflow2020": null,
    "gaokaoBachelor": null,
-   "u5Year": 2024
+   "u5Year": 2024,
+   "runtimeSources": {
+    "u5": {
+     "value": 1.72,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://wjw.beijing.gov.cn/sjfb/bjstjgb/bjstjgb2024/202505/t20250530_4103360.html",
+     "publication": "北京卫生健康事业发展统计公报·妇幼卫生",
+     "definition": "常住人口，妇幼年报初步数据，5岁以下儿童死亡率；不是婴儿死亡率1.35",
+     "retrieved": "2026-12-11"
+    }
+   }
   },
   {
    "name": "天津",
@@ -848,7 +1145,7 @@
    "urbanRate2024": 75.53,
    "incomeUrban2024": 66173,
    "incomeRural2024": 32414,
-   "u5": null,
+   "u5": 3.69,
    "cities": [
     "南京",
     "苏州",
@@ -881,7 +1178,18 @@
    "region": null,
    "land": "water-town",
    "outflow2020": null,
-   "gaokaoBachelor": null
+   "gaokaoBachelor": null,
+   "runtimeSources": {
+    "u5": {
+     "value": 3.69,
+     "unit": "‰",
+     "year": 2020,
+     "url": "https://www.js.gov.cn/art/2021/12/14/art_46144_10191305.html",
+     "publication": "江苏省妇女发展规划和儿童发展规划·十三五执行情况",
+     "definition": "2020年实绩，非2025年规划目标5；未核实更新的全省实绩",
+     "retrieved": "2026-12-11"
+    }
+   }
   },
   {
    "name": "浙江",
@@ -895,7 +1203,7 @@
    "urbanRate2024": 75.46,
    "incomeUrban2024": 78251,
    "incomeRural2024": 42786,
-   "u5": null,
+   "u5": 2.1,
    "cities": [
     "杭州",
     "宁波",
@@ -928,7 +1236,18 @@
    "region": null,
    "land": "water-town",
    "outflow2020": null,
-   "gaokaoBachelor": null
+   "gaokaoBachelor": null,
+   "runtimeSources": {
+    "u5": {
+     "value": 2.1,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://www.gdwc.gov.cn/zjwcwsj/gkmlpt/content/2/2051/post_2051659.html",
+     "publication": "国家卫生健康委2025年5月30日新闻发布会文字实录（政府网站转载）",
+     "definition": "浙江省卫生健康委副主任报告全省5岁以下儿童死亡率；不是全国5.6或婴儿1.37",
+     "retrieved": "2026-12-11"
+    }
+   }
   },
   {
    "name": "安徽",
@@ -942,7 +1261,7 @@
    "urbanRate2024": 62.57,
    "incomeUrban2024": 49539,
    "incomeRural2024": 22507,
-   "u5": null,
+   "u5": 2.84,
    "cities": [
     "合肥",
     "芜湖",
@@ -974,7 +1293,18 @@
    "region": null,
    "land": "hills",
    "outflow2020": null,
-   "gaokaoBachelor": null
+   "gaokaoBachelor": null,
+   "runtimeSources": {
+    "u5": {
+     "value": 2.84,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://amr.xuancheng.gov.cn/News/show/1696243.html",
+     "publication": "安徽省卫生健康委十四五成果，宣城市卫生健康委转载",
+     "definition": "截至2024年底全省5岁以下儿童死亡率；采用后续官方发布值，早期新闻初步3.5未采用",
+     "retrieved": "2026-12-11"
+    }
+   }
   },
   {
    "name": "福建",
@@ -1079,7 +1409,7 @@
    "urbanRate2024": 66.48,
    "incomeUrban2024": 54062,
    "incomeRural2024": 25257,
-   "u5": null,
+   "u5": 3.14,
    "cities": [
     "济南",
     "青岛",
@@ -1111,7 +1441,18 @@
    "region": null,
    "land": "north-plain",
    "outflow2020": null,
-   "gaokaoBachelor": null
+   "gaokaoBachelor": null,
+   "runtimeSources": {
+    "u5": {
+     "value": 3.14,
+     "unit": "‰",
+     "year": 2024,
+     "url": "https://ws.zibo.gov.cn/art/2025/4/24/art_812_2909831.html",
+     "publication": "山东省政府新闻办2025年4月22日发布会（市卫生健康委转载）",
+     "definition": "全省5岁以下儿童死亡率；不是婴儿2.56",
+     "retrieved": "2026-12-11"
+    }
+   }
   },
   {
    "name": "河南",
@@ -1399,7 +1740,7 @@
    "urbanRate2024": 72.14,
    "incomeUrban2024": 49778,
    "incomeRural2024": 22221,
-   "u5": null,
+   "u5": 2.91,
    "cities": [
     "渝中",
     "江北",
@@ -1431,7 +1772,18 @@
    "region": null,
    "land": "mountain-city",
    "outflow2020": null,
-   "gaokaoBachelor": null
+   "gaokaoBachelor": null,
+   "runtimeSources": {
+    "u5": {
+     "value": 2.91,
+     "unit": "‰",
+     "year": 2025,
+     "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjjd_55469/202606/t20260601_15716970.html",
+     "publication": "重庆市统计局·十四五时期重庆市儿童发展情况",
+     "definition": "2025年全市5岁以下儿童死亡率；非婴儿1.81",
+     "retrieved": "2026-12-11"
+    }
+   }
   },
   {
    "name": "四川",
@@ -1950,7 +2302,9 @@
      "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
      "retrieved": "2026-12-08"
     }
-   }
+   },
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "le2020": null,
@@ -2060,7 +2414,9 @@
      "definition": "Economy-specific World Bank WDI observation; PPP=current international dollars/person, urb/agr/ter=percent. Never CHN fallback.",
      "retrieved": "2026-12-08"
     }
-   }
+   },
+   "outflow2020": null,
+   "gaokaoBachelor": null
   },
   {
    "le2020": null,
@@ -2162,7 +2518,9 @@
      "definition": "MOHW table2 probability of dying before age5 /1000 live births; not infant mortality3.5.",
      "retrieved": "2026-12-09"
     }
-   }
+   },
+   "outflow2020": null,
+   "gaokaoBachelor": null
   }
  ],
  "flavorNote": "每个地区 8 条：童年 3、少年 2、成年 2、老年 1。句首 U: 只给住在城里的人，R: 只给住在乡下的人，不标的都可以。只写地方，不写人。",

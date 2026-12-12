@@ -18,7 +18,7 @@ except ImportError:
 root = Path(__file__).resolve().parent.parent
 cc = OpenCC('s2tw')
 runs = set()
-for name in ['Engine.js', 'LifeApp.ts', 'Data.js', 'Platform.js']:
+for name in ['Engine.js', 'LifeApp.ts', 'Data.js', 'Platform.js', 'Moments.js']:
     f = root / 'assets' / 'scripts' / name
     if f.exists():
         runs.update(re.findall(r'[一-鿿]+', f.read_text(encoding='utf8')))

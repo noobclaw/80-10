@@ -1,0 +1,72 @@
+[
+  {
+    "id": "mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "mode": "china",
+    "birthId": "mxj5w2ue-sx7d9tl6rd9",
+    "age": 98,
+    "country": "CN-江苏",
+    "choices": 16,
+    "reflection": true,
+    "map": true,
+    "scenes": [
+      0,
+      15,
+      30,
+      50,
+      70
+    ],
+    "notes": [
+      {
+        "age": 0,
+        "text": "愿这一生，有人陪着看晚霞。"
+      },
+      {
+        "age": 5,
+        "text": "走到这里，也记得最初的心愿。"
+      }
+    ],
+    "exportPath": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/exported-ending-card.png",
+    "errors": [],
+    "warnings": [],
+    "network": []
+  },
+  {
+    "id": "desktop",
+    "viewport": [
+      1440,
+      900
+    ],
+    "mode": "world",
+    "birthId": "mxj5xd4k-nynp3a0vn1s",
+    "age": 90,
+    "country": "USA",
+    "choices": 13,
+    "reflection": true,
+    "map": true,
+    "scenes": [
+      0,
+      15,
+      30,
+      50,
+      70
+    ],
+    "notes": [
+      {
+        "age": 0,
+        "text": "愿这一生，有人陪着看晚霞。"
+      },
+      {
+        "age": 5,
+        "text": "走到这里，也记得最初的心愿。"
+      }
+    ],
+    "exportPath": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/exported-ending-card-desktop.png",
+    "errors": [],
+    "warnings": [],
+    "network": []
+  }
+]

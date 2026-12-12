@@ -1,0 +1,133 @@
+{
+  "zipSHA256": "0edc6f35b5e582f118f11abe995107c7b62dbcfb352b1c558997e154f0f2e8f4",
+  "screenshots": [
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-01-home.png",
+      "sha256": "5e21871c3252c2d313f83c57e587f4b2bfff9d07002b46aa58e29acd18b452b3"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-02-landing.png",
+      "sha256": "f9062207646656235818b1302cfda401c019eafeae8e7de62369286269e85b77"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-03-birth.png",
+      "sha256": "b997ea657e1ca1633841a071b824014c804b03b4b84225d5b734d605e0985fa1"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-04-life.png",
+      "sha256": "2dd08e66a03202c07cdeff8ee925e282593e2401514cf9d031a1474caebcc833"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-04-scene-0.png",
+      "sha256": "2dd08e66a03202c07cdeff8ee925e282593e2401514cf9d031a1474caebcc833"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-04-scene-15.png",
+      "sha256": "4b6278303b39f4e4ad11e9887b1165efefb18146c686b6a5bfd65b93983bd180"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-04-scene-30.png",
+      "sha256": "5bea81f9cfeb2c7d9d28c7e02bf4c779cb8ae51461f944345fa3c85d626b4d0e"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-04-scene-50.png",
+      "sha256": "a83bd889d368f5a9881eb2d2b45d4a78739b743da74c36029fefb828272cccf3"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-04-scene-70.png",
+      "sha256": "b53d687b01d424e3f0e8e2633063a311eea93220071fcbd00923b02959648af2"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-05-reflection-entry.png",
+      "sha256": "77fdcd8354b2528cdf0d0e13b3f158d86a73b6bf1fa83bbefff376c648dbc1fb"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-05-thought-input.png",
+      "sha256": "53d3e0109564c1e90685f8c787f6e2f9e004b34e87cc17dcab15de661d7b51b1"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-06-heatmap-late.png",
+      "sha256": "60a13031d63f20dc07351f4cd75ede9ebd39fe6348dc022143b03c84a56368c0"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-06-heatmap.png",
+      "sha256": "10d5665fb31151f04b977110cd7cb9277547ffb73950e71092ffe8c3542e2c59"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-07-ending-thoughts.png",
+      "sha256": "674923cee18b0743fd29f41c49fada88be809b0cef5979e4946420017ab096c9"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-07-result.png",
+      "sha256": "595b25f5c14a888b5d0ec683c0dd3dcb530acb3dd485beb251dcb7baef68cba3"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/desktop-08-home-restored.png",
+      "sha256": "e3c3be7daec3bd022f9ee350249afc52804adbf637ecc33f2391706402709fe6"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-01-home.png",
+      "sha256": "ed6bd01de5ba3151455f4170a1474c6fc4e0cd96ba1eb319c469db3dae661aad"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-02-landing.png",
+      "sha256": "0978b3d6aea8619e4bf8f454be7bd66d06f45f0c244ad711daeee0ea08502c65"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-03-birth.png",
+      "sha256": "62d25ecaa9e877bfd1ed2374904e292743eef614f04995ca326126ce2daa65bf"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-04-life.png",
+      "sha256": "36592752ffca2bd145341b3fdcb8121fb26ad6e14d20a90192a3b5679cdd43d4"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-04-scene-0.png",
+      "sha256": "36592752ffca2bd145341b3fdcb8121fb26ad6e14d20a90192a3b5679cdd43d4"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-04-scene-15.png",
+      "sha256": "d466a2088d04dfba288627c37372d628da98571852a16510d3262ab4b8303819"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-04-scene-30.png",
+      "sha256": "3c28fce89c4eec9f9de96b9ca5a64285c7543f1dfb9a414d93d0faeb76f0c1fa"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-04-scene-50.png",
+      "sha256": "3a03b4c73cfadff2840fba7d1879a7fa54140779dce56e3864014772115f31ba"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-04-scene-70.png",
+      "sha256": "964003a05f2cf040c3dc4856c83c4549f279fe1dd76f54e1b690350e9a74e8ae"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-05-reflection-entry.png",
+      "sha256": "56dd581102ee12bdb70ce6294638aa688de0d2a1a1c08bbb52d3e19c2b43f1a7"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-05-thought-input.png",
+      "sha256": "7deeb88f84cbbedc74fc4e81624f3cffba4caeb8cc48324f56cae70bafb0ee30"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-06-heatmap-late.png",
+      "sha256": "22289cf1f7a4b1bb0b2476b668fbcf9cddc409b92eeaa04e6b7186e3e9d8a7c8"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-06-heatmap.png",
+      "sha256": "c7c5fb4c418e40bd8e05334358cff03f3277a0dec7011dda8ed29d08eb175537"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-07-ending-thoughts.png",
+      "sha256": "d3bc03143057c69b0473b8cdf8d10ed47e81b734e12335e0e4119248eb104c78"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-07-result.png",
+      "sha256": "f181726bf6d49f8b569ea4766c6c603fff342290871d3864034851d28b8fcfce"
+    },
+    {
+      "path": "/Users/taogege/Documents/ChatGPT/noobclaw/projects/80-10-core-rules/qa/evidence/v1.1.0/creator/mobile-08-home-restored.png",
+      "sha256": "f9be5319cd32e5fa7b19694f760084a5a730f72822523b259f36e41bf7bf7120"
+    }
+  ]
+}

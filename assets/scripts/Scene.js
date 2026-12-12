@@ -53,12 +53,12 @@ function paint(m, H, seed) {
 
     // ----- 建筑：暖墙、瓦顶、木门与亮灯窗；原有全部 place/home 分支保留 -----
     const box = (x, w, h) => {R(x+3,G-h+4,w,h,'#C6B394');R(x,G-h,w,h,war?'#C7BEB0':PAPER,INK);R(x+w-5,G-h+1,4,h-1,'#D9C5A6');R(x+1,G-4,w-2,3,'#B8A38A');};
-    const roof = (x, w, h, rh, over = 3) => L([x - over, G - h, x + w / 2, G - h - rh, x + w + over, G - h], INK, LW, '#59636E', true);
-    const win = (x, y, w = 5, h = 5) => {R(x,y,w,h,'#FCE09B','#8C6239',.8);L([x+w/2,y,x+w/2,y+h],'#8C6239',.5);}
+    const roof = (x, w, h, rh, over = 3) => {L([x - over, G - h, x + w / 2, G - h - rh, x + w + over, G - h], INK, LW, '#59636E', true);for(let row=0;row<3;row++){const t=(row+1)/4,yy=G-h-rh*t;for(let col=0;col<8;col++){const xx=x+w*t/2+col*w*(1-t)/8;R(Math.round(xx),Math.round(yy),Math.max(1,w*(1-t)/10),1,'#8A9091');}}};
+    const win = (x, y, w = 5, h = 5) => {R(x,y,w,h,'#FCE09B','#8C6239',.8);L([x+w/2,y,x+w/2,y+h],'#8C6239',.5);R(x+.7,y+.7,Math.max(.5,w/2-1),1,'#FFF3C9');L([x,y+h/2,x+w,y+h/2],'#8C6239',.5);}
     const door = (x, w = 6, h = 10) => {R(x,G-h,w,h,'#8C6239',INK,.8);C(x+w*.75,G-h*.45,.55,'#FCE09B');}
     const grid = (x, w, h, cols, rows) => { const cw = (w - 6) / cols, rh = (h - 10) / rows; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) win(x + 3 + c * cw + (cw - 3.6) / 2, G - h + 5 + r * rh, 3.6, Math.min(4.6, rh - 2.4)); };
     const shadow = (x,y,w) => L([x-w,y,x-w*.6,y-1.4,x+w*.6,y-1.4,x+w,y,x+w*.6,y+1.4,x-w*.6,y+1.4],null,0,'#BEAE94',true);
-    const tree = (x,k=1) => {shadow(x,G+1,11*k);R(x-1.8*k,G-17*k,3.6*k,17*k,'#8C6239');L([x,G-6*k,x-6*k,G-17*k,x,G-12*k,x+6*k,G-20*k],'#8C6239',2*k);C(x-4*k,G-19*k,7*k,'#4E7742');C(x+4*k,G-20*k,8*k,'#6B9657');C(x,G-25*k,7*k,'#83A665');C(x-3*k,G-27*k,3.5*k,'#A1B77C');};
+    const tree = (x,k=1) => {shadow(x,G+1,11*k);R(x-1.8*k,G-17*k,3.6*k,17*k,'#8C6239');L([x,G-6*k,x-6*k,G-17*k,x,G-12*k,x+6*k,G-20*k],'#8C6239',2*k);C(x-4*k,G-19*k,7*k,'#4E7742');C(x+4*k,G-20*k,8*k,'#6B9657');C(x,G-25*k,7*k,'#83A665');C(x-3*k,G-27*k,3.5*k,'#A1B77C');for(let i=0;i<9;i++)R(Math.round(x-9*k+(i%3)*6*k),Math.round(G-28*k+Math.floor(i/3)*5*k),3*k,2*k,i%2?'#9DB976':'#587E47');};
     const pine = (x,k=1) => {shadow(x,G+1,9*k);R(x-k,G-15*k,2*k,15*k,'#8C6239');for(let i=0;i<3;i++){const y=G-(3+i*4)*k,w=(7-i*1.5)*k;L([x-w,y,x,y-10*k,x+w,y],INK,.6,i%2?'#6B9657':'#4E7742',true);}};
     const bx = 196;
     const home = () => {
@@ -100,10 +100,11 @@ function paint(m, H, seed) {
         L([x - bw * .22, hem, x - bw * .22, base], INK, 1.3); L([x + bw * .22, hem, x + bw * .22, base], INK, 1.3);
         const flare = girl && a >= 6 ? .62 : .46, sh = girl && a >= 6 ? .42 : .5;
         L([x - bw * sh + lean, neck, x + bw * sh + lean, neck, x + bw * flare, hem, x - bw * flare, hem], INK, LW, me ? RED : p.role==='mother'?'#3D7A74':p.role==='father'?'#4A6482':p.role==='partner'?'#C9953B':'#72958B', true);
-        const hx = x + lean * 1.3, hy = top + hr;
+        L([x-1+lean,neck+3,x+lean,hem-1],'#E8B48C',.65);R(x+lean,neck+4,1,1,'#FCE8C5');const hx = x + lean * 1.3, hy = top + hr;
         if (girl && a >= 6 && !old) { if (a < 18) { C(hx - hr * .95, hy + hr * .5, hr * .45, INK); C(hx + hr * .95, hy + hr * .5, hr * .45, INK); } else R(hx - hr, hy - .5, hr * 2, hr * 1.8, INK); }
         C(hx,hy,hr,'#F3CFA8',INK,.65);
         L([hx-hr*.4,hy+hr*.15,hx-hr*.25,hy+hr*.15],INK,.7);L([hx+hr*.25,hy+hr*.15,hx+hr*.4,hy+hr*.15],INK,.7);
+        R(hx-2,hy+2,1,1,'#D9967C');R(hx+2,hy+2,1,1,'#D9967C');L([hx-1,hy+2.5,hx,hy+3,hx+1,hy+2.5],INK,.5);if(girl&&a>=6&&!old)R(hx+hr*.8,hy-hr*.2,2,2,me?'#D3AB5C':'#C94A29');
         L([x-bw*.45+lean,neck+2,x-bw*.8,hem-2], '#F3CFA8',2.2);L([x+bw*.45+lean,neck+2,x+bw*.85,hem-2],'#F3CFA8',2.2);
         if (!old) L([hx - hr * .92, hy - hr * .35, hx - hr * .3, hy - hr * .98, hx + hr * .5, hy - hr * .9, hx + hr * .92, hy - hr * .3, hx + hr * .5, hy - hr * .5, hx - hr * .5, hy - hr * .45], INK, .6, INK, true);
         else {L([hx-hr*.92,hy-hr*.3,hx-hr*.3,hy-hr,hx+hr*.6,hy-hr*.8,hx+hr*.92,hy-hr*.2], '#DCD8CD',2);if(girl)C(hx-hr*.1,hy-hr-.8,hr*.42,'#DCD8CD',INK,.8);}
@@ -123,6 +124,7 @@ function paint(m, H, seed) {
         for (const k of kids) { person(kx, k, true); kx += k.age < 10 ? 14 : 17; }
         for (let i = 0; i < Math.min(3, m.grandchildren || 0); i++) { person(kx, { role: 'child', age: 3 + i * 2, sex: i % 2 ? '女' : '男' }, false); kx += 12; }
     }
+    if(!war&&!memorial)for(let i=0;i<12;i++){const x=8+i*29,y=H-3-i%3;R(x,y,1,3,'#7F9868');R(x-1,y,3,1,i%4===0?'#D97248':'#B9B77E');}
     return { w: W, h: H, ops };
 }
 exports.paint = paint;

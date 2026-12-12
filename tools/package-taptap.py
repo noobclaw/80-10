@@ -32,6 +32,7 @@ with zipfile.ZipFile(temporary) as z:
     assert {Path(n).parts[0] for n in z.namelist()}=={top}
     assert top+'/index.html' in z.namelist();assert z.testzip() is None
     for name in z.namelist():require_clean(z.read(name),name)
+assert temporary.stat().st_size <= 2200000,'TapTap package exceeds 2.2 MB'
 temporary.replace(archive)
 manifest={'version':version,'name':'80亿分之一','englishName':'1/80','engine':'Cocos Creator 3.8.8','target':'web-mobile / TapTap H5','file':archive.name,'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'dataTag':subprocess.check_output(['node','-e',"console.log(require('./assets/scripts/Engine.js').dataTag())"],cwd=ROOT,text=True).strip(),'dataSHA256':hashlib.sha256((out/'Data.js').read_bytes()).hexdigest(),'root':top,'index':'game/index.html','releaseURL':'https://github.com/noobclaw/80-10/releases/download/'+version+'/'+archive.name}
 (out/'build-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');print(json.dumps(manifest,ensure_ascii=False,indent=2))

@@ -1,0 +1,12 @@
+{
+  "fails": [],
+  "sceneCases": 27216,
+  "notesIsolation": true,
+  "heatThresholds": true,
+  "platformNoop": true,
+  "platformMockRoundtrip": true,
+  "throttled": true,
+  "freeTextExcluded": true,
+  "hantFixesPreserved": true,
+  "dataTag": "0.3.6.jm84t9"
+}
