@@ -17,7 +17,8 @@ export -n APPLE_P12_BASE64 APPLE_P12_PASSWORD APPLE_PROVISIONING_PROFILE_BASE64 
 if [[ -z "${APPLE_P12_BASE64:-}${APPLE_P12_PASSWORD:-}${APPLE_PROVISIONING_PROFILE_BASE64:-}" ]]; then
   echo 'Building an unsigned iPhoneOS application'
   xcodebuild "${build[@]}" CODE_SIGNING_ALLOWED=NO build
-  app="$derived/Build/Products/Release-iphoneos/OneLife-mobile.app"
+  # Creator's Xcode generator overrides CONFIGURATION_BUILD_DIR.
+  app="${project%/*}/Release-iphoneos/OneLife-mobile.app"
 else
   : "${APPLE_P12_BASE64:?}" "${APPLE_P12_PASSWORD:?}" "${APPLE_PROVISIONING_PROFILE_BASE64:?}" "${IOS_BUNDLE_ID:?Set the IOS_BUNDLE_ID repository variable}"
   private=$(mktemp -d "$RUNNER_TEMP/signing.XXXXXX")
@@ -83,10 +84,14 @@ PY
   cp "$private/export/"*.ipa "$products/OneLife.ipa"
   unzip -tq "$products/OneLife.ipa"
 fi
+echo "Verifying Release bundle: $app"
+test -s "$app/Info.plist"
 executable=$(plutil -extract CFBundleExecutable raw "$app/Info.plist")
 test -x "$app/$executable"
-xcrun lipo -verify_arch arm64 "$app/$executable"
+xcrun lipo "$app/$executable" -verify_arch arm64
 plutil -lint "$app/PrivacyInfo.xcprivacy"
 test -s "$app/Assets.car"
+test -s "$app/assets/main/cc.config.json"
 ditto -c -k --keepParent "$app" "$products/OneLife.app.zip"
+unzip -tq "$products/OneLife.app.zip"
 ls -lh "$products"
