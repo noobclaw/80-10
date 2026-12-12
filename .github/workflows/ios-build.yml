@@ -74,21 +74,24 @@ jobs:
           ditto -x -k "$RUNNER_TEMP/creator.zip" "$RUNNER_TEMP/editor"
           echo "COCOS_CREATOR=$RUNNER_TEMP/editor/CocosCreator.app" >> "$GITHUB_ENV"
 
-      - name: Check iOS, Phase B, translations, ads, engine and privacy
+      - name: Check iOS, Phase B, translations, ads and privacy
         working-directory: ${{ runner.temp }}/game
         run: |
           node qa/check-ios.cjs
           node qa/check-phase-b.cjs
           node qa/check-i18n.cjs
           node qa/check-ads.cjs
-          node tools/check-engine.cjs
           plutil -lint native/engine/ios/PrivacyInfo.xcprivacy
 
-      - name: Export Xcode project with Creator
+      - name: Run engine checks and export Xcode project with Creator
         working-directory: ${{ runner.temp }}/game
         timeout-minutes: 12
         run: |
+          # These read independent inputs. Both must succeed before compiling.
+          node tools/check-engine.cjs &
+          checks=$!
           python3 tools/editor.py ios
+          wait "$checks"
           stage=(build/ios-*)
           test -s "$stage/build/ios/proj/OneLife.xcodeproj/project.pbxproj"
           echo "STAGE=$PWD/$stage" >> "$GITHUB_ENV"

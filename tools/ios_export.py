@@ -37,9 +37,17 @@ def prepare(stage, engine, config):
     for name in ('PrivacyInfo.xcprivacy', 'PostOneLife.cmake'):
         shutil.copyfile(IOS / name, dst / name)
 
+    # Creator's CMake 3.24 looks for CompileSwift in old Xcode logs. Supply
+    # the selected toolchain directly, keeping the real try_compile check.
     replace_once(dst / 'CMakeLists.txt', 'project(${APP_NAME} CXX)',
-                 'set(CMAKE_OSX_DEPLOYMENT_TARGET "15.0")\n'
-                 'set(CMAKE_Swift_LANGUAGE_VERSION 5)\nproject(${APP_NAME} CXX Swift)')
+                 '''set(CMAKE_OSX_DEPLOYMENT_TARGET "15.0" CACHE STRING "")
+set(CMAKE_Swift_LANGUAGE_VERSION 5)
+execute_process(COMMAND xcrun --sdk iphoneos --find swiftc
+                OUTPUT_VARIABLE swiftc OUTPUT_STRIP_TRAILING_WHITESPACE
+                COMMAND_ERROR_IS_FATAL ANY)
+set(CMAKE_Swift_COMPILER "${swiftc}" CACHE FILEPATH "Xcode Swift compiler")
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+project(${APP_NAME} CXX Swift)''')
     replace_once(dst / 'CMakeLists.txt', 'add_executable(${EXECUTABLE_NAME} ${CC_ALL_SOURCES})',
                  '''foreach(files CC_ALL_SOURCES CC_UI_RESOURCES)
     list(REMOVE_ITEM ${files} "${CC_PROJECT_DIR}/Images.xcassets")
