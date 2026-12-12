@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "file": "1-80-V1.1.1-taptap-h5.zip",
+  "bytes": 1428172,
+  "sha256": "b441f1baf333b5b731d6a7e0cb58ac666fee385c1fb2227b1d5d497cb1a494d1",
+  "dataTag": "0.3.6.jm84t9",
+  "dataSHA256": "91722bd054e4f4a84940ee7c8028d9b2d63517334be0b1804d063b243595035e",
+  "files": 29,
+  "root": "game/",
+  "entry": "game/index.html",
+  "crc": "passed",
+  "ascii": true,
+  "platform": "web-mobile",
+  "debug": false,
+  "sourceMaps": false,
+  "mapFiles": 0,
+  "scenes": {
+    "db://assets/scenes/Launch.scene": 0
+  },
+  "terms": 7,
+  "hits": []
+}

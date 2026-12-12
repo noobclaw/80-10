@@ -1,0 +1,10 @@
+python3 tools/editor.py web
+Cocos Creator 3.8.8 / web-mobile
+Creator exit 36, validated by tools/build_guard.py, editor.py exit 0
+Validated non-empty scene build: build/web-mobile
+Selected build log lines:
+  debug: false,
+  sourceMaps: false,
+2026-12-12 12:15:16 - debug: Error: Exit process with code:null, signal:SIGTERM in task build-script
+2026-12-12 12:15:16 - debug: builder:build-project-total (4513ms)
+2026-12-12 12:15:16 - debug: ================================ build Task (web-mobile) Finished in (4 s)ms ================================

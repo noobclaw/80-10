@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "browser": "159.0.8154.58",
+  "viewport": [
+    390,
+    844
+  ],
+  "results": [
+    {
+      "host": "browser",
+      "visible": false,
+      "errors": []
+    },
+    {
+      "host": "tap",
+      "visible": true,
+      "errors": [],
+      "calls": [
+        [
+          {}
+        ],
+        "show",
+        "show"
+      ],
+      "cancelPreservesBirth": true,
+      "completedChangesBirth": true
+    }
+  ]
+}
