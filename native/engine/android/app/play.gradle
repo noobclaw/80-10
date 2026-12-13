@@ -1,0 +1,10 @@
+// Applied after Creator generates its app module. Signing uses only Gradle
+// project properties provided by the runner, never Creator's debug keystore.
+dependencies {
+    implementation 'com.android.billingclient:billing:7.1.1'
+}
+
+android.defaultConfig {
+    versionCode Integer.parseInt(System.getenv('ANDROID_BUILD') ?: '1')
+    versionName '1.2.0'
+}
