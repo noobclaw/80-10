@@ -62,8 +62,11 @@ def configure(stage, config, sdk, ndk):
     # Discard *all* editor signing defaults. Gradle receives RELEASE_* via
     # ORG_GRADLE_PROJECT_* only during bundleRelease.
     text = re.sub(r'(?m)^[ \t]*#?[ \t]*RELEASE_.*$', '', props.read_text())
+    api = params['apiLevel'].removeprefix('android-')
+    if not api.isdecimal() or int(api) < 36:
+        raise SystemExit('Google Play requires Android API 36 or higher')
     expected = {
-        'PROP_COMPILE_SDK_VERSION': '35', 'PROP_TARGET_SDK_VERSION': '35',
+        'PROP_COMPILE_SDK_VERSION': api, 'PROP_TARGET_SDK_VERSION': api,
         'PROP_MIN_SDK_VERSION': '24', 'PROP_BUILD_TOOLS_VERSION': '35.0.0',
         'PROP_APP_ABI': ':'.join(params['appABIs']), 'PROP_NDK_VERSION': ndk.name,
         'PROP_ENABLE_INSTANT_APP': 'false', 'PROP_ENABLE_INPUTSDK': 'false',
@@ -97,7 +100,7 @@ def export():
     sdk = Path(os.getenv('ANDROID_HOME', Path.home() / 'Library/Android/sdk')).resolve()
     ndk = sdk / 'ndk' / NDK
     if not (ndk / 'source.properties').exists():
-        print(f'Project export only. Install SDK 35 and NDK {NDK} before Gradle compilation.')
+        print(f'Project export only. Install SDK 36 and NDK {NDK} before Gradle compilation.')
     config = json.loads((ROOT / 'tools/build-android.json').read_text())
     (ROOT / 'build').mkdir(exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='android-', dir=ROOT / 'build')).resolve()

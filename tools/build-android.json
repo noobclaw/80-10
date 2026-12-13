@@ -23,7 +23,7 @@
         "portrait": true,
         "upsideDown": false
       },
-      "apiLevel": "android-35",
+      "apiLevel": "android-36",
       "appABIs": ["arm64-v8a"],
       "appBundle": true,
       "androidInstant": false,

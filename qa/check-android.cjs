@@ -117,24 +117,30 @@ test('iOS still installs, web preview and TapTap never attach Play',()=>{
     tap.close();
 });
 
-test('Release template, Java lifecycle and Billing 7.1.1 contract',()=>{
+test('Release template, Java lifecycle and Billing 8.x contract',()=>{
     const cfg = require('../tools/build-android.json');
     const opts = cfg.packages.android;
     assert.equal(cfg.debug,false);
     assert.equal(opts.packageName,'com.noobclaw.onelife');
-    assert.equal(opts.apiLevel,'android-35');
+    assert.match(opts.apiLevel,/^android-\d+$/);
+    assert.ok(Number(opts.apiLevel.slice('android-'.length)) >= 36, 'Play requires API 36+');
+    const exporter = fs.readFileSync(path.join(__dirname,'../tools/android_export.py'),'utf8');
+    assert.match(exporter,/api = params\['apiLevel'\]\.removeprefix\('android-'\)/);
+    for (const key of ['PROP_COMPILE_SDK_VERSION','PROP_TARGET_SDK_VERSION'])
+        assert.ok(exporter.includes(`'${key}': api,`),key);
     assert.equal(opts.appBundle,true);
     assert.deepEqual(Object.keys(opts.orientation).filter(k=>opts.orientation[k]),['portrait']);
     const base = path.join(__dirname,'../native/engine/android');
     const read = file=>fs.readFileSync(path.join(base,'app',file),'utf8');
     const gradle = read('play.gradle');
-    assert.ok(gradle.includes('com.android.billingclient:billing:7.1.1'));
+    assert.match(gradle,/^\s*implementation ['"]com\.android\.billingclient:billing:8\.\d+\.\d+['"]\s*$/m);
     assert.doesNotMatch(gradle,/ads|admob/i);
     const source = read('src/com/cocos/game/PlayStoreBridge.java');
     const activity = read('src/com/cocos/game/AppActivity.java');
     for (const key of ['new PlayStoreBridge(this)','store.resume()','store.close()']) assert.ok(activity.includes(key),key);
     for (const key of [...ids,'OneLife.ready','OneLife.request','OneLife.reply','OneLife.entitlement',
-        'getFormattedPrice','queryPurchasesAsync','acknowledgePurchase','consumeAsync','PurchaseState.PURCHASED',
+        'enableOneTimeProducts','getProductDetailsList','getFormattedPrice','getOfferToken','setOfferToken',
+        'queryPurchasesAsync','acknowledgePurchase','consumeAsync','PurchaseState.PURCHASED',
         'PurchaseState.PENDING','endConnection','removeScriptEventListener','runOnGameThread'])
         assert.ok(source.includes(key),key);
     for (const [density,size] of Object.entries({mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192})) {

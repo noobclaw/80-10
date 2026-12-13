@@ -168,18 +168,23 @@ final class PlayStoreBridge {
                     .newBuilder().setProductId(product).setProductType(INAPP).build());
         }
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(items).build(),
-                (response, rows) -> main.post(() -> {
+                (response, queryResult) -> main.post(() -> {
                     if (closed || (sku != null && !id.equals(flowId))) return;
                     JSONArray prices = new JSONArray();
-                    if (response.getResponseCode() == OK) for (ProductDetails row : rows) {
+                    // Billing 8 separates fetched and unavailable products. Only quote fetched offers.
+                    List<ProductDetails> rows = response.getResponseCode() == OK
+                            ? queryResult.getProductDetailsList() : Collections.emptyList();
+                    for (ProductDetails row : rows) {
                         String product = row.getProductId();
                         ProductDetails.OneTimePurchaseOfferDetails offer = row.getOneTimePurchaseOfferDetails();
                         if (!IDS.contains(product) || offer == null) continue;
                         if (product.equals(sku)) {
-                            BillingFlowParams.ProductDetailsParams item = BillingFlowParams.ProductDetailsParams
-                                    .newBuilder().setProductDetails(row).build();
+                            BillingFlowParams.ProductDetailsParams.Builder item = BillingFlowParams.ProductDetailsParams
+                                    .newBuilder().setProductDetails(row);
+                            String token = offer.getOfferToken();
+                            if (token != null && !token.isEmpty()) item.setOfferToken(token);
                             BillingFlowParams params = BillingFlowParams.newBuilder()
-                                    .setProductDetailsParamsList(Collections.singletonList(item)).build();
+                                    .setProductDetailsParamsList(Collections.singletonList(item.build())).build();
                             int code = client.launchBillingFlow(activity, params).getResponseCode();
                             if (code != OK) failFlow(code);
                             return;
