@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>80亿分之10·人生模拟</title>
+<meta name="version" content="1.0.2">
+<style>
+html,body{margin:0;background:#F7EFE1;color:#3A312A}
+#boot{text-align:center;padding:22vh 16px;font:16px "Songti SC",serif}
+#boot h1{font-size:44px}
+</style>
+<link rel="stylesheet" href="./paper.css">
+<script defer src="./game.js"></script>
+</head>
+<body>
+<main id="app"><div id="boot"><small>ONE LIFE　·　人生手账</small><h1>80亿分之10</h1>如果此刻随机投胎，你会落在这个星球的哪里？<p>正在翻开人生手账…</p></div></main>
+<div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+<div id="toast" role="status" hidden></div>
+<audio playsinline webkit-playsinline preload="auto" id="sound-bgm" src="./audio/bgm.mp3" loop></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-page" src="./audio/page.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-spin" src="./audio/spin.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-fate" src="./audio/fate.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-award" src="./audio/award.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-ending" src="./audio/ending.wav"></audio>
+</body>
+</html>
