@@ -41,3 +41,8 @@ node_modules/
 *.pem
 *.key
 .DS_Store
+
+# Local channel packages and test evidence
+/dist/
+/qa/
+/crazygames/generated/
