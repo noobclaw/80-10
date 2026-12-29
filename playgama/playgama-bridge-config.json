@@ -1,0 +1,24 @@
+{
+  "$schema": "https://bridge.playgama.com/v2/stable/schema.json",
+  "sendAnalyticsEvents": true,
+  "advertisement": {
+    "initialInterstitialDelay": 30,
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "preloadOnStart": "life_stage",
+      "placementFallback": "life_stage",
+      "placements": [{"id":"life_stage"}, {"id":"life_end"}]
+    },
+    "rewarded": {
+      "disable": false,
+      "preloadOnStart": "fate_reroll",
+      "placementFallback": "fate_reroll",
+      "placements": [{"id":"fate_reroll"}, {"id":"second_chance"}]
+    }
+  },
+  "device": {
+    "useBuiltInOrientationPopup": false,
+    "supportedOrientations": ["landscape", "portrait"]
+  }
+}
