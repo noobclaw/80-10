@@ -41,3 +41,10 @@ node_modules/
 *.pem
 *.key
 .DS_Store
+
+# Local 233 tools, credentials and generated evidence
+/.233-agent/
+/dist/
+/qa/p233/
+publish.env
+publish.json

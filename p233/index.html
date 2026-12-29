@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>80亿分之10：人生手账</title>
+<script>
+(function(w){
+  var names='goBackResult nativeLogin updateProductList payResult invocation backToWeb refreshUI handlePageStatus'.split(' ');
+  names.forEach(function(k){
+    if(typeof w[k]==='function')return;
+    var fn=function(){};
+    fn.__jsb_null_fun=true;
+    w[k]=fn;
+  });
+  w.__runtimeErr=[];
+  function report(e){
+    var url=e.filename||(e.target&&e.target.src)||'';
+    var local=!url||url.indexOf(location.origin+'/')===0;
+    var msg=e.message||'';
+    var host=!local||/^Script error\.?$/i.test(msg)||/pandora-loader\.js/.test(url)||
+      (e.lineno===1 && (!url||/\/index\.html(?:[?#]|$)/.test(url)||url===location.href));
+    if(host&&!w.ready)return;
+    w.__runtimeErr.push({type:e.type,source:host?'host':'local',line:e.lineno||0});
+    if(w.__runtimeErr.length>20)w.__runtimeErr.shift();
+    if(w.ready===true||host)return;
+    function fail(){var card=document.getElementById('errorCard');if(card&&!w.ready)card.hidden=false;}
+    if(document.body)fail();else document.addEventListener('DOMContentLoaded',fail);
+  }
+  w.addEventListener('error',report,true);
+  w.addEventListener('unhandledrejection',report);
+  if(!w.globalThis)w.globalThis=w;
+  if(!w.WeakRef)w.WeakRef=function(v){this.deref=function(){return v;};};
+  if(!w.FinalizationRegistry)w.FinalizationRegistry=function(){this.register=function(){};this.unregister=function(){return false;};};
+  var p=w.CanvasRenderingContext2D&&w.CanvasRenderingContext2D.prototype;
+  if(p&&!p.roundRect)p.roundRect=function(x,y,a,b,r){
+    r=Math.min(Math.abs(a)/2,Math.abs(b)/2,Math.max(0,Number(Array.isArray(r)?r[0]:r)||0));
+    this.moveTo(x+r,y);this.arcTo(x+a,y,x+a,y+b,r);this.arcTo(x+a,y+b,x,y+b,r);
+    this.arcTo(x,y+b,x,y,r);this.arcTo(x,y,x+a,y,r);this.closePath();
+  };
+  if(w.crypto&&!w.crypto.randomUUID)w.crypto.randomUUID=function(){
+    var bytes=crypto.getRandomValues(new Uint8Array(16));
+    bytes[6]=bytes[6]&15|64;bytes[8]=bytes[8]&63|128;
+    return Array.prototype.map.call(bytes,function(v,i){
+      return ([4,6,8,10].indexOf(i)>=0?'-':'')+('0'+v.toString(16)).slice(-2);
+    }).join('');
+  };
+})(window);
+window.game233=/*233-config*/{};
+</script>
+<script async id="ds233" src="https://wstatic-01-ali.233leyuan.com/common/skills/233-ds/sdk.js"></script>
+<script async id="ad233" src="https://cdn.233xyx.com/h5ad/metah5ad_v1.min.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./paper.css">
+<script defer src="./game.js"></script>
+</head>
+<body>
+<main id="app"><div class="center">正在翻开人生手账…</div></main>
+<section id="errorCard" hidden role="alert">手账未能打开，请检查网络后重新加载。</section>
+<section id="playLimit" hidden tabindex="-1" role="alertdialog" aria-modal="true"><h2>游戏已暂停</h2><p></p></section>
+<div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+<div id="toast" role="status" hidden></div>
+<audio playsinline webkit-playsinline preload="auto" id="sound-bgm" src="./audio/bgm.mp3" loop></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-page" src="./audio/page.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-spin" src="./audio/spin.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-fate" src="./audio/fate.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-award" src="./audio/award.wav"></audio>
+<audio playsinline webkit-playsinline preload="auto" id="sound-ending" src="./audio/ending.wav"></audio>
+</body>
+</html>
