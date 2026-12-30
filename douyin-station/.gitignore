@@ -1,0 +1,10 @@
+.douyin-interact-bridge-cli/
+node_modules/
+dist/
+build/
+*.zip
+*.log
+*.DS_Store
+state.json
+*-cover*.png
+dpr-*.png
