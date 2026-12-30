@@ -1,0 +1,21 @@
+{
+  "AppID": "tt32c94474ac8a84de01",
+  "CardAppID": "tt723d0480ec7ec42e22",
+  "PlanName": "80亿分之一重开人生 - 核心内容投放计划",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7724893903681375011_ext/imagex-q75/e82449995201.png",
+  "PrimaryColor": "#1a110c",
+  "BgMusicUrl": "https://p9-dy.byteimg.com/obj/7e8500040da0f32998fa",
+  "BgmConfig": { "auto_play": true, "landing_behavior": "pause", "bgm_ducking_volume": 0.2 },
+  "Button": "开启这一生",
+  "RecommendReasonPrefix": "随机出生",
+  "RecommendReasonSuffix": "重开人生",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=OTE3RDgxRDYzQkYwNzZqdnA5bDJx&share_channel=copy"
+    }
+  ]
+}
