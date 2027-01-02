@@ -1,9 +1,36 @@
-import { run, press, offline, complete, ds, ad, key, wallet, sha } from './runtime_233.mjs'
+import { chromium, zip, run, press, offline, complete, ds, ad, key, wallet, sha } from './runtime_233.mjs'
 import fs from 'node:fs'
+import { parseEnv } from 'node:util'
+import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 const dir = 'qa/p233/'
+const statistics = createRequire(import.meta.url)('../delivery/Data.js')
+const exercised = new Set()
+const methods = [
+  'init',
+  'onPlayStatusChange',
+  'getPlayStatus',
+  'login',
+  'fetchUserInfo',
+  'openLeaderboard',
+  'listLeaderboards',
+  'getLeaderboardConfig',
+  'listLeaderboardPeriods',
+  'getLeaderboardData',
+  'getMyScore',
+  'getAroundRank',
+  'submitScore',
+  'openSharePopup',
+  'openCreatorInfo',
+  'closeComponentPopup',
+  'openActivity',
+  'getParticipableInfo',
+  'getPendingRewards',
+  'updatePropsStatus',
+  'checkPropsClaiming',
+]
 fs.mkdirSync(dir, { recursive: true })
 const red = process.argv.includes('--red')
 const regress = process.argv.includes('--regress')
@@ -24,6 +51,120 @@ const write = () =>
 function eq(value, want, label) {
   assert.deepEqual(value, want, label || 'expected value')
   report.assertions++
+}
+function auditBundle() {
+  const entry = (name) => execFileSync('unzip', ['-p', zip, name], { encoding: 'utf8' })
+  const js = entry('game.js'),
+    html = entry('index.html'),
+    css = entry('paper.css')
+  for (const [file, value] of Object.entries({ 'game.js': js, 'index.html': html, 'paper.css': css })) {
+    eq(value === fs.readFileSync('dist/p233-staging/' + file, 'utf8'), true, 'staging equals ZIP ' + file)
+  }
+  eq(
+    /world-points|BirthPoints|points\.json|地图|出生概率图|地理坐标|经纬度|\b(?:lat|lng|lon|latitude|longitude|coordinates)\b/i.test(
+      js + html + css,
+    ),
+    false,
+  )
+  // Check numeric data independently of module names, including esbuild's shortened decimals.
+  const pairs = [...js.matchAll(/\[\s*(-?[\d.]+(?:e[+-]?\d+)?)\s*,\s*(-?[\d.]+(?:e[+-]?\d+)?)\s*\]/gi)]
+  const known = new Set(
+    [
+      ...JSON.parse(fs.readFileSync('assets/resources/world-points.json', 'utf8')),
+      ...Object.values(createRequire(import.meta.url)('../assets/scripts/BirthPoints.js')),
+    ].map((pair) => pair.join(',')),
+  )
+  eq(known.size, 2917, 'reference coordinate inventory')
+  eq(pairs.filter(([, x, y]) => known.has([+x, +y].join(','))).length, 0, 'geographic pairs')
+  eq(/(?:\[0?\.\d+,0?\.\d+\],){4}/.test(js), false)
+  const config = JSON.parse(html.match(/window\.game233=\/\*233-config\*\/(.*);/)[1])
+  const env = parseEnv(fs.readFileSync('.233-agent/publish.env', 'utf8'))
+  const fields = {
+    gameId: 'ID',
+    appKey: 'APP_KEY',
+    cpId: 'CP_ID',
+    gamePackageName: 'PKG',
+    leaderboardId: 'RANK_ID',
+  }
+  for (const [field, suffix] of Object.entries(fields))
+    eq(!!config[field] && config[field] === env['GAME_233_' + suffix]?.trim(), true, 'SDK ' + field)
+  eq(config.gameId, '2770519')
+  eq(config.isLandscape, false)
+  eq(
+    methods.filter((name) => !js.includes('.' + name)),
+    [],
+  )
+  eq(new Set(methods).size, 21)
+  // Engine's JOBS[kind].pay is a numeric salary multiplier.
+  eq(/(?:\.pay\b|\[["']pay["']\])\s*(?:\?\.)?\s*\(/.test(js), false)
+  eq(
+    ['MetaH5Ad', 'isAdSupport', 'showAd'].every((k) => js.includes(k)),
+    true,
+  )
+  eq(JSON.parse(fs.readFileSync('publish.json', 'utf8')).revenueTypes, [2])
+  const offers = JSON.parse(fs.readFileSync('.233-agent/skill-offers.json', 'utf8'))
+  eq(
+    Object.entries(offers).some(([k, v]) => k.endsWith('|sensitive-word') && v.choice === 'not-needed'),
+    true,
+  )
+  report.bundle = {
+    sdkFields: 5,
+    methods,
+    pay: false,
+    sensitive: 'not-needed',
+    matchedPairs: 0,
+    checkedPairs: known.size,
+  }
+}
+async function distributionCheck(p) {
+  for (const [mode, title, source] of [
+    ['china', '中国', statistics.china],
+    ['world', '世界', statistics.countries],
+  ]) {
+    await press(p, mode)
+    eq(await p.locator(key(mode)).getAttribute('class'), 'on')
+    eq(await p.locator('#distribution').getAttribute('aria-label'), '出生概率分布可视化')
+    const list = source.slice().sort((a, b) => b.b - a.b)
+    const total = source.reduce((n, r) => n + r.b, 0)
+    const rows = list.map(({ ko, b }, i) => [i + 1 + '　' + ko, ((100 * b) / total).toFixed(3) + '%'])
+    const labels = await p.evaluate(() => window.drawnLabels)
+    eq(labels.includes(title + ' ' + list.length), true)
+    eq(
+      labels.filter((v) => v.endsWith('%')),
+      rows.slice(0, 6).map((r) => r[1]),
+    )
+    eq(
+      labels.filter((v) => list.some((r) => r.ko === v)),
+      list.slice(0, 6).map((r) => r.ko),
+    )
+    eq(labels.includes('按真实人口权重抽取 · 其余地区见完整概率榜'), true)
+    await shot(p, 'fix-home-' + mode)
+    await press(p, 'odds')
+    const pages = Math.ceil(rows.length / 12)
+    eq(await p.locator('#sheet h2').innerText(), '出生概率榜')
+    const readRows = () =>
+      p
+        .locator('#sheet .row')
+        .evaluateAll((nodes) => nodes.map((n) => [...n.children].map((c) => c.textContent)))
+    for (let i = 0; i < pages; i++) {
+      if (i) await press(p, 'odds-' + i)
+      eq(await readRows(), rows.slice(12 * i, 12 * i + 12))
+      eq(await p.locator('#sheet .line small').innerText(), i + 1 + ' / ' + pages)
+      eq(await p.locator('#sheet .line button').allTextContents(), [
+        ...(i ? ['上一页'] : []),
+        ...(i + 1 < pages ? ['下一页'] : []),
+      ])
+      if (i === 0 && mode === 'world') await shot(p, 'fix-odds-modal')
+      if (i === 1 && mode === 'china') await shot(p, 'fix-odds-china-page2')
+    }
+    await press(p, 'odds-' + (pages - 2))
+    eq(await readRows(), rows.slice(12 * (pages - 2), 12 * (pages - 1)))
+    await press(p, 'close')
+    eq(await p.locator('#shade').isHidden(), true)
+    await p.reload()
+    await p.waitForSelector('#distribution')
+    eq(await p.locator(key(mode)).getAttribute('class'), 'on')
+  }
 }
 async function checkUI(p) {
   const issues = await p.evaluate(() => {
@@ -51,7 +192,10 @@ async function checkUI(p) {
         b.scrollHeight > b.clientHeight + 1
       )
         bad.push('clip ' + name)
-      if (r.top + surface.scrollTop < top - 1 || r.bottom + surface.scrollTop > top + surface.scrollHeight + 1)
+      if (
+        r.top + surface.scrollTop < top - 1 ||
+        r.bottom + surface.scrollTop > top + surface.scrollHeight + 1
+      )
         bad.push('unreachable ' + name)
       const x = r.left + r.width / 2,
         y = r.top + r.height / 2
@@ -92,7 +236,12 @@ async function shot(p, name) {
   report.shots.push(path)
 }
 async function scenario(browser, url, name, width, height, touch, setup, test) {
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch })
+  const page = await browser.newPage({
+    viewport: { width, height },
+    hasTouch: touch,
+    isMobile: touch,
+    deviceScaleFactor: name === 'birth distribution' ? 3 : 1,
+  })
   page.setDefaultTimeout(5000)
   const row = { name, width, height, touch, assertions: 0, errors: [], responses: [], status: 'running' }
   report.cases.push(row)
@@ -101,12 +250,27 @@ async function scenario(browser, url, name, width, height, touch, setup, test) {
   const blocked = name === 'blocked CDN'
   row.expectedFaults = []
   page.on('console', (m) => {
+    if (m.type() === 'debug' && m.text().startsWith('fixture-method:'))
+      exercised.add(m.text().slice('fixture-method:'.length))
     if (m.type() !== 'error') return
     if (blocked && [ds, ad].includes(m.location().url) && m.text().includes('net::ERR_BLOCKED_BY_CLIENT'))
       row.expectedFaults.push('console ' + m.location().url)
     else row.errors.push('console ' + m.text())
   })
+  // Chromium may cancel the SDK's auxiliary POST after receiving HTTP 200.
+  // Track the exact request; no failed script, HTTP error or pre-response abort is exempt.
+  const acknowledged = new WeakSet()
+  row.warnings = []
   page.on('response', (r) => {
+    const req = r.request()
+    if (
+      name === 'live CDN' &&
+      req.method() === 'POST' &&
+      req.resourceType() === 'fetch' &&
+      r.url().split('?')[0] === 'https://push.233leyuan.com/wl' &&
+      r.status() === 200
+    )
+      acknowledged.add(req)
     if (r.status() >= 400) row.errors.push('http ' + r.status())
     if ([ds, ad].includes(r.url())) row.responses.push([r.url(), r.status()])
   })
@@ -117,7 +281,11 @@ async function scenario(browser, url, name, width, height, touch, setup, test) {
       r.failure()?.errorText.startsWith('net::ERR_BLOCKED_BY_CLIENT')
     )
       row.expectedFaults.push('network ' + r.url())
-    else row.errors.push('network ' + r.url().split('?')[0] + ' ' + r.failure()?.errorText)
+    else if (acknowledged.has(r) && r.failure()?.errorText === 'net::ERR_ABORTED') {
+      const warning = 'POST https://push.233leyuan.com/wl HTTP 200 then net::ERR_ABORTED'
+      row.warnings.push(warning)
+      console.warn(warning)
+    } else row.errors.push('network ' + r.url().split('?')[0] + ' ' + r.failure()?.errorText)
   })
   try {
     if (name.includes('cap')) await page.clock.install()
@@ -227,14 +395,46 @@ async function loop(p, row) {
 async function main(browser, url) {
   report.browser = browser.version()
   if (red)
-    return scenario(browser, url, 'deliberately broken home assertion', 440, 956, true, offline, async (p) => {
-      eq(await p.locator(key('new')).innerText(), '故意错误的按钮文案', 'red-before-green')
-    })
+    return scenario(
+      browser,
+      url,
+      'deliberately broken home assertion',
+      440,
+      956,
+      true,
+      offline,
+      async (p) => {
+        eq(await p.locator(key('new')).innerText(), '故意错误的按钮文案', 'red-before-green')
+      },
+    )
   if (regress) {
     await regressions(browser, url)
     report.status = 'passed'
     return
   }
+  auditBundle()
+  await scenario(
+    browser,
+    url,
+    'birth distribution',
+    440,
+    956,
+    true,
+    async (p) => {
+      await offline(p)
+      await p.addInitScript(() => {
+        const draw = CanvasRenderingContext2D.prototype.fillText
+        CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+          if (this.canvas.id === 'distribution') {
+            if (text === '出生概率前六名') window.drawnLabels = []
+            if (text !== '✦') window.drawnLabels.push(text)
+          }
+          return draw.call(this, text, ...args)
+        }
+      })
+    },
+    distributionCheck,
+  )
   for (const [w, h, t] of [
     [390, 844, true],
     [440, 956, true],
@@ -267,36 +467,55 @@ async function main(browser, url) {
   )
   await matrix(browser, url)
   await regressions(browser, url)
-  await scenario(browser, url, 'live CDN', 440, 956, true, null, async (p, row) => {
-    eq(
-      row.responses.sort(),
-      [
-        [ds, 200],
-        [ad, 200],
-      ].sort(),
-    )
-    eq(
-      await p.evaluate(() => [
-        typeof window['233DS']?.init,
-        typeof window.MetaH5Ad?.isAdSupport,
-        window.__runtimeErr,
-      ]),
-      ['function', 'function', []],
-    )
-    await shot(p, 'live-cdn-440x956')
-    await press(p, 'china')
-    await press(p, 'new')
-    eq(await p.locator('#app').getAttribute('class'), 'birth')
-    await checkUI(p)
-    eq(await p.evaluate(() => window.__runtimeErr), [])
-  })
-  eq(report.cases.length, 20)
+  report.exercised = methods.filter((name) => exercised.has(name))
+  eq(report.exercised, methods, 'all 21 calls actually exercised against fixtures')
+  const direct = await chromium.launch({ args: ['--no-proxy-server'] })
+  try {
+    await scenario(direct, url, 'live CDN', 440, 956, true, null, async (p, row) => {
+      eq(
+        row.responses.sort(),
+        [
+          [ds, 200],
+          [ad, 200],
+        ].sort(),
+      )
+      eq(
+        await p.evaluate(() => [
+          typeof window['233DS']?.init,
+          typeof window.MetaH5Ad?.isAdSupport,
+          window.__runtimeErr,
+        ]),
+        ['function', 'function', []],
+      )
+      eq(
+        await p.evaluate((names) => names.filter((k) => typeof window['233DS'][k] !== 'function'), methods),
+        [],
+      )
+      report.live = { args: ['--no-proxy-server'], responses: row.responses, exported: methods.length }
+      await p.waitForLoadState('networkidle', { timeout: 35000 })
+      await shot(p, 'live-cdn-440x956')
+      await press(p, 'china')
+      await press(p, 'odds')
+      await press(p, 'odds-1')
+      eq(await p.locator('#sheet .line small').innerText(), '2 / 3')
+      await press(p, 'close')
+      await press(p, 'world')
+      eq(await p.locator(key('world')).getAttribute('class'), 'on')
+      await press(p, 'new')
+      eq(await p.locator('#app').getAttribute('class'), 'birth')
+      await checkUI(p)
+      eq(await p.evaluate(() => window.__runtimeErr), [])
+    })
+  } finally {
+    await direct.close()
+  }
+  eq(report.cases.length, 21)
   eq(
     report.cases.every((r) => r.status === 'passed' && r.assertions >= 3),
     true,
   )
   eq(report.sha, sha())
-  eq(report.shots.length, 6)
+  eq(report.shots.length, 11)
   report.status = 'passed'
   console.log('PASS', report.cases.length, report.assertions)
 }
@@ -359,6 +578,26 @@ function fakeDS(opts) {
       log('close')
     },
     openLeaderboard: opts.custom ? undefined : (id) => log('board', id),
+    listLeaderboards() {
+      log('groups')
+      return [{ boards: [{ leaderboardId: 'life' }] }]
+    },
+    getLeaderboardConfig(id) {
+      log('config', id)
+      return { ruleDesc: '本期按圆满分排名' }
+    },
+    listLeaderboardPeriods(id) {
+      log('periods', id)
+      return [{ periodId: 'last' }]
+    },
+    getMyScore(v) {
+      log('mine', v)
+      return { rank: 3, displayScore: v.period === 1 ? '8090' : '7010' }
+    },
+    getAroundRank(v) {
+      log('nearby', v)
+      return { items: [{ rank: 2, nickname: '小雨', displayScore: '8250' }] }
+    },
     getLeaderboardData({ scope }) {
       log('list', scope)
       return { items: [{ rank: 1, nickname: '春天', displayScore: '8888' }] }
@@ -405,6 +644,14 @@ function fakeDS(opts) {
       return true
     },
   }
+  const client = window['233DS']
+  for (const [name, fn] of Object.entries(client)) {
+    if (typeof fn !== 'function') continue
+    client[name] = (...args) => {
+      console.debug('fixture-method:' + name)
+      return fn(...args)
+    }
+  }
 }
 function fakeAd(opts) {
   const calls = (window.adCalls = [])
@@ -426,7 +673,7 @@ function fixture(opts) {
       appKey: randomUUID(),
       cpId: 'fixture',
       gamePackageName: 'local.fixture',
-      leaderboardId: 'life',
+      leaderboardId: opts.discovery ? '' : 'life',
     }
     await p.route(url, async (r) => {
       const res = await r.fetch()
@@ -477,28 +724,33 @@ const restricted = (p, reason) =>
   p.evaluate((r) => window.sendStatus(r ? { allowed: false, reason: r } : { allowed: true }), reason)
 async function matrix(browser, url) {
   const test = (name, opts, fn) => scenario(browser, url, name, 440, 956, true, fixture(opts), fn)
-  await test('outside no login at settlement', { platform: 'outside', support: 0, custom: true }, async (p) => {
-    eq(await calls(p, 'login'), [])
-    await press(p, 'share')
-    eq((await p.locator('#copy').innerText()).includes('一起来玩'), true)
-    await press(p, 'close')
-    await press(p, 'new')
-    eq(await p.locator('.video').count(), 0)
-    await press(p, 'begin')
-    await complete(p)
-    eq(await calls(p, 'login'), [])
-    eq(await calls(p, 'submit'), [])
-    await press(p, 'rank')
-    await p.waitForSelector(key('rank-2'))
-    eq(await calls(p, 'login'), [['login']])
-    await press(p, 'rank-2')
-    eq(await calls(p, 'list'), [
-      ['list', 1],
-      ['list', 2],
-    ])
-    eq(await p.locator('#sheet .row strong').innerText(), '8888')
-    eq(await calls(p, 'rewards'), [])
-  })
+  await test(
+    'outside no login at settlement',
+    { platform: 'outside', support: 0, custom: true, discovery: true },
+    async (p) => {
+      eq(await calls(p, 'login'), [])
+      await press(p, 'share')
+      eq((await p.locator('#copy').innerText()).includes('一起来玩'), true)
+      await press(p, 'close')
+      await press(p, 'new')
+      eq(await p.locator('.video').count(), 0)
+      await press(p, 'begin')
+      await complete(p)
+      eq(await calls(p, 'login'), [])
+      eq(await calls(p, 'submit'), [])
+      await press(p, 'rank')
+      await p.waitForSelector(key('rank-2'))
+      eq(await calls(p, 'login'), [['login']])
+      eq(await calls(p, 'groups'), [['groups']])
+      await press(p, 'rank-2')
+      eq(await calls(p, 'list'), [
+        ['list', 1],
+        ['list', 2],
+      ])
+      eq(await p.locator('#sheet .row strong').innerText(), '8888')
+      eq(await calls(p, 'rewards'), [])
+    },
+  )
   await test('inside rewards and play limits', { platform: 'inside' }, async (p, row) => {
     await p.waitForSelector('.identity img')
     eq(await p.evaluate(() => window.calls.slice(0, 2)), [
@@ -515,6 +767,23 @@ async function matrix(browser, url) {
     eq(await calls(p, 'activity'), [['activity']])
     await press(p, 'rank')
     eq(await calls(p, 'board'), [['board', 'life']])
+    eq(await calls(p, 'mine'), [])
+    await press(p, 'standing')
+    await p.waitForSelector('.standing .row')
+    eq(await calls(p, 'config'), [['config', 'life']])
+    eq(await calls(p, 'periods'), [['periods', 'life']])
+    eq(await calls(p, 'mine'), [
+      ['mine', { leaderboardId: 'life', scope: 1, period: 1 }],
+      ['mine', { leaderboardId: 'life', scope: 1, period: 2, historyPeriodId: 'last' }],
+    ])
+    eq(await calls(p, 'nearby'), [['nearby', { leaderboardId: 'life', period: 1, aroundSize: 2 }]])
+    eq(await p.locator('.standing strong').allTextContents(), ['8090', '3', '7010', '8250'])
+    await shot(p, 'fix-standing')
+    await p.locator('#sheet ' + key('rank')).tap()
+    eq(await calls(p, 'board'), [
+      ['board', 'life'],
+      ['board', 'life'],
+    ])
     await press(p, 'close')
     const before = await wallet(p)
     await press(p, 'share')

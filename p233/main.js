@@ -33,10 +33,17 @@ let mode = prefs.mode === 'china' ? 'china' : 'world',
   tab = 0,
   modal = '',
   fromArchive = false
-let atlas,
+function probabilities() {
+  const list = regions()
+  const total = list.reduce((sum, c) => sum + c.b, 0)
+  return list.slice().sort((a, b) => b.b - a.b).map(({ ko, b }) => ({
+    name: ko, weight: b, percent: ((b * 100) / total).toFixed(3) + '%',
+  }))
+}
+let animateOdds,
   frame,
   last = 0,
-  lastMap = 0,
+  lastGlow = 0,
   toastTimer,
   tag = '',
   verse = '',
@@ -197,7 +204,7 @@ function open(key) {
   render()
 }
 function render() {
-  atlas = null
+  animateOdds = null
   root.className = page
   root.innerHTML = { home, birth, life, result }[page]()
   root.querySelector('.wrap').insertAdjacentHTML('afterbegin', toolbar())
@@ -210,9 +217,9 @@ function render() {
   }
 }
 function draw() {
-  if ($('atlas')) {
-    atlas = Art.atlas($('atlas'), regions(), mode === 'china')
-    atlas(0)
+  if ($('distribution')) {
+    animateOdds = Art.distribution($('distribution'), probabilities(), mode === 'china', tr)
+    animateOdds(0)
   }
   if ($('scene')) Art.scene($('scene'), s, page === 'birth' ? 133 : 125)
   if ($('grid')) Art.grid($('grid'), s)
@@ -221,22 +228,14 @@ const back = () => btn('home', '‹ 首页', 'link')
 function home() {
   const active = E.load(),
     ongoing = active && active.mode !== 'result'
-  const china = mode === 'china',
-    list = regions()
-      .slice()
-      .sort((a, b) => b.b - a.b)
-  const total = list.reduce((n, c) => n + c.b, 0)
+  const china = mode === 'china'
   return `<div class="wrap">
 
     <div class="spread">
     <section class="cover"><h1>80<span>亿分之</span>10<i>手账</i></h1>
     <p class="subtitle">如果此刻随机投胎，你会落在这个星球的哪里？</p>
-    <div class="plate"><div class="caption">出生概率图 <em>✦</em> ${china ? '中国' : '世界'}</div>
-    <canvas id="atlas" aria-label="出生概率点阵地图"></canvas>
-    <div class="legend"><b>●</b> 出生热点　·　${list
-      .slice(0, 3)
-      .map((c) => c.ko + ' ' + ((c.b * 100) / total).toFixed(1) + '%')
-      .join('　')}</div></div>
+    <div class="plate"><div class="caption">出生概率分布 <em>✦</em> ${china ? '中国' : '世界'}</div>
+    <canvas id="distribution" role="img" aria-label="${tr('出生概率分布可视化')}"></canvas></div>
     </section>
     <section class="launch">
     <div class="seg">${btn('world', '世界 · 177 地区', china ? '' : 'on')}${btn('china', '中国 · 34 省区', china ? 'on' : '')}</div>
@@ -279,7 +278,7 @@ function life() {
    </section><section>
    <div class="line"><strong>年度重心</strong><span>${fs.length ? E.focusHints[s.focus] : '童年 · 尚无可选重心'}</span></div>
    <div class="focus">${fs.map((k) => btn('focus-' + k, E.focusLabels[k], k === s.focus ? 'on' : '')).join('')}</div>
-   <nav class="tabs">${['人生大事记', '亲友与同龄人', '百年人生地图'].map((n, i) => btn('tab-' + i, n, tab === i ? 'selected' : '')).join('')}</nav>
+   <nav class="tabs">${['人生大事记', '亲友与同龄人', '百年人生格'].map((n, i) => btn('tab-' + i, n, tab === i ? 'selected' : '')).join('')}</nav>
    <article id="notes">${notes()}</article></section></div></div>`
 }
 function notes() {
@@ -340,7 +339,7 @@ function result() {
      <p>${diff ? '当地预期 ' + m.le + ' 岁（' + (diff > 0 ? '+' : '') + diff + ' 年）' : '当地预期寿命暂无数据'}</p>
      <p>${esc(m.headline)}</p>圆满分 <b id="score">${score(s)}</b>　·　${btn('story', '生平高光 ›', 'link')}
    </div></div>
-   <small>百年人生地图 · 一格一年，颜色越暖越幸福</small>
+   <small>百年人生格 · 一格一年，颜色越暖越幸福</small>
   </section><section>
    ${social()}
    <article class="verse"><b>人生判词</b><p>${esc(verse)}</p></article>
@@ -382,20 +381,17 @@ function story() {
   )
 }
 function odds(p = 0) {
-  const list = regions()
-      .slice()
-      .sort((a, b) => b.b - a.b),
-    total = list.reduce((n, v) => n + v.b, 0)
+  const list = probabilities()
   dialog(
     'odds',
     '出生概率榜',
     `<p>${mode === 'china' ? '中国 34 省级行政区' : '世界 177 个国家和地区'} · 按出生人数加权</p>` +
       list
         .slice(p * 12, p * 12 + 12)
-        .map((c, i) => row(p * 12 + i + 1 + '　' + c.ko, ((c.b * 100) / total).toFixed(3) + '%'))
+        .map((c, i) => row(p * 12 + i + 1 + '　' + c.name, c.percent))
         .join('') +
       pager('odds', p, list.length, 12) +
-      `<small>${mode === 'china' ? D.chinaInfo.note : D.dataInfo.attribution}</small>`,
+      `<small>${mode === 'china' ? D.chinaInfo.note.split('，见 sources')[0] + '。' : D.dataInfo.attribution}</small>`,
   )
 }
 function pager(key, p, n, size) {
@@ -435,7 +431,10 @@ async function board(scope) {
   const data = await ranks(scope, current)
   if (!current()) return
   if (!data) return panel('<p>排行榜暂不可用。' + auth.authHint() + '</p>')
-  if (data.official) return panel('<p>已打开官方榜单。</p>')
+  const detail = auth.config.leaderboardId && auth.sdk.getMyScore
+    ? btn('standing', '我的成绩与附近排名', 'link')
+    : ''
+  if (data.official) return panel('<p>已打开官方榜单。</p>' + detail)
   const list = Array.isArray(data.items) ? data.items : []
   panel(
     '<div class="seg">' +
@@ -446,7 +445,52 @@ async function board(scope) {
         .map((v) =>
           row(esc(v.rank ?? '—') + '　' + esc(v.nickname || '旅人'), esc(v.displayScore ?? v.score ?? '—')),
         )
-        .join('') || '<p>本期还没有人上榜。</p>'),
+        .join('') || '<p>本期还没有人上榜。</p>') + detail,
+  )
+}
+// Request these read-only details only after an explicit action in the signed-in board.
+async function standing() {
+  const { sdk, epoch, config: { leaderboardId } } = auth
+  if (modal !== 'rank' || !leaderboardId || !auth.canRank()) return
+  const token = ++rankToken
+  const panel = (body) => dialog('standing', '我的人生圆满榜', body)
+  const current = () => {
+    if (token !== rankToken || modal !== 'standing') return false
+    if (epoch === auth.epoch && !auth.restricted) return true
+    panel('<p>请重新打开排行榜。</p>')
+    return false
+  }
+  panel('<p>正在查询成绩…</p>')
+  const query = async (request) => {
+    if (!current() || !auth.canRank()) return
+    try {
+      return await auth.timed(request())
+    } catch (e) {
+      if (current()) auth.expired(e)
+    }
+  }
+  const [config, mine, nearby, periods] = await Promise.all([
+    query(() => sdk.getLeaderboardConfig(leaderboardId)),
+    query(() => sdk.getMyScore({ leaderboardId, scope: 1, period: 1 })),
+    query(() => sdk.getAroundRank({ leaderboardId, period: 1, aroundSize: 2 })),
+    query(() => sdk.listLeaderboardPeriods(leaderboardId)),
+  ])
+  if (!current()) return
+  const lastPeriod = Array.isArray(periods) && periods[0]?.periodId
+  const previous = lastPeriod && await query(() =>
+    sdk.getMyScore({ leaderboardId, scope: 1, period: 2, historyPeriodId: lastPeriod }),
+  )
+  if (!current()) return
+  const value = (v) => esc(v?.displayScore ?? v?.score ?? '—')
+  const neighbors = Array.isArray(nearby?.items) ? nearby.items : []
+  panel(
+    (config?.ruleDesc ? '<p>' + esc(config.ruleDesc) + '</p>' : '') +
+    row('本期成绩', value(mine)) +
+    row('全服排名', mine?.rankPending ? '计算中' : esc(mine?.rank ?? nearby?.myRank ?? '—')) +
+    (previous ? row('历史成绩', value(previous)) : '') +
+    '<h3>附近排名</h3>' +
+    (neighbors.map(v => row(esc(v.rank ?? '—') + '　' + esc(v.nickname || '旅人'), value(v))).join('') ||
+      '<p>暂无可显示的排名。</p>') + btn('rank', '返回排行榜', 'link'),
   )
 }
 function report() {
@@ -542,6 +586,9 @@ async function click(key) {
         } catch {
           toast('暂时无法打开创作者主页')
         }
+      break
+    case 'standing':
+      void standing()
       break
     case 'rank':
       void board(i)
@@ -664,9 +711,9 @@ async function click(key) {
 }
 function tick(t) {
   if (document.hidden) return
-  if (atlas && t - lastMap > 65 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    atlas(t)
-    lastMap = t
+  if (animateOdds && !modal && t - lastGlow > 65 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animateOdds(t)
+    lastGlow = t
   }
   if (!auth.restricted && page === 'life' && !modal && !s.paused) {
     const age = s.age

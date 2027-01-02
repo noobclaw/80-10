@@ -1,8 +1,6 @@
 const E = require('./Engine.js'),
   Scene = require('./Scene.js'),
   Moments = require('./Moments.js')
-const points = require('./points.json'),
-  cities = require('./BirthPoints.js')
 const ink = '#3A312A',
   paper = '#F7EFE1',
   red = '#C94A29',
@@ -49,72 +47,70 @@ function fit(c, w, h) {
 function scene(c, s, h = 132) {
   paint(fit(c, 360, h), s.mode === 'result' ? E.summary(s).card : E.sceneModel(s), s.seed0, 360, h)
 }
-function atlas(c, list, china) {
-  const g = fit(c, 360, 200),
-    bg = document.createElement('canvas')
-  bg.width = c.width
-  bg.height = c.height
-  function dot(x, y, r, color) {
+function distribution(c, rows, china, tr) {
+  const g = fit(c, 360, 200)
+  const page = document.createElement('canvas')
+  page.width = c.width
+  page.height = c.height
+  const serif = '"Songti SC","Noto Serif CJK SC",serif'
+  const labels = rows.slice(0, 6)
+  const stars = []
+  g.textBaseline = 'middle'
+  const text = (value, x, y, font, color, align = 'left') => {
+    g.font = font
     g.fillStyle = color
-    g.beginPath()
-    g.arc(x, y, r, 0, Math.PI * 2)
-    g.fill()
+    g.textAlign = align
+    g.fillText(tr(value), x, y)
   }
-  const project = ([x, y]) =>
-    china ? [185 + (x - 0.787) * 1880, 100 + (y - 0.315) * 1090] : [2 + x * 356, 17 + y * 182]
-  g.strokeStyle = '#E5D9C5'
-  g.lineWidth = 0.55
-  g.beginPath()
-  for (let i = 0; i < 9; i++) {
-    g.moveTo(i * 45, 0)
-    g.lineTo(i * 45, 200)
-  }
-  for (let i = 0; i < 5; i++) {
-    g.moveTo(0, i * 50)
-    g.lineTo(360, i * 50)
-  }
-  g.stroke()
-  // The source has a solid, isolated scanline across the ocean.
-  const cell = (x, y) => Math.round(x * 150) + 256 * Math.round(y / 0.015)
-  const land = new Set(points.map((p) => cell(...p)))
-  for (const p of points) {
-    const id = cell(...p)
-    if (!land.has(id + 256) && !land.has(id - 256)) continue
-    const [x, y] = project(p)
-    if (china) {
-      if (x < 0 || x > 360 || y < 0 || y > 200) continue
-      for (let dx = 0; dx < 3; dx++)
-        for (let dy = 0; dy < 3; dy++) dot(x + dx * 4.2, y + dy * 5.45, 1.35, '#9DB4AC')
-    } else dot(x, y, 1.04, teal)
-  }
-  // The atlas shows representative places, not administrative boundaries.
-  const sorted = list.filter((p) => cities[p.id]).sort((a, b) => b.b - a.b)
-  const pins = sorted
-    .slice(0, china ? 34 : 26)
-    .map((p) => project(cities[p.id]).concat(1.5 + 2.9 * Math.sqrt(p.b / sorted[0].b)))
+  const wash = g.createLinearGradient(0, 0, 360, 200)
+  wash.addColorStop(0, '#f9efd9')
+  wash.addColorStop(0.5, '#fffaf0')
+  wash.addColorStop(1, '#f7ecd6')
+  g.fillStyle = wash
+  g.fillRect(0, 0, 360, 200)
+  g.fillStyle = '#bd553d46'
+  g.fillRect(28, 0, 0.8, 200)
+  g.fillStyle = '#739c9d52'
+  for (let i = 0; i <= 6; i++) g.fillRect(0, 30 + 24 * i, 360, 0.7)
+  text('✦', 14, 16, '15px serif', red, 'center')
+  text('出生概率前六名', 37, 16, 'bold 14px ' + serif, '#375f59')
   g.save()
-  g.translate(26, 158)
-  g.fillStyle = muted
-  g.font = '10px Georgia'
-  g.fillText('北', -4, -15)
-  for (let i = 0; i < 4; i++) {
-    g.beginPath()
-    g.moveTo(0, -12)
-    g.lineTo(3, 0)
-    g.lineTo(-3, 0)
-    g.fillStyle = i === 0 ? red : '#B5A497'
-    g.fill()
-    g.rotate(Math.PI / 2)
-  }
+  g.translate(309, 15)
+  g.rotate(-0.035)
+  g.strokeStyle = red
+  g.lineWidth = 1.4
+  g.strokeRect(-39, -11, 78, 22)
+  g.lineWidth = 0.5
+  g.strokeRect(-37, -9, 74, 18)
+  text((china ? '中国 ' : '世界 ') + rows.length, 0, 0.5, 'bold 13px ' + serif, '#aa391e', 'center')
   g.restore()
-  bg.getContext('2d').drawImage(c, 0, 0)
+
+  labels.forEach(({ name, weight, percent }, i) => {
+    const y = 42 + i * 24
+    const width = (158 * weight) / labels[0].weight
+    const accent = i === 0 ? red : teal
+    text('0' + (i + 1), 14, y, 'bold 12px Georgia,serif', i ? muted : red, 'center')
+    text(name, 37, y, '600 14px ' + serif, ink)
+    g.fillStyle = '#e9e0d0'
+    g.fillRect(116, y - 4, 158, 8)
+    g.fillStyle = accent
+    g.fillRect(116, y - 4, width, 8)
+    g.fillStyle = '#fff6e550'
+    g.fillRect(116, y - 3, width, 1)
+    stars.push({ x: 116 + width, y, accent })
+    text(percent, 350, y, 'bold 14px Arial,sans-serif', i ? '#305955' : '#ac3b20', 'right')
+  })
+  text('按真实人口权重抽取 · 其余地区见完整概率榜', 189, 187, '12px ' + serif, '#665542', 'center')
+  page.getContext('2d').drawImage(c, 0, 0)
   return (t) => {
-    g.drawImage(bg, 0, 0, 360, 200)
-    pins.forEach(([x, y, r], i) => {
-      const pulse = (1 + Math.sin(t * 0.0028 + i * 4)) * 0.5
-      dot(x, y, r + 2 + pulse * 4, 'rgba(201,74,41,.16)')
-      dot(x, y, r + 0.8, paper)
-      dot(x, y, r - 0.35 + pulse * 0.5, red)
+    g.drawImage(page, 0, 0, 360, 200)
+    stars.forEach(({ x, y, accent }, i) => {
+      const pulse = (1 + Math.sin(t * 0.0025 - i * 0.65)) / 2
+      g.save()
+      g.shadowColor = accent
+      g.shadowBlur = (2 + 4 * pulse) * c.width / 360
+      text('✦', x, y, (13 + 2 * pulse) + 'px serif', '#fff9df', 'center')
+      g.restore()
     })
   }
 }
@@ -289,7 +285,7 @@ function poster(s, verse, tag, tr, gold) {
     label('今日出生预测  /  模拟结果仅供娱乐', 86, 1146, 27, muted)
   } else {
     heat(g, s, 86, 880, 244)
-    label('百年地图  ·  一格一年', 86, 1162, 24, muted, 244)
+    label('百年人生格  ·  一格一年', 86, 1162, 24, muted, 244)
     label('「 人生判词 」', 370, 910, 32, red, 290, true)
     if (tag) label('✦ ' + tag, 695, 910, 29, '#386460', 292, true)
     const chars = Array.from(verse)
@@ -306,4 +302,4 @@ function poster(s, verse, tag, tr, gold) {
   label('一生一印   /   ' + String(s.seed0).slice(-6), 994, 1258, 28, muted, 360)
   return c
 }
-module.exports = { scene, atlas, grid, poster }
+module.exports = { scene, distribution, grid, poster }

@@ -252,12 +252,14 @@ em {
   font-style: normal;
   padding: 0 6px;
 }
-#atlas {
-  margin: 10px auto;
+#distribution {
+  margin: 9px auto 0;
+  border-radius: 3px;
+  outline: 1px solid #ddcbb0;
 }
-.legend {
-  font-size: 11px;
-  color: var(--sub);
+.plate .caption {
+  font-size: 14px;
+  color: var(--ink);
 }
 .seg {
   background: #eae0cf;
@@ -612,8 +614,8 @@ footer small {
   .subtitle {
     font-size: 13px;
   }
-  .legend {
-    font-size: 10px;
+  .home .plate {
+    padding: 10px;
   }
   .tabs button {
     font-size: 11px;
@@ -674,9 +676,9 @@ footer small {
     font-size: 12px;
     margin: 3px 0 7px;
   }
-  #atlas {
-    width: 246px;
-    margin: 0 auto;
+  #distribution {
+    max-width: 316px;
+    margin: 4px auto 0;
   }
   .plate {
     padding: 8px;
@@ -849,9 +851,6 @@ button:disabled {
 footer,
 #extras {
   justify-content: center;
-}
-.plate .legend {
-  line-height: 1.7;
 }
 .certificate h3 small {
   float: right;

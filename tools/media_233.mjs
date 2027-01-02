@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const out = 'dist/p233-media/',
+const out = 'dist/media_233/',
   proof = 'qa/p233/'
 fs.mkdirSync(out, { recursive: true })
 fs.mkdirSync(proof, { recursive: true })
@@ -63,39 +63,19 @@ async function capture(b, url, scratch) {
     }
   }
   await snap(1)
-  await record('出生概率图', 2.4, async () => {
+  await record('出生概率分布', 2.4, async () => {
     await delay(1550)
     await press(p, 'china')
   })
+  await p.screenshot({ ...quality, path: out + 'video-cover.jpg' })
   await press(p, 'new')
   await snap(2)
-  // Use this same birth for the cover, captured at print resolution.
-  const viewport = await p.context().newCDPSession(p)
-  const metrics = async (width, scale) => {
-    await viewport.send('Emulation.setDeviceMetricsOverride', {
-      width,
-      height: 1024,
-      mobile: true,
-      deviceScaleFactor: scale,
-    })
-    await p.waitForFunction(
-      (d) =>
-        Math.abs(devicePixelRatio - d) < 0.01 &&
-        Math.abs(document.querySelector('#scene').width / document.querySelector('#scene').clientWidth - d) <
-          0.01,
-      scale,
-    )
-  }
-  await metrics(574, 3)
-  const birth = await picture(p, '#scene')
-  await metrics(576, 1.25)
-  await viewport.detach()
   await record('出生登记卡', 2.2, async () => {
     await delay(1550)
     await press(p, 'begin')
   })
-  await press(p, 'next')
-  await p.waitForSelector('.decision:not([hidden])', { timeout: 4000 })
+  // A major event can pause a year before any choice appears.
+  assert(await advanceTo(0, true), 'No choice before the end of this life')
   await record('童年', 1.8, async () => {
     await delay(1250)
     await press(p, 'choose-1')
@@ -135,8 +115,8 @@ async function capture(b, url, scratch) {
   })
   assert(late, 'No midlife scene in this run')
   await snap(4)
-  report.mapAge = await age()
-  await record('百年人生地图', 2)
+  report.gridAge = await age()
+  await record('百年人生格', 2)
   await record('岁月流转', 1.1, async () => {
     for (let i = 0; i < 100 && (await p.locator('main.life').count()); i++) await move()
   })
@@ -157,12 +137,14 @@ async function capture(b, url, scratch) {
   await offline(artwork)
   await artwork.goto(url)
   await ready(artwork)
-  const atlas = await picture(artwork, '#atlas')
-  await cover(b, { atlas, birth, poster })
-  await shareCard(b, atlas)
+  const distribution = await picture(artwork, '#distribution')
+  await cover(b, { distribution, poster })
+  await shareCard(b, distribution)
+  await icon(b)
+  await artwork.close()
 }
-// Compose at the sharing aspect ratio using the game's full-resolution world canvas.
-async function shareCard(b, atlas) {
+// Compose at the sharing aspect ratio using the game's full-resolution probability chart.
+async function shareCard(b, distribution) {
   const page = await b.newPage({ viewport: { width: 1000, height: 800 } })
   await page.setContent(`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <style>
@@ -176,8 +158,8 @@ async function shareCard(b, atlas) {
     span{color:#33645e;letter-spacing:4px}
     p{position:absolute;top:128px;width:100%;margin:0;font:bold 34px/46px "Songti SC",serif;letter-spacing:2px;color:#624532}
     figure{position:absolute;top:210px;left:50%;transform:translateX(-50%);margin:0;
-      padding:13px 13px 0;background:#fffaf0;border:1px solid #cdb58d;box-shadow:0 6px 16px #53352130}
-    figure:before,figure:after{content:"";position:absolute;top:-12px;width:138px;height:33px;
+      padding:20px 13px 0;background:#fffaf0;border:1px solid #cdb58d;box-shadow:0 6px 16px #53352130}
+    figure:before,figure:after{content:"";position:absolute;top:-10px;width:118px;height:20px;
       background:repeating-linear-gradient(45deg,#e4c388bc 0 12px,#eddaa9ce 12px 24px);border:1px solid #b69b6c44}
     figure:before{left:26px;transform:rotate(-7deg)}
     figure:after{right:26px;transform:rotate(7deg)}
@@ -189,8 +171,8 @@ async function shareCard(b, atlas) {
     </style><body><main>
       <h1><strong>80</strong>亿分之<strong>10</strong><span> · 人生手账</span></h1>
       <p>如果此刻随机投胎，你会落在这个星球的哪里？</p>
-      <figure><img src="${atlas}" alt="世界出生概率图">
-        <figcaption>出生概率图 <i>✦</i> 世界 177 地区</figcaption>
+      <figure><img src="${distribution}" alt="世界出生概率分布">
+        <figcaption>出生概率分布 <i>✦</i> 世界 177 地区</figcaption>
       </figure>
     </main></body></html>`)
   await page.evaluate(async () => {
@@ -204,9 +186,12 @@ async function shareCard(b, atlas) {
       if (r.left < 50 || r.right > 950 || r.top < 35 || r.bottom > 765)
         throw Error('Share text outside safe area: ' + selector)
     }
-    if (bounds('h1').bottom > bounds('p').top || bounds('p').bottom + 24 > bounds('figure').top ||
-        bounds('figure').bottom > 765)
-      throw Error('Share map outside frame')
+    if (
+      bounds('h1').bottom > bounds('p').top ||
+      bounds('p').bottom + 24 > bounds('figure').top ||
+      bounds('figure').bottom > 765
+    )
+      throw Error('Share chart outside frame')
   })
   const jpg = await page.screenshot(quality)
   await page.close()
@@ -220,10 +205,33 @@ async function shareOnly(b, url) {
   await offline(page)
   await page.goto(url)
   await ready(page)
-  await shareCard(b, await picture(page, '#atlas'))
+  await shareCard(b, await picture(page, '#distribution'))
   await page.close()
 }
-async function cover(b, { atlas, birth, poster }) {
+async function icon(b) {
+  const p = await b.newPage({ viewport: { width: 512, height: 512 } })
+  await p.setContent(`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+  <style>
+    body{margin:0;background:#345e59;color:#3a312a;font-family:"Songti SC",serif}
+    main{position:absolute;inset:20px 22px 23px 33px;background:
+      repeating-linear-gradient(0deg,transparent 0 45px,#739c9d30 45px 47px),
+      radial-gradient(ellipse at 60% 25%,#fffcf0,#f6e4c1);border-radius:10px 34px 34px 10px;
+      box-shadow:0 7px #c7ac7e,0 12px #243f39;text-align:center}
+    main:before{content:'';position:absolute;inset:0 auto 0 25px;border-left:3px double #c94a2966}
+    h1{margin:36px 0 0;font:bold 180px/1.1 Georgia,serif;letter-spacing:-10px}
+    h1 span{font:bold 133px "Songti SC",serif;margin-left:9px}
+    div{margin:0 33px 0 56px;border-top:4px solid #3b6962;text-align:left;font:bold 68px/1.25 "Songti SC",serif}
+    strong{font:bold 132px/1 Georgia;color:#b84628;letter-spacing:-6px;margin-left:5px}
+    b{position:absolute;right:27px;bottom:54px;transform:rotate(5deg);background:#bd4226;color:#fff5dd;
+      padding:6px 9px;font:bold 38px/1.1 "Songti SC",serif;border-radius:7px}
+    footer{color:#37675e;font-size:40px;letter-spacing:14px;margin-left:20px}
+  </style><body><main><h1>80<span>亿</span></h1><div>分之<strong>10</strong></div>
+  <b>手<br>账</b><footer>━ ✦ ━</footer></main></body></html>`)
+  await p.evaluate(() => document.fonts.ready)
+  await p.screenshot({ path: out + 'icon.png' })
+  await p.close()
+}
+async function cover(b, { distribution, poster }) {
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } })
   await p.setContent(`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <style>
@@ -231,36 +239,38 @@ async function cover(b, { atlas, birth, poster }) {
     body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(98deg,transparent 0 4px,#a56f3f30 5px,transparent 6px)}
     .edge{position:absolute;inset:43px;border:2px solid #b2996c;outline:1px solid #af9061;outline-offset:10px}
     .edge i{position:absolute;color:#a36233;background:#f5e9d1;font:48px/1 Georgia}
-    .atlas{position:absolute;width:1310px;right:-160px;top:-30px;opacity:.29;mix-blend-mode:multiply;transform:rotate(-8deg);mask-image:linear-gradient(90deg,transparent,#000 60%)}
-    main{position:absolute;left:126px;top:129px;width:1060px}
-    .brand{display:flex;align-items:center;gap:26px;font:bold 35px "Songti SC";letter-spacing:13px;color:#37675e}
+    main{position:absolute;left:136px;top:100px;width:930px}
+    .brand{display:flex;align-items:center;gap:26px;font:bold 36px "Songti SC";letter-spacing:12px;color:#37675e}
     .brand:before{content:"";width:92px;height:4px;background:#45776c}
-    h1{margin:47px 0 36px;display:flex;align-items:baseline;font: bold 181px/1 Georgia;letter-spacing:-12px}
-    h1 span{font:bold 101px "Songti SC";letter-spacing:0;margin:0 22px}
-    h1 b{align-self:center;transform:rotate(7deg);color:#b94024;font:bold 43px/1 "Songti SC";letter-spacing:0;outline:2px solid #b94024;outline-offset:-11px;display:block;padding:18px;margin-left:41px;border:5px solid;border-radius:11px}
-    h2{margin:0 0 30px;font-size:48px;letter-spacing:6px}
-    .strip{position:absolute;left:115px;bottom:115px;width:930px;padding:15px;background:#fffbef;box-shadow:0 7px 20px #613e1e25;transform:rotate(-1.3deg);border:1px solid #d1b88e}
-    .strip img{width:100%;height:303px;object-fit:cover;object-position:50% 68%;display:block}
-    .strip span{display:block;padding:13px 10px 3px;letter-spacing:4px;color:#714c32;font:bold 29px "Songti SC"}
-    .strip span b{float:right;color:#b24024}
-    .card{position:absolute;right:130px;top:120px;transform:rotate(5deg);background:#fffaf0;box-shadow:0 34px 56px #58330642,0 3px 6px #53352126;padding:8px}
-    .card img{display:block;width:655px}
-    .tape{position:absolute;top:-25px;left:190px;width:256px;height:68px;background:repeating-linear-gradient(45deg,#e2c590ad 0 17px,#d8b572a0 17px 32px);transform:rotate(-10deg);border:1px solid #cdaa6244}
-    </style><body><img class="atlas" src="${atlas}"><div class="edge">${[-1, 1].flatMap((x) => [-1, 1].map((y) => '<i style="' + (x < 0 ? 'left' : 'right') + ':-27px;' + (y < 0 ? 'top' : 'bottom') + ':-27px">✦</i>')).join('')}</div>
-    <main><div class="brand">人 生 手 账</div><h1>80<span>亿分之</span>10<b>此刻<br>降生</b></h1>
+    h1{margin:23px 0 20px;display:flex;align-items:baseline;font:bold 168px/1 Georgia;letter-spacing:-9px}
+    h1 span{font:bold 98px "Songti SC";letter-spacing:0;margin:0 22px}
+    h1 b{align-self:center;transform:rotate(6deg);color:#b94024;font:bold 40px/1 "Songti SC";letter-spacing:0;outline:2px solid #b94024;outline-offset:-11px;padding:18px;margin-left:41px;border:5px solid;border-radius:11px}
+    h2{margin:0;font-size:45px;letter-spacing:5px}
+    .chart,.card{position:absolute;box-shadow:0 18px 42px #58330625,0 3px 6px #53352126;background:#fffaf0;padding:14px;border:1px solid #ccb68f}
+    .chart{left:130px;bottom:107px}
+    .chart img{width:850px;outline:1px solid #ddcbb0}
+    .card{right:137px;top:116px;transform:rotate(4deg)}
+    img{display:block;width:655px}
+    .tape{position:absolute;top:-21px;left:216px;width:240px;height:43px;background:repeating-linear-gradient(45deg,#e2c590ad 0 17px,#d8b572a0 17px 32px);transform:rotate(-7deg);border:1px solid #cdaa6244}
+    </style><body><div class="edge">${[-1, 1].flatMap((x) => [-1, 1].map((y) => '<i style="' + (x < 0 ? 'left' : 'right') + ':-27px;' + (y < 0 ? 'top' : 'bottom') + ':-27px">✦</i>')).join('')}</div>
+    <main><div class="brand">人生手账</div><h1>80<span>亿分之</span>10<b>此刻<br>降生</b></h1>
     <h2>如果重来，你会在哪儿长大？</h2></main>
-    <div class="strip"><img src="${birth}"><span>第一天 · 来到这个世界<b>一格一年，一生一页</b></span></div>
+    <div class="chart"><img src="${distribution}" alt="出生概率分布"></div>
     <div class="card"><img src="${poster}"><div class="tape"></div></div></body></html>`)
-  await p.evaluate(() => document.fonts.ready)
-  assert(
-    await p.evaluate(() => {
-      const edge = document.querySelector('.card').getBoundingClientRect().left
-      return ['h1 b', '.strip span b'].every(
-        (q) => document.querySelector(q).getBoundingClientRect().right < edge,
-      )
-    }),
-    'cover text overlaps the poster',
-  )
+  await p.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all([...document.images].map((img) => img.decode()))
+    const box = (q) => document.querySelector(q).getBoundingClientRect()
+    for (const q of ['main', 'h1 b', 'h2', '.chart', '.card']) {
+      const r = box(q)
+      if (r.left < 60 || r.right > 1860 || r.top < 60 || r.bottom > 1020) throw Error('Cover safe area: ' + q)
+    }
+    if (
+      box('.chart').top < box('h2').bottom + 20 ||
+      Math.max(box('h1 b').right, box('.chart').right) > box('.card').left - 20
+    )
+      throw Error('Cover overlap')
+  })
   await p.screenshot({ ...quality, path: out + 'cover2.jpg' })
   await p.close()
 }
@@ -271,10 +281,8 @@ async function renderMedia(scratch) {
       encoding: 'utf8',
     }).trim()
   await run((b, url) => capture(b, url, scratch))
-  fs.copyFileSync('store/icon-512.png', out + 'icon.png')
-  fs.copyFileSync(out + 'snap-1.jpg', out + 'video-cover.jpg')
   const duration = report.scenes.reduce((a, v) => a + v.seconds, 0)
-  const video = out + 'video.mp4'
+  const video = out + 'promo.mp4'
   execFileSync(ff, [
     '-y',
     '-v',
@@ -311,14 +319,38 @@ async function renderMedia(scratch) {
     '128k',
     video,
   ])
-  const info = spawnSync(ff, ['-hide_banner', '-i', video, '-f', 'null', '-'], {
-    stdio: ['ignore', 'pipe', 'pipe'],
-    encoding: 'utf8',
-  })
+  const info = spawnSync(
+    ff,
+    [
+      '-hide_banner',
+      '-nostats',
+      '-xerror',
+      '-i',
+      video,
+      '-vf',
+      'blackframe=amount=98:threshold=32',
+      '-af',
+      'volumedetect',
+      '-f',
+      'null',
+      '-',
+    ],
+    {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      encoding: 'utf8',
+    },
+  )
   assert.equal(info.status, 0)
   assert.match(info.stderr, /Video: h264 .* yuv420p[,(].*720x1280.*30 fps/)
   assert.match(info.stderr, /Audio: aac .*44100 Hz/)
   assert.match(info.stderr, /Duration: 00:00:19\.00/)
+  report.frames = Number(info.stderr.match(/frame=\s*(\d+)/)?.[1])
+  report.blackFrames = (info.stderr.match(/pblack:/g) || []).length
+  report.meanDb = Number(info.stderr.match(/mean_volume: ([-.\d]+) dB/)?.[1])
+  assert.equal(report.frames, 570)
+  assert.equal(report.blackFrames, 0)
+  assert(report.meanDb > -60)
+  assert.equal(sha(), report.sha)
   report.streams = info.stderr
     .split('Stream mapping:')[0]
     .split('\n')

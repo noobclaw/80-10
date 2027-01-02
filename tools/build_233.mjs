@@ -61,9 +61,9 @@ const modules = {
   'Data.js': data,
   'Moments.js': moments[0] + 'module.exports={heat,endingCanvas};',
   'national.json': JSON.stringify(cn.national.le2020),
-  'points.json': read('assets/resources/world-points.json'),
+  'bonus': replace(read('p233/bonus.js'), '为家乡的星星画一张地图', '画下家乡的星空'),
 }
-for (const name of ['Scene.js', 'BirthPoints.js', 'Hant.js']) modules[name] = read('assets/scripts/' + name)
+for (const name of ['Scene.js', 'Hant.js']) modules[name] = read('assets/scripts/' + name)
 const bundle = await dep('esbuild').build({
   entryPoints: ['p233/main.js'],
   write: false,
@@ -99,9 +99,15 @@ const html = replace(
 const css = read('p233/paper.css')
 dep('acorn').parse(js, { ecmaVersion: 2017 })
 dep('acorn').parse(html.split('<script>')[1].split('</script>')[0], { ecmaVersion: 5 })
+const release = js + html + css
+if (/world-points|BirthPoints|点阵地图|出生概率图|百年人生地图/.test(release))
+  throw Error('Geographic display in 233 release')
+// Also reject anonymous normalized point clouds and keyed city pairs after minification.
+if (/地图|经纬度|\b(?:lat|lng|lon|latitude|longitude|coordinates)\b|(?:\[0?\.\d+,0?\.\d+\],){4}|\b[A-Z]{3}:\[0?\.\d+,0?\.\d+\]/i.test(release))
+  throw Error('Geographic data in 233 release')
 const bad =
   /xhs|评论区|分享笔记|兑换码|关注领礼|赞赏作者|更多游戏|<input\b|<textarea\b|contenteditable|\bprompt\s*\(|saveCloudSave|adUnitId|\.pay\s*\(|render_game_to_text|advanceTime|\bmock\b|\bdebugger\b/i
-if (bad.test(js + html + css)) throw Error('Forbidden content in release')
+if (bad.test(release)) throw Error('Forbidden content in release')
 write('game.js', js)
 write('index.html', html)
 write('paper.css', css)
